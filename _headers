@@ -1,0 +1,9 @@
+# Regras de cabeçalho do Netlify (este arquivo vai junto na pasta publicada)
+
+# O Service Worker nunca deve ficar preso em cache: assim as atualizações chegam ao iPhone.
+/sw.js
+  Cache-Control: no-cache
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
