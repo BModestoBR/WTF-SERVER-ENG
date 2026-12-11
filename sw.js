@@ -6,7 +6,7 @@
 //  baixar os arquivos novos na próxima abertura com internet.
 // =============================================================
 
-const VERSION = 'ea-v1.20.2';
+const VERSION = 'ea-v1.21.0';
 
 const ASSETS = [
   './',
