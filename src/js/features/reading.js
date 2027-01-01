@@ -9,7 +9,7 @@ import { db, newContentProgress, newFlashcard, CONTENT_KIND, CARD_MODE } from '.
 import { loadJSON, getWords } from '../core/content.js';
 import { play, stop } from '../core/audio.js';
 import { makeLookup } from '../core/lookup.js';
-import { esc, icon, mount, cefrBadge, toast, onLeave } from '../ui.js';
+import { esc, icon, mount, cefrBadge, toast, onLeave, more } from '../ui.js';
 import { runQuiz, mistakesHtml } from './quiz.js';
 import { ensureWordCard } from './dictionary.js';
 import { saveMistakes } from '../core/mistakes.js';
@@ -29,12 +29,10 @@ export async function renderReadingHome(root) {
 
   const card = (t) => {
     const p = progress.get(t.id);
-    return `<a class="ea-card ea-card-link" href="#/leitura/${esc(t.id)}">
-      <div class="ea-card-row">${cefrBadge(t.cefr)}<span class="ea-meta">${t.readingMinutes} min${p?.completed ? ' · lido' : ''}</span></div>
-      <h3 lang="en">${esc(t.titleEn)}</h3>
-      <p class="ea-meta">${esc(t.subthemePt ?? t.themePt)} · ${t.wordCount} palavras</p>
-      ${p ? `<div class="ea-bar success"><span style="width:${Math.round(p.bestScore * 100)}%"></span></div>` : ''}
-    </a>`;
+    return `<a class="ea-row" href="#/leitura/${esc(t.id)}">
+      <span class="ea-row-text"><span class="ea-row-title" lang="en" style="display:block">${esc(t.titleEn)}</span></span>
+      <span class="ea-row-detail" style="font-size:.88rem">${p?.completed ? `<span style="color:var(--success)" aria-label="Lido">${icon('check', 18)}</span>` : `${t.readingMinutes} min`}</span>
+      <span class="ea-chev">${icon('chevron', 16)}</span></a>`;
   };
 
   // Um nível: cabeçalho + blocos em ordem alfabética, textos por título
@@ -46,15 +44,14 @@ export async function renderReadingHome(root) {
     const names = Object.keys(blocks).sort((a, b) => a.localeCompare(b, 'pt-BR'));
     return `<section class="ea-section ea-read-level">
       <div class="ea-read-level-head">${cefrBadge(lv)}<span class="ea-read-level-title">${LEVEL_PT[lv]}</span>
-        <span class="ea-meta">${read(list)} de ${list.length} lidos</span></div>
+        ${read(list) ? `<span class="ea-meta">${read(list)} de ${list.length} lidos</span>` : ''}</div>
       ${names.map((name) => `<p class="ea-read-block">${esc(name)}</p>
-        <div class="ea-read-cards">${blocks[name].sort((a, b) => a.titleEn.localeCompare(b.titleEn)).map(card).join('')}</div>`).join('')}
+        <div class="ea-list">${blocks[name].sort((a, b) => a.titleEn.localeCompare(b.titleEn)).map(card).join('')}</div>`).join('')}
     </section>`;
   };
 
   const draw = () => mount(root, `
-    <div class="ea-hero" data-art="reading" style="--mod-ink:#8A5A00"><a class="ea-back" href="#/estudar">${icon('back', 22)}Estudar</a><span class="ea-hud">Módulo · Leitura</span><h1 class="ea-large-title">Leitura</h1></div>
-    <p class="ea-sub" style="margin-top:-8px">${texts.length} textos com áudio · ${read(texts)} lidos</p>
+    <div class="ea-hero" data-art="reading" style="--mod-ink:#8A5A00"><a class="ea-back" href="#/estudar">${icon('back', 22)}Estudar</a><h1 class="ea-large-title">Leitura</h1></div>
     <div class="ea-ruler" role="group" aria-label="Filtrar por nível" style="--cols:${1 + LEVELS.filter((lv) => byLevel[lv].length).length}">
       <button class="ea-dict-chip" data-action="level" data-level="all" aria-pressed="${readingFilter === 'all'}"><b>Todos</b><span>${texts.length}</span></button>
       ${LEVELS.filter((lv) => byLevel[lv].length).map((lv) => `<button class="ea-dict-chip" data-action="level" data-level="${lv}" data-cefr="${lv}" aria-pressed="${readingFilter === lv}" aria-label="${lv}: ${byLevel[lv].length} textos"><b>${lv}</b><span>${byLevel[lv].length}</span></button>`).join('')}
@@ -111,10 +108,9 @@ export async function renderReadingText(root, { params, navigate }) {
     <div style="display:flex;gap:8px;align-items:center">${cefrBadge(t.cefr)}<span class="ea-sub">${esc(t.subthemePt ?? t.themePt)} · ${t.readingMinutes} min</span></div>
     <h1 class="ea-h2" style="font-size:1.65rem" lang="en">${esc(t.titleEn)}</h1>
     <div class="ea-card ea-reading" lang="en">${t.sentences.map(sentenceHtml).join('')}</div>
-    <p class="ea-foot">Toque em qualquer palavra para ver a tradução e enviá-la aos Flashcards.</p>
-    <section class="ea-section"><p class="ea-section-title">Glossário</p>
-      <div class="ea-list">${t.glossary.map((g) => `<div class="ea-row"><span class="ea-row-text"><span class="ea-row-title" lang="en">${esc(g.term)}</span></span><span class="ea-row-detail" style="font-size:.88rem">${esc(g.pt)}</span></div>`).join('')}</div>
-    </section>
+    <p class="ea-foot">Toque em uma palavra para ver a tradução.</p>
+    ${more('Glossário', `
+      <div class="ea-list">${t.glossary.map((g) => `<div class="ea-row"><span class="ea-row-text"><span class="ea-row-title" lang="en">${esc(g.term)}</span></span><span class="ea-row-detail" style="font-size:.88rem">${esc(g.pt)}</span></div>`).join('')}</div>`)}
     <button class="ea-btn ea-btn-filled ea-btn-block" data-action="questions">Responder ${t.questions.length} perguntas</button>
     <div class="ea-player">
       <button class="ea-audio-btn${state.playing ? ' is-playing' : ''}" data-action="toggle" aria-label="${state.playing ? 'Pausar leitura' : 'Ouvir o texto'}">${icon('speaker', 22)}</button>

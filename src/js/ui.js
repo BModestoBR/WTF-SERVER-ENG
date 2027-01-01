@@ -89,6 +89,11 @@ export function onLeave(root, fn) {
   root.addEventListener('ea:leave', fn, { once: true });
 }
 
+/** Detalhe recolhido: a tela mostra só o título, o conteúdo abre no toque. */
+export function more(title, html) {
+  return `<details class="ea-more"><summary>${title}${icon('chevron', 16)}</summary><div class="ea-more-body">${html}</div></details>`;
+}
+
 /** Aviso rápido no rodapé. */
 let toastTimer = null;
 /** Singular ou plural conforme o número: plural(1, 'cartão', 'cartões') → "1 cartão". */

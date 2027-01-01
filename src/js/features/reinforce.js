@@ -45,14 +45,14 @@ export async function renderReinforceHome(root) {
     <div class="ea-topbar"><a class="ea-back" href="#/trilha">${icon('back', 22)}Início</a></div>
     <div style="display:flex;flex-direction:column;gap:4px">
       <h1 class="ea-h2" style="font-size:1.65rem">Pontos de reforço</h1>
-      <p class="ea-sub">O app junta os seus erros da Trilha, da Gramática e da Leitura e mostra onde vale treinar agora. Erros recentes pesam mais; quando você acerta 3 seguidas, o assunto sai da lista.</p>
+      <p class="ea-sub">Onde você mais erra. Acerte 3 seguidas e o assunto sai da lista.</p>
     </div>
     ${list.length
       ? `<section class="ea-section"><div class="ea-list">${list.map(weakRow).join('')}</div></section>`
       : `<div class="ea-empty">
            <span class="ea-medal gold" style="width:72px;height:72px">${icon('check', 34)}</span>
            <h2 class="ea-h2">${count < 10 ? 'Ainda não há dados suficientes' : 'Nada para reforçar agora'}</h2>
-           <p class="ea-sub">${count < 10 ? 'Faça alguns exercícios na Trilha, na Gramática ou na Leitura. Os pontos de reforço aparecem aqui.' : 'Você está acertando nas áreas que treinou. Continue na Trilha.'}</p>
+           <p class="ea-sub">${count < 10 ? 'Faça alguns exercícios e volte aqui.' : 'Continue na Trilha.'}</p>
          </div>`}
     <div class="ea-bottom"><a class="ea-btn ea-btn-tinted ea-btn-block" href="#/flashcards/praticar/deck.mistakes">${icon('cards', 18)}Praticar o baralho "Meus erros"</a></div>`);
 }

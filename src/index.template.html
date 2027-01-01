@@ -911,6 +911,13 @@ body { font-feature-settings: 'cv11', 'ss01'; -webkit-font-smoothing: antialiase
 /* Trilha: unidades futuras compactadas */
 .ea-future > summary { list-style: none; cursor: pointer; }
 .ea-future > summary::-webkit-details-marker, .ea-unit-fold > summary::-webkit-details-marker { display: none; }
+.ea-more > summary { list-style: none; display: flex; align-items: center; gap: 6px; min-height: 44px; cursor: pointer; color: var(--label-secondary); font-size: .88rem; font-weight: 600; }
+.ea-more > summary::-webkit-details-marker { display: none; }
+.ea-more > summary .ea-icon { transition: transform .2s; }
+.ea-more[open] > summary .ea-icon { transform: rotate(90deg); }
+.ea-more-body { display: flex; flex-direction: column; gap: 10px; }
+.ea-card .ea-more { margin: -4px 0 -10px; }
+.ea-card .ea-more[open] { margin-bottom: 0; }
 .ea-future[open] > summary { margin-bottom: 4px; }
 .ea-future-list { display: flex; flex-direction: column; gap: 8px; }
 .ea-unit-fold { background: #fff; border-radius: 16px; box-shadow: 0 1px 0 #DCE6F2, 0 6px 18px rgba(16, 60, 110, 0.05); padding: 0 12px; }

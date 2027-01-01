@@ -3,11 +3,11 @@
 //  backup (exportar/importar) e diagnóstico do modo offline
 // =============================================================
 
-import { db, exportBackup, importBackup, readBackup, markBackupSaved, lastBackupAt, progressSummary, storageEstimate, requestPersistentStorage, dayKey, isMastered, CONTENT_KIND } from '../core/db.js';
+import { db, exportBackup, importBackup, readBackup, markBackupSaved, lastBackupAt, progressSummary, storageEstimate, requestPersistentStorage, dayKey, isMastered } from '../core/db.js';
 import { getUnits } from '../core/content.js';
 import { voiceName } from '../core/tts.js';
-import { packStatus, downloadPacks, installedCount, refreshInstalled } from '../core/audio.js';
-import { esc, icon, mount, toast, num, openSheet } from '../ui.js';
+import { packStatus, downloadPacks, refreshInstalled } from '../core/audio.js';
+import { esc, icon, mount, toast, num, openSheet, more } from '../ui.js';
 import { offerVoices } from './voices.js';
 import { skillSummary, weakAreas } from '../core/weakness.js';
 
@@ -21,8 +21,8 @@ function fmtDate(iso, withTime = false) {
 }
 
 export async function renderProfile(root, ctx) {
-  const [units, cards, phases, favorites, content, storage, persisted] = await Promise.all([
-    getUnits(), db.getAll('flashcards'), db.getAll('phaseProgress'), db.getAll('favorites'), db.getAll('contentProgress'),
+  const [units, cards, phases, storage, persisted] = await Promise.all([
+    getUnits(), db.getAll('flashcards'), db.getAll('phaseProgress'),
     storageEstimate(), navigator.storage?.persisted?.() ?? Promise.resolve(false),
   ]);
   const [packs, placementsAll] = await Promise.all([
@@ -35,10 +35,10 @@ export async function renderProfile(root, ctx) {
   const lastBackup = await lastBackupAt();
   const daysSince = lastBackup ? Math.floor((Date.now() - Date.parse(lastBackup)) / 86400000) : null;
   const backupStatus = lastBackup
-    ? `Último backup: ${fmtDate(lastBackup)} (${daysSince === 0 ? 'hoje' : daysSince === 1 ? 'ontem' : `há ${daysSince} dias`})`
-    : 'Nenhum backup salvo neste iPhone ainda';
+    ? `Último: ${daysSince === 0 ? 'hoje' : daysSince === 1 ? 'ontem' : `há ${daysSince} dias`}`
+    : 'Ainda não feito';
+  const measured = skills.filter((k) => k.rate !== null);
   const skillRow = (k) => {
-    if (k.rate === null) return `<div class="ea-row"><span class="ea-row-text"><span class="ea-row-title">${esc(k.titlePt)}</span><span class="ea-row-sub" style="display:block">Sem exercícios nos últimos 30 dias</span></span></div>`;
     const pct = Math.round(k.rate * 100);
     const delta = k.prevRate === null ? null : pct - Math.round(k.prevRate * 100);
     const trend = delta === null ? '' : delta > 0 ? `<span class="ea-trend up">+${delta} pts</span>` : delta < 0 ? `<span class="ea-trend down">${delta} pts</span>` : '<span class="ea-trend">estável</span>';
@@ -46,35 +46,29 @@ export async function renderProfile(root, ctx) {
     return `<div class="ea-row ea-skill-row"><span class="ea-row-text">
         <span class="ea-skill-head"><span class="ea-row-title">${esc(k.titlePt)}</span><span class="ea-skill-pct">${pct}% de acerto ${trend}</span></span>
         <span class="ea-skill-bar"><span style="width:${pct}%;background:${color}"></span></span>
-        <span class="ea-row-sub" style="display:block">${num(k.total)} ${k.total === 1 ? 'resposta' : 'respostas'} nos últimos 30 dias</span>
       </span></div>`;
   };
   const totalPhases = units.reduce((n, u) => n + u.phases.length, 0);
   const mastered = cards.filter(isMastered).length;
   const passed = phases.filter((p) => p.passed).length;
-  const doneOf = (kind) => content.filter((c) => c.kind === kind && c.completed).length;
   const swReady = Boolean(navigator.serviceWorker?.controller);
   const voice = voiceName();
 
   mount(root, `
-    <div class="ea-hero" data-art="profile"><span class="ea-hud">Player 1</span><div class="ea-nav"><h1 class="ea-large-title">Perfil</h1></div></div>
+    <div class="ea-hero" data-art="profile"><div class="ea-nav"><h1 class="ea-large-title">Perfil</h1></div></div>
 
     <div class="ea-grid2">
-      <div class="ea-tile"><span class="ea-stat">${passed}</span><span class="ea-sub">de ${num(totalPhases)} fases da Trilha aprovadas</span></div>
+      <div class="ea-tile"><span class="ea-stat">${passed}</span><span class="ea-sub">de ${num(totalPhases)} fases</span></div>
       <div class="ea-tile"><span class="ea-stat">${mastered}</span><span class="ea-sub">${mastered === 1 ? 'cartão dominado' : 'cartões dominados'} de ${num(cards.length)}</span></div>
-      <div class="ea-tile"><span class="ea-stat">${doneOf(CONTENT_KIND.GRAMMAR_TOPIC)}</span><span class="ea-sub">${doneOf(CONTENT_KIND.GRAMMAR_TOPIC) === 1 ? 'tópico de gramática concluído' : 'tópicos de gramática concluídos'}</span></div>
-      <div class="ea-tile"><span class="ea-stat">${doneOf(CONTENT_KIND.READING_TEXT)}</span><span class="ea-sub">${doneOf(CONTENT_KIND.READING_TEXT) === 1 ? 'texto lido' : 'textos lidos'}</span></div>
-      <div class="ea-tile"><span class="ea-stat">${doneOf(CONTENT_KIND.PHRASE)}</span><span class="ea-sub">${doneOf(CONTENT_KIND.PHRASE) === 1 ? 'frase dominada' : 'frases dominadas'}</span></div>
-      <div class="ea-tile"><span class="ea-stat">${favorites.length}</span><span class="ea-sub">${favorites.length === 1 ? 'palavra favorita' : 'palavras favoritas'}</span></div>
     </div>
 
     <div class="ea-list">
-      <a class="ea-row" href="#/teste-nivel"><span class="ea-row-icon" style="background:var(--accent)">${icon('test', 18)}</span><span class="ea-row-text"><span class="ea-row-title">Teste de Nível</span></span><span class="ea-row-detail">${lastPlacement ? esc(lastPlacement.overall) : 'Fazer'}</span><span class="ea-chev">${icon('chevron', 16)}</span></a>
+      <a class="ea-row" href="#/nivel"><span class="ea-row-icon" style="background:var(--accent)">${icon('test', 18)}</span><span class="ea-row-text"><span class="ea-row-title">Teste de Nível</span></span><span class="ea-row-detail">${lastPlacement ? esc(lastPlacement.overall) : 'Fazer'}</span><span class="ea-chev">${icon('chevron', 16)}</span></a>
     </div>
 
-    <section class="ea-section"><p class="ea-section-title">Desempenho por habilidade</p>
-      <div class="ea-list">${skills.map(skillRow).join('')}</div>
-      <a class="ea-row ea-row-link" href="#/reforco" style="margin-top:8px;border-radius:14px"><span class="ea-row-icon" style="background:var(--danger)">${icon('target', 18)}</span><span class="ea-row-text"><span class="ea-row-title">Pontos de reforço</span><span class="ea-row-sub" style="display:block">${weak.length ? `${weak.length} ${weak.length === 1 ? 'assunto para treinar' : 'assuntos para treinar'}` : 'Nada pendente agora'}</span></span><span class="ea-chev">${icon('chevron', 16)}</span></a>
+    <section class="ea-section">${measured.length ? '<p class="ea-section-title">Desempenho · 30 dias</p>' : ''}
+      ${measured.length ? `<div class="ea-list">${measured.map(skillRow).join('')}</div>` : ''}
+      <a class="ea-row ea-row-link" href="#/reforco" style="margin-top:8px;border-radius:14px"><span class="ea-row-icon" style="background:var(--danger)">${icon('target', 18)}</span><span class="ea-row-text"><span class="ea-row-title">Pontos de reforço</span><span class="ea-row-sub" style="display:block">${weak.length ? `${weak.length} ${weak.length === 1 ? 'assunto para treinar' : 'assuntos para treinar'}` : 'Nada pendente'}</span></span><span class="ea-chev">${icon('chevron', 16)}</span></a>
     </section>
 
     ${lastPlacement ? `<section class="ea-section"><p class="ea-section-title">Nível CEFR por habilidade (teste de nível)</p>
@@ -82,34 +76,31 @@ export async function renderProfile(root, ctx) {
         <div class="ea-row"><span class="ea-row-text"><span class="ea-row-title" style="display:block">${label}</span><span class="ea-row-sub" style="display:block">${placementsAll.map((p) => p.levels[k]).reverse().join(' → ')}</span></span><span class="ea-badge">${esc(lastPlacement.levels[k])}</span></div>`).join('')}
       </div></section>` : ''}
 
-    <div><p class="ea-section-title">Áudios naturais</p>
+    <div><p class="ea-section-title">Áudio</p>
       <div class="ea-list">
-        <div class="ea-row"><span class="ea-row-icon" style="background:#6B3FC4">${icon('speaker', 18)}</span><span class="ea-row-text"><span class="ea-row-title" style="display:block">${packs.total ? `${packs.installed} de ${packs.total} pacotes no iPhone` : 'Ainda não publicados'}</span>
-          <span class="ea-row-sub" style="display:block">${packs.total ? `${installedCount()} áudios prontos para uso offline` : 'Enquanto isso, o app usa a voz do iPhone.'}</span></span>
+        <div class="ea-row"><span class="ea-row-icon" style="background:#6B3FC4">${icon('speaker', 18)}</span><span class="ea-row-text"><span class="ea-row-title" style="display:block">${packs.total ? `${packs.pending.length ? 'Vozes naturais' : 'Vozes instaladas'}` : 'Ainda não publicados'}</span>
+          <span class="ea-row-sub" style="display:block">${packs.total ? `${packs.pending.length ? 'Use o Wi-Fi' : 'Funcionam sem internet'}` : 'Enquanto isso, o app usa a voz do iPhone.'}</span></span>
           ${packs.pending.length ? `<button class="ea-btn ea-btn-tinted" data-action="download" style="min-height:36px;padding:0 12px;font-size:.88rem">Baixar ${(packs.pendingBytes / 1048576).toFixed(0)} MB</button>` : ''}</div>
       </div>
-      ${packs.pending.length ? '<p class="ea-foot" style="margin:8px 0 0 16px">Use Wi-Fi. Depois disso os áudios funcionam em modo avião.</p>' : ''}
     </div>
 
-    <div><p class="ea-section-title">Backup do progresso</p>
+    <div><p class="ea-section-title">Backup</p>
       <div class="ea-list">
         <button class="ea-row" data-action="export"><span class="ea-row-icon" style="background:var(--accent)">${icon('download', 18)}</span><span class="ea-row-text"><span class="ea-row-title" style="display:block">Salvar backup</span><span class="ea-row-sub" style="display:block">${esc(backupStatus)}</span></span></button>
-        <label class="ea-row" style="cursor:pointer"><span class="ea-row-icon" style="background:#2348D8">${icon('upload', 18)}</span><span class="ea-row-text"><span class="ea-row-title" style="display:block">Restaurar backup</span><span class="ea-row-sub" style="display:block">Mostra o conteúdo do arquivo antes de restaurar</span></span>
+        <label class="ea-row" style="cursor:pointer"><span class="ea-row-icon" style="background:#2348D8">${icon('upload', 18)}</span><span class="ea-row-text"><span class="ea-row-title" style="display:block">Restaurar backup</span></span>
           <input type="file" accept="application/json,.json" data-change="import" style="position:absolute;opacity:0;width:1px;height:1px"></label>
       </div>
-      <p class="ea-foot" style="margin:8px 0 0 16px">No iPhone, toque em "Salvar em Arquivos" e escolha o <strong>iCloud Drive</strong>: assim o backup não se perde se você trocar de aparelho ou apagar o app.</p>
+      <p class="ea-foot" style="margin:8px 0 0 16px">Salve em Arquivos › <strong>iCloud Drive</strong>.</p>
     </div>
 
-    <div><p class="ea-section-title">Diagnóstico</p>
+    ${more(`Sobre o app · versão ${APP_VERSION}`, `
       <div class="ea-list">
         <div class="ea-row"><span class="ea-row-text"><span class="ea-row-title">Funciona sem internet</span></span><span class="ea-row-detail">${swReady ? 'Sim' : 'Abra de novo com internet'}</span></div>
         <div class="ea-row"><span class="ea-row-text"><span class="ea-row-title">Armazenamento protegido</span></span><span class="ea-row-detail">${persisted ? 'Sim' : 'Não'}</span></div>
         <div class="ea-row"><span class="ea-row-text"><span class="ea-row-title">Espaço usado</span></span><span class="ea-row-detail">${storage ? `${storage.usageMB.toFixed(1)} MB` : '—'}</span></div>
         <div class="ea-row"><span class="ea-row-text"><span class="ea-row-title">Voz em inglês</span></span><span class="ea-row-detail" style="font-size:.88rem">${voice ? esc(voice) : 'Não encontrada'}</span></div>
-        <div class="ea-row"><span class="ea-row-text"><span class="ea-row-title">Versão</span></span><span class="ea-row-detail">${APP_VERSION}</span></div>
       </div>
-      <p class="ea-foot" style="margin:8px 0 0 16px">Dica: para uma voz mais natural, baixe uma voz "Aprimorada" ou "Premium" em inglês (EUA) em Ajustes › Acessibilidade › Conteúdo Falado › Vozes.</p>
-    </div>
+      <p class="ea-foot" style="margin:8px 0 0 16px">Voz mais natural: Ajustes › Acessibilidade › Conteúdo Falado › Vozes › Inglês (EUA), "Premium".</p>`)}
     ${persisted ? '' : `<button class="ea-btn ea-btn-plain" data-action="persist">${icon('shield', 20)}Proteger meus dados</button>`}
   `, {
     export: async () => {

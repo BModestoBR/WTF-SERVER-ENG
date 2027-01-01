@@ -6,7 +6,7 @@
 
 import { db, getProfile, newContentProgress, CONTENT_KIND, CEFR } from '../core/db.js';
 import { loadJSON } from '../core/content.js';
-import { esc, icon, mount, audioButton, cefrBadge } from '../ui.js';
+import { esc, icon, mount, audioButton, cefrBadge, more } from '../ui.js';
 import { runQuiz, mistakesHtml } from './quiz.js';
 import { saveMistakes } from '../core/mistakes.js';
 
@@ -25,8 +25,7 @@ export async function renderGrammarHome(root) {
   const draw = () => {
     const list = topics.filter((t) => t.cefr === selectedLevel).sort((a, b) => a.order - b.order);
     mount(root, `
-      <div class="ea-hero" data-art="grammar" style="--mod-ink:#2348D8"><a class="ea-back" href="#/estudar">${icon('back', 22)}Estudar</a><span class="ea-hud">Módulo · Gramática</span><h1 class="ea-large-title">Gramática</h1></div>
-      <p class="ea-sub" style="margin-top:-8px">Na ordem em que vale a pena estudar, com foco no que você usa para falar.</p>
+      <div class="ea-hero" data-art="grammar" style="--mod-ink:#2348D8"><a class="ea-back" href="#/estudar">${icon('back', 22)}Estudar</a><h1 class="ea-large-title">Gramática</h1></div>
       <div class="ea-seg" role="group" aria-label="Nível CEFR">
         ${levels.map((lv) => `<button data-action="level" data-level="${lv}" aria-pressed="${lv === selectedLevel}">${lv}</button>`).join('')}
       </div>
@@ -35,11 +34,10 @@ export async function renderGrammarHome(root) {
           const p = done.get(t.id);
           return `<a class="ea-row" href="#/gramatica/${esc(t.id)}">
             <span class="ea-row-icon ea-step-num" style="background:${p?.completed ? 'var(--success)' : '#6B3FC4'}">${p?.completed ? icon('check', 18) : i + 1}</span>
-            <span class="ea-row-text"><span class="ea-row-title" style="display:block">${esc(t.titleEn)}</span><span class="ea-row-sub" style="display:block">${esc(t.titlePt)}${p ? ` · melhor nota ${Math.round(p.bestScore * 100)}%` : ''}</span></span>
+            <span class="ea-row-text"><span class="ea-row-title" style="display:block">${esc(t.titleEn)}</span><span class="ea-row-sub" style="display:block">${esc(t.titlePt)}${p ? ` · ${Math.round(p.bestScore * 100)}%` : ''}</span></span>
             <span class="ea-chev">${icon('chevron', 16)}</span></a>`;
         }).join('')}
       </div>
-      <p class="ea-foot">${list.length} tópicos no nível ${selectedLevel} · ${topics.length} no total.</p>
     `, {
       level: (el) => { selectedLevel = el.dataset.level; draw(); },
     });
@@ -61,12 +59,12 @@ export async function renderGrammarTopic(root, { params, navigate }) {
     </div>
 
     <section class="ea-section">
-      <p class="ea-section-title">1 · Explicação</p>
+      <p class="ea-section-title">Explicação</p>
       <div class="ea-card"><p class="ea-text" style="line-height:1.5">${esc(t.explanationPt)}</p></div>
     </section>
 
     <section class="ea-section">
-      <p class="ea-section-title">2 · Estrutura</p>
+      <p class="ea-section-title">Estrutura</p>
       <div class="ea-list">
         ${t.formula.map((f) => `<div class="ea-row" style="flex-direction:column;align-items:flex-start;gap:4px">
           <span class="ea-foot">${esc(f.labelPt ?? FORM_PT[f.form] ?? f.form)}</span>
@@ -76,7 +74,7 @@ export async function renderGrammarTopic(root, { params, navigate }) {
     </section>
 
     <section class="ea-section">
-      <p class="ea-section-title">3 · Exemplos</p>
+      <p class="ea-section-title">Exemplos</p>
       <div class="ea-list">
         ${t.examples.map((ex) => `<div class="ea-row ea-example">
           <div style="flex:1"><span class="ea-foot" style="display:block">${esc(ex.labelPt ?? FORM_PT[ex.form] ?? ex.form)}</span>
@@ -87,27 +85,22 @@ export async function renderGrammarTopic(root, { params, navigate }) {
       </div>
     </section>
 
-    <section class="ea-section">
-      <p class="ea-section-title">4 · Comparação com o português</p>
+    ${more('Comparação com o português', `
       <div class="ea-card"><p class="ea-text" style="line-height:1.5">${esc(t.comparisonPt)}</p></div>
-      ${t.commonMistakes.length ? `<div class="ea-list" style="margin-top:12px">
+      ${t.commonMistakes.length ? `<div class="ea-list" >
         ${t.commonMistakes.map((m) => `<div class="ea-row" style="flex-direction:column;align-items:flex-start;gap:4px">
           <span class="ea-mistake-wrong" lang="en">${icon('xmark', 16)}${esc(m.wrong)}</span>
           <span class="ea-mistake-right" lang="en">${icon('check', 16)}${esc(m.right)}</span>
           <span class="ea-foot">${esc(m.whyPt)}</span>
         </div>`).join('')}
-      </div>` : ''}
-    </section>
-
-    <section class="ea-section">
-      <p class="ea-section-title">5 · Resumo rápido (cola)</p>
-      <div class="ea-note" style="background:var(--accent-soft)"><strong style="color:var(--accent-ink)">Para lembrar</strong>
+      </div>` : ''}`)}
+    ${more('Resumo', `
+      <div class="ea-note" style="background:var(--accent-soft)">
         ${t.cheatSheetPt.map((line) => `<p>• ${esc(line)}</p>`).join('')}
-      </div>
-    </section>
+      </div>`)}
 
     <div class="ea-bottom">
-      <button class="ea-btn ea-btn-filled ea-btn-block" data-action="practice">6 · Exercícios de fixação (${t.exercises.length})</button>
+      <button class="ea-btn ea-btn-filled ea-btn-block" data-action="practice">Praticar</button>
     </div>
   `, { practice });
 

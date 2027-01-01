@@ -11,7 +11,7 @@
 import { db, newFlashcard, newReviewLog, getSettings, saveSettings, isMastered, CARD_MODE, CARD_STATE, CONTENT_KIND } from '../core/db.js';
 import { getWords, getUnits, loadJSON } from '../core/content.js';
 import { schedule, previewIntervals } from '../core/fsrs.js';
-import { esc, icon, mount, audioButton, toast, shuffle, plural } from '../ui.js';
+import { esc, icon, mount, audioButton, toast, shuffle, plural, more } from '../ui.js';
 
 const SESSION_LIMIT = 30;
 const LEARN_AHEAD = 20 * 60 * 1000; // cartões em aprendizagem voltam na mesma sessão
@@ -120,19 +120,18 @@ export async function renderCardsHome(root, { navigate }) {
     return `<a class="ea-row" href="#/flashcards/baralho/${esc(id)}">
       <span class="ea-row-icon" style="background:${info.color}">${icon(info.icon, 18)}</span>
       <span class="ea-row-text"><span class="ea-row-title" style="display:block">${esc(info.title)}</span>
-        <span class="ea-row-sub" style="display:block">${plural(d.total, 'cartão', 'cartões')} · ${plural(d.mastered, 'dominado', 'dominados')}</span></span>
+        <span class="ea-row-sub" style="display:block">${plural(d.total, 'cartão', 'cartões')}</span></span>
       ${d.due ? `<span class="ea-due-pill">${d.due} hoje</span>` : `<span class="ea-row-detail">${icon('check', 18)}</span>`}
       <span class="ea-chev">${icon('chevron', 16)}</span>
     </a>`;
   };
 
   mount(root, `
-    <div class="ea-hero" data-art="cards"><span class="ea-hud">Treino diário</span><div class="ea-nav"><h1 class="ea-large-title">Revisar</h1></div></div>
+    <div class="ea-hero" data-art="cards"><div class="ea-nav"><h1 class="ea-large-title">Revisar</h1></div></div>
     <div class="ea-card" style="align-items:center;text-align:center;gap:6px;padding:22px 16px">
       <span class="ea-stat">${due.length}</span>
       <span class="ea-sub">${due.length === 1 ? 'cartão para revisar hoje' : 'cartões para revisar hoje'}</span>
-      <span class="ea-foot">${plural(cards.length, 'cartão', 'cartões')} no total · ${plural(mastered, 'dominado', 'dominados')}</span>
-      <button class="ea-btn ea-btn-filled ea-btn-block" data-action="review" style="margin-top:10px"${due.length ? '' : ' disabled'}>${due.length ? `Revisar agora (${Math.min(due.length, SESSION_LIMIT)})` : 'Tudo em dia por hoje'}</button>
+      <button class="ea-btn ea-btn-filled ea-btn-block" data-action="review" style="margin-top:10px"${due.length ? '' : ' disabled'}>${due.length ? `Revisar agora (${Math.min(due.length, SESSION_LIMIT)})` : 'Tudo em dia'}</button>
     </div>
     <div>
       <p class="ea-section-title">Como estudar</p>
@@ -141,29 +140,21 @@ export async function renderCardsHome(root, { navigate }) {
         <button data-action="mode" data-mode="${CARD_MODE.PT_TO_EN}" aria-pressed="${settings.cardMode === CARD_MODE.PT_TO_EN}">PT → EN</button>
         <button data-action="mode" data-mode="${CARD_MODE.AUDIO_TO_MEANING}" aria-pressed="${settings.cardMode === CARD_MODE.AUDIO_TO_MEANING}">Áudio</button>
       </div>
-      <p class="ea-foot" style="margin:6px 4px 0">${{ [CARD_MODE.EN_TO_PT]: 'Você vê o inglês e lembra o significado.', [CARD_MODE.PT_TO_EN]: 'Você vê o português e diz em inglês.', [CARD_MODE.AUDIO_TO_MEANING]: 'Você só ouve e lembra o significado.' }[settings.cardMode] ?? ''}</p>
     </div>
     <div>
       <p class="ea-section-title">Seus baralhos</p>
       ${decks.length ? `<div class="ea-list">${decks.map(deckRow).join('')}</div>` : `
-        <div class="ea-card" style="gap:6px">
-          <span class="ea-text" style="font-weight:700">Seus baralhos aparecem aqui sozinhos</span>
-          <span class="ea-sub">• Ao aprovar uma fase da Trilha, as palavras dela viram cartões.</span>
-          <span class="ea-sub">• Questões que você erra entram em "Meus erros".</span>
-          <span class="ea-sub">• Ou adicione um baralho pronto de frases logo abaixo.</span>
-        </div>`}
+        <div class="ea-card"><span class="ea-sub">As palavras das fases que você concluir aparecem aqui.</span></div>`}
     </div>
     ${missingThemes.length ? `
-      <div>
-        <p class="ea-section-title">Baralhos prontos de frases</p>
+      ${more('Adicionar baralho de frases', `
         <div class="ea-list">${missingThemes.map((t) => `
           <div class="ea-row">
             <span class="ea-row-icon" style="background:#6B3FC4">${icon('wave', 18)}</span>
-            <span class="ea-row-text"><span class="ea-row-title" style="display:block">${esc(t.titlePt)}</span><span class="ea-row-sub" style="display:block">${plural(t.phrases.length, 'frase', 'frases')}</span></span>
-            <button class="ea-btn ea-btn-tinted ea-btn-sm" data-action="addTheme" data-theme="${esc(t.id)}">${icon('plus', 16)}Adicionar</button>
+            <span class="ea-row-text"><span class="ea-row-title" style="display:block">${esc(t.titlePt)}</span></span>
+            <button class="ea-btn ea-btn-tinted ea-btn-sm" data-action="addTheme" data-theme="${esc(t.id)}" aria-label="Adicionar ${esc(t.titlePt)}">${icon('plus', 16)}</button>
           </div>`).join('')}
-        </div>
-      </div>` : ''}
+        </div>`)}` : ''}
   `, {
     review: () => navigate('#/flashcards/revisar'),
     mode: async (el) => {

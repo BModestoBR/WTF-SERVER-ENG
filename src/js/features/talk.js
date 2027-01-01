@@ -13,7 +13,7 @@ import { pickStudyWords } from '../core/talk-words.js';
 import { audioMode, canListen, listen, wakeMic } from '../core/voice-capture.js';
 import { speakLive, stop as stopVoice } from '../core/tts.js';
 import { stop as stopAudio } from '../core/audio.js';
-import { esc, icon, mount, onLeave, plural } from '../ui.js';
+import { esc, icon, mount, onLeave, plural, more } from '../ui.js';
 
 const KEY_PAGE = 'https://aistudio.google.com/apikey';
 const LINK_KEY = 'ea-john-chave'; // { key, models }
@@ -21,13 +21,13 @@ const TIME_KEY = 'ea-john-tempo';
 const LOG_KEY = 'ea-john-conversa';
 
 const SCENES = [
-  { id: 'livre', title: 'Conversa livre', sub: 'O John puxa assunto e dá continuidade', open: ['Hi! Good to see you. How is your day going?', 'Hey there! What did you do yesterday?', 'Hi! Tell me, what are you working on these days?'] },
-  { id: 'reuniao', title: 'Reunião de trabalho', sub: 'Explique seu projeto a um colega', open: ["Hi, thanks for joining. I'm Alex. Can you tell me about your project?"] },
-  { id: 'entrevista', title: 'Entrevista de emprego', sub: 'Fale da sua experiência', open: ["Hello, nice to meet you. I'm Jordan. Can you tell me a little about yourself?"] },
-  { id: 'hotel', title: 'Chegada ao hotel', sub: 'Check-in com um imprevisto', open: ['Good evening, welcome to our hotel. What name is the booking under?'] },
-  { id: 'restaurante', title: 'Restaurante', sub: 'Peça, pergunte e pague', open: ['Hi, welcome! Here is the menu. Can I get you something to drink?'] },
-  { id: 'viagem', title: 'No aeroporto', sub: 'Mala perdida e voo atrasado', open: ["Hello. I'm sorry, your flight is delayed. Where are you flying to today?"] },
-  { id: 'telefone', title: 'Ligação de suporte', sub: 'Resolva um problema por telefone', open: ['Thank you for calling support. What can I help you with today?'] },
+  { id: 'livre', title: 'Conversa livre', open: ['Hi! Good to see you. How is your day going?', 'Hey there! What did you do yesterday?', 'Hi! Tell me, what are you working on these days?'] },
+  { id: 'reuniao', title: 'Reunião de trabalho', open: ["Hi, thanks for joining. I'm Alex. Can you tell me about your project?"] },
+  { id: 'entrevista', title: 'Entrevista de emprego', open: ["Hello, nice to meet you. I'm Jordan. Can you tell me a little about yourself?"] },
+  { id: 'hotel', title: 'Chegada ao hotel', open: ['Good evening, welcome to our hotel. What name is the booking under?'] },
+  { id: 'restaurante', title: 'Restaurante', open: ['Hi, welcome! Here is the menu. Can I get you something to drink?'] },
+  { id: 'viagem', title: 'No aeroporto', open: ["Hello. I'm sorry, your flight is delayed. Where are you flying to today?"] },
+  { id: 'telefone', title: 'Ligação de suporte', open: ['Thank you for calling support. What can I help you with today?'] },
 ];
 
 const WHY = {
@@ -222,15 +222,15 @@ export async function renderTalk(root) {
     } catch (error) { if (mine === turn) fail(error); }
   };
 
-  const STATUS = { parado: 'Toque no microfone para falar', abrindo: 'Espere o bip para falar…', ouvindo: 'Pode falar. Eu envio quando você parar.', pensando: 'John está pensando…', falando: 'John está falando. Toque para responder.', corrigindo: 'Preparando suas correções…' };
+  const STATUS = { parado: 'Toque no microfone para falar', abrindo: 'Espere o bip para falar…', ouvindo: 'Pode falar', pensando: 'John está pensando…', falando: 'John está falando', corrigindo: 'Preparando suas correções…' };
 
   const views = {
     inicio: () => `
-      <div class="ea-hero" style="--mod-ink:#2348D8"><a class="ea-back" href="#/estudar">${icon('back', 22)}Estudar</a><span class="ea-hud">Por voz · precisa de internet</span><h1 class="ea-large-title">Conversa com o John</h1></div>
+      <div class="ea-hero" style="--mod-ink:#2348D8"><a class="ea-back" href="#/estudar">${icon('back', 22)}Estudar</a><h1 class="ea-large-title">Conversa com o John</h1></div>
       ${!s.link ? `
       <div class="ea-card">
         <span class="ea-text" style="font-weight:700">Ligar o John (uma vez só)</span>
-        <p class="ea-sub" style="margin:0">O John usa a IA do Google na cota grátis. Você só precisa de uma chave:</p>
+        <p class="ea-sub" style="margin:0">Grátis, com uma chave do Google:</p>
         <ol class="ea-sub" style="margin:0;padding-left:20px"><li>Abra a página do Google e entre na sua conta.</li><li>Toque em <span lang="en">Create API key</span> e copie a chave.</li><li>Volte aqui e cole abaixo.</li></ol>
         <a class="ea-btn ea-btn-tinted ea-btn-block" href="${KEY_PAGE}" target="_blank" rel="noopener noreferrer">Abrir a página do Google</a>
       </div>
@@ -239,15 +239,15 @@ export async function renderTalk(root) {
         <input class="ea-input" id="talk-key" type="password" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" maxlength="300">
         ${s.error ? `<p class="ea-sub" role="alert" style="margin:0;color:var(--danger)">${esc(s.error)}</p>` : ''}
         <button class="ea-btn ea-btn-filled ea-btn-block" type="submit"${s.checking ? ' disabled' : ''}>${s.checking ? 'Conferindo…' : 'Ligar o John'}</button>
-        <p class="ea-foot" style="margin:0">A chave fica só neste aparelho. Não mostre a ninguém. Para não ter custo, não ative cobrança no Google.</p>
+        <p class="ea-foot" style="margin:0">A chave fica só neste aparelho. Não ative cobrança no Google.</p>
       </form>` : `
       ${s.log.some((m) => m.role === 'user') ? `<button class="ea-btn ea-btn-filled ea-btn-block" data-action="resume">${icon('mic', 20)}Continuar: ${esc(scene().title)}</button>` : ''}
       <section class="ea-section"><p class="ea-section-title">Sobre o que vamos falar?</p>
-        <div class="ea-list">${SCENES.map((x) => `<button class="ea-row" style="width:100%;text-align:left" data-action="start" data-id="${x.id}"><span class="ea-row-text"><span class="ea-row-title" style="display:block">${x.title}</span><span class="ea-row-sub" style="display:block">${x.sub}</span></span><span class="ea-chev">${icon('chevron', 16)}</span></button>`).join('')}</div>
+        <div class="ea-list">${SCENES.map((x) => `<button class="ea-row" style="width:100%;text-align:left" data-action="start" data-id="${x.id}"><span class="ea-row-text"><span class="ea-row-title" style="display:block">${x.title}</span></span><span class="ea-chev">${icon('chevron', 16)}</span></button>`).join('')}</div>
       </section>
-      <p class="ea-foot">O John fala no nível ${esc(level)}. Sua voz e a conversa vão para o Google, que na cota grátis pode usá-las para melhorar os produtos dele. Não conte dados pessoais. O app não guarda a gravação.</p>
-      ${time.model ? `<p class="ea-foot">Última fala: microfone abriu em ${secs(time.mic)}, você falou ${secs(time.speech)}, John começou a falar após ${secs(time.wait)} (resposta do Google em ${secs(time.first)}, ${esc(time.model)}).</p>` : ''}
-      <button class="ea-btn ea-btn-plain" data-action="forget">Trocar a chave</button>`}`,
+      <p class="ea-foot">Sua voz e a conversa vão para o Google, que pode usá-las para melhorar os produtos dele. Não conte dados pessoais.</p>
+      ${more('Ajustes', `${time.model ? `<p class="ea-foot">Última fala: microfone abriu em ${secs(time.mic)}, você falou ${secs(time.speech)}, John começou a falar após ${secs(time.wait)} (resposta do Google em ${secs(time.first)}, ${esc(time.model)}).</p>` : ''}
+      <button class="ea-btn ea-btn-plain" data-action="forget">Trocar a chave</button>`)}`}`,
     conversa: () => {
       const working = ['abrindo', 'pensando', 'corrigindo'].includes(s.phase);
       const live = s.live;

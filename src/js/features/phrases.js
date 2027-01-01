@@ -8,7 +8,7 @@
 import { db, newFavorite, newContentProgress, CONTENT_KIND, CEFR } from '../core/db.js';
 import { loadJSON } from '../core/content.js';
 import { play, stop } from '../core/audio.js';
-import { esc, icon, mount, audioButton, cefrBadge, toast, openSheet, onLeave } from '../ui.js';
+import { esc, icon, mount, audioButton, cefrBadge, toast, openSheet, onLeave, more } from '../ui.js';
 
 let blockFilter = 'all'; // v1.18: filtro por bloco na tela inicial das Frases
 
@@ -44,8 +44,8 @@ export async function renderPhrasesHome(root) {
     return `<a class="ea-row" href="#/frases/${esc(t.id)}">
       <span class="ea-row-icon" style="background:${done ? 'var(--success)' : block.color}">${icon(done ? 'check' : block.icon, 18)}</span>
       <span class="ea-row-text"><span class="ea-row-title" style="display:block">${esc(t.titlePt)}</span>
-      <span class="ea-theme-meta"><span class="ea-row-sub">${k} de ${t.phrases.length} dominadas</span><span class="ea-theme-pct">${k > 0 && Math.round((k / t.phrases.length) * 100) === 0 ? '<1' : Math.round((k / t.phrases.length) * 100)}%</span></span>
-      <span class="ea-bar success" style="display:block;margin-top:6px;height:6px"><span style="width:${(k / t.phrases.length) * 100}%"></span></span></span>
+      ${k ? `<span class="ea-theme-meta"><span class="ea-row-sub">${k} de ${t.phrases.length}</span><span class="ea-theme-pct">${k > 0 && Math.round((k / t.phrases.length) * 100) === 0 ? '<1' : Math.round((k / t.phrases.length) * 100)}%</span></span>
+      <span class="ea-bar success" style="display:block;margin-top:6px;height:6px"><span style="width:${(k / t.phrases.length) * 100}%"></span></span>` : ''}</span>
       <span class="ea-chev">${icon('chevron', 16)}</span></a>`;
   };
   const pct = (n, d) => (d ? Math.round((n / d) * 100) : 0);
@@ -59,15 +59,15 @@ export async function renderPhrasesHome(root) {
   const cur = blockStats(blockFilter);
   const curBlock = BLOCKS.find((b) => b.id === blockFilter);
   const draw = () => mount(root, `
-    <div class="ea-hero" data-art="phrases" style="--mod-ink:#B8402A"><a class="ea-back" href="#/estudar">${icon('back', 22)}Estudar</a><span class="ea-hud">Módulo · Frases</span><h1 class="ea-large-title">Frases essenciais</h1></div>
-    <div class="ea-card ea-progress-card">
+    <div class="ea-hero" data-art="phrases" style="--mod-ink:#B8402A"><a class="ea-back" href="#/estudar">${icon('back', 22)}Estudar</a><h1 class="ea-large-title">Frases essenciais</h1></div>
+    ${cur.k ? `<div class="ea-card ea-progress-card">
       <div class="ea-progress-card-head">
         <span class="ea-progress-card-label">${curBlock ? esc(curBlock.title) : 'Seu progresso'}</span>
         <span class="ea-progress-card-pct">${pctTxt(cur.k, cur.n)}%</span>
       </div>
       <div class="ea-bar ea-bar-lg success" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct(cur.k, cur.n)}" aria-label="Frases dominadas"><span style="width:${pct(cur.k, cur.n)}%"></span></div>
-      <span class="ea-meta">${cur.k} de ${cur.n} frases dominadas${blockFilter === 'all' ? ` · ${favs.size} favoritas` : ''}</span>
-    </div>
+      <span class="ea-meta">${cur.k} de ${cur.n} frases dominadas</span>
+    </div>` : ''}
     <div class="ea-filter-row">
       <button class="ea-filter-btn" data-action="filters" aria-haspopup="dialog">${icon('filter', 18)}<span>Filtrar · <b>${esc(curBlock ? (curBlock.chip ?? curBlock.title) : 'Todos os blocos')}</b></span></button>
       ${blockFilter !== 'all' ? `<button class="ea-filter-clear" data-action="block" data-block="all" aria-label="Limpar filtro">${icon('xmark', 18)}</button>` : ''}
@@ -78,7 +78,7 @@ export async function renderPhrasesHome(root) {
       if (!list.length) return '';
       const st = blockStats(block.id);
       return `<section class="ea-section">
-        <p class="ea-section-title" style="display:flex;align-items:center;gap:6px;color:${block.color}">${icon(block.icon, 16)}${esc(block.title)}<span class="ea-section-pct">${pctTxt(st.k, st.n)}%</span></p>
+        <p class="ea-section-title" style="display:flex;align-items:center;gap:6px;color:${block.color}">${icon(block.icon, 16)}${esc(block.title)}${st.k ? `<span class="ea-section-pct">${pctTxt(st.k, st.n)}%</span>` : ''}</p>
         <div class="ea-list">${list.map((t) => themeRow(t, block)).join('')}</div>
       </section>`;
     }).join('')}
@@ -129,7 +129,7 @@ export async function renderPhraseTheme(root, { params, navigate }) {
         <button class="ea-btn ea-btn-tinted" data-action="loop" style="min-height:36px;padding:0 14px;font-size:.88rem">${playing ? 'Parar' : 'Ouvir e repetir'}</button></div>
       ${siblings.length > 1 ? `<button class="ea-filter-btn ea-theme-nav" data-action="themes" aria-haspopup="dialog">${icon('list', 18)}<span>Temas · <b>${esc(themeBlock?.chip ?? 'Frases')}</b></span><span class="ea-filter-count">${siblings.findIndex((t) => t.id === theme.id) + 1} de ${siblings.length}</span></button>` : ''}
       <h1 class="ea-h2" style="font-size:1.65rem">${esc(isFavs ? 'Minhas favoritas' : theme.titlePt)}</h1>
-      ${isFavs ? '' : (() => { const k = source.filter((p) => maps.known.has(p.id)).length; const v = Math.round((k / source.length) * 100); return `<div class="ea-theme-progress"><div class="ea-bar success" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${v}" aria-label="Progresso do tema"><span style="width:${v}%"></span></div><span class="ea-theme-pct">${v}%</span></div><p class="ea-meta" style="margin-top:-6px">${k} de ${source.length} frases dominadas</p>`; })()}
+      ${isFavs ? '' : (() => { const k = source.filter((p) => maps.known.has(p.id)).length; const v = Math.round((k / source.length) * 100); return `<div class="ea-theme-progress"><div class="ea-bar success" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${v}" aria-label="Progresso do tema"><span style="width:${v}%"></span></div><span class="ea-theme-pct">${k}/${source.length}</span></div>`; })()}
       <div class="ea-seg" role="group" aria-label="Filtro">
         <button data-action="filter" data-f="all" aria-pressed="${filter === 'all'}">Todas</button>
         ${levels.map((lv) => `<button data-action="filter" data-f="${lv}" aria-pressed="${filter === lv}">${lv}</button>`).join('')}
@@ -145,10 +145,10 @@ export async function renderPhraseTheme(root, { params, navigate }) {
           </div>
           <div class="ea-example"><div style="flex:1"><p class="ea-text" lang="en" style="font-weight:600;font-size:1.06rem">${esc(p.en)}</p>
             <p class="ea-sub" style="margin-top:2px">${esc(p.translationPt)}</p></div>${audioButton(p.en, { label: 'Ouvir frase' })}</div>
-          ${p.variations?.length ? `<div class="ea-variations">${p.variations.map((v) => `
+          ${p.variations?.length || p.notePt ? more('Ver mais', `${p.variations?.length ? `<div class="ea-variations">${p.variations.map((v) => `
             <div class="ea-example"><div style="flex:1"><span class="ea-foot">${v.register === 'formal' ? 'Formal' : 'Informal'}</span>
             <span class="ea-text" lang="en" style="display:block;font-size:.94rem">${esc(v.en)}</span></div>${audioButton(v.en, { label: `Ouvir versão ${v.register}`, small: true })}</div>`).join('')}</div>` : ''}
-          ${p.notePt ? `<p class="ea-foot" style="border-top:.5px solid var(--hairline);padding-top:8px">${esc(p.notePt)}</p>` : ''}
+          ${p.notePt ? `<p class="ea-foot">${esc(p.notePt)}</p>` : ''}`) : ''}
         </article>`).join('') : '<div class="ea-empty"><p class="ea-sub">Nenhuma frase neste filtro.</p></div>'}
     `, handlers);
   };

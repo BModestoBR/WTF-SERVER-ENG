@@ -5,7 +5,7 @@
 //  As questões usam o motor compartilhado (quiz.js).
 // =============================================================
 
-import { db, getProfile, newPhaseProgress, newFlashcard, CONTENT_KIND, CARD_MODE, lastBackupAt } from '../core/db.js';
+import { db, getProfile, newPhaseProgress, CONTENT_KIND, CARD_MODE, lastBackupAt } from '../core/db.js';
 import { getUnits, getWords, getPhase, loadJSON } from '../core/content.js';
 import { esc, icon, mount, audioButton, progressRing, num, openSheet, toast } from '../ui.js';
 import { runQuiz, mistakesHtml } from './quiz.js';
@@ -198,7 +198,7 @@ export async function renderPath(root) {
           <div style="display:flex;flex-direction:column;gap:4px">
             <span class="ea-badge" style="align-self:flex-start">${esc(unit.cefr)} · Unidade ${esc(unit.order)}</span>
             <h2 class="ea-h2">${esc(unit.titlePt)}</h2>
-            <p class="ea-sub">${done} de ${unit.phases.length} fases · ${optional ? 'abaixo do seu nível, opcional' : 'nota mínima 80%'}</p>
+            <p class="ea-sub">${done} de ${unit.phases.length} fases${optional ? ' · ' : ''}${optional ? 'opcional' : ''}</p>
           </div>
         </div>
         ${mapHtml}
@@ -210,7 +210,6 @@ export async function renderPath(root) {
   const unitsHtml = (pastCount ? `
     <details class="ea-past">
       <summary class="ea-btn ea-btn-tinted ea-btn-block">${icon('check', 18)}<span class="ea-fold-open">${pastCount === 1 ? '1 unidade anterior' : `${pastCount} unidades anteriores`} · ${pastPhases} fases</span><span class="ea-fold-close">Recolher unidades anteriores</span></summary>
-      <p class="ea-foot" style="margin:10px 4px">${placements ? 'Dispensadas pelo seu teste de nível ou já concluídas.' : 'Já concluídas.'} Ficam disponíveis para revisar quando quiser.</p>
       ${unitParts.slice(0, pastCount).join('').replace(/class="ea-unit-fold"/g, 'class="ea-unit-fold ea-past-unit"')}
     </details>` : '') + unitParts.slice(pastCount).join('');
 
@@ -218,9 +217,8 @@ export async function renderPath(root) {
   const nextUnit = nextPhase ? units.find((u) => u.phases.some((p) => p.id === nextPhase.id)) : null;
   const cta = nextPhase
     ? `<a class="ea-continue" href="#/fase/${esc(nextPhase.id)}">
-        <span class="ea-hud">Missão atual · ${esc(nextUnit.cefr)} · ${esc(nextUnit.titlePt)}</span>
+        <span class="ea-hud">${esc(nextUnit.cefr)} · ${esc(nextUnit.titlePt)}</span>
         <h2>${esc(nextPhase.titlePt)}</h2>
-        <span class="ea-sub">${esc(nextPhase.descriptionPt ?? 'Próxima fase da sua trilha.')}</span>
         <span class="ea-continue-btn">Continuar missão ${icon('chevron', 16)}</span>
       </a>`
     : `<p class="ea-sub" style="text-align:center">Você concluiu todas as fases disponíveis. Novas unidades chegam com o conteúdo completo.</p>`;
@@ -248,7 +246,7 @@ export async function renderPath(root) {
   const nextText = pickNext(texts);
   const planRow = (href, iconName, color, title, sub) => `<a class="ea-row" href="${href}">
       <span class="ea-row-icon" style="background:${color}">${icon(iconName, 18)}</span>
-      <span class="ea-row-text"><span class="ea-row-title" style="display:block">${esc(title)}</span><span class="ea-row-sub" style="display:block">${esc(sub)}</span></span>
+      <span class="ea-row-text"><span class="ea-row-title" style="display:block">${esc(title)}</span>${sub ? `<span class="ea-row-sub" style="display:block">${esc(sub)}</span>` : ''}</span>
       <span class="ea-chev">${icon('chevron', 16)}</span></a>`;
   // Lembrete de backup: só quando já há progresso a perder (3+ fases) e o último backup
   // tem mais de 14 dias (ou nunca foi feito)
@@ -259,11 +257,11 @@ export async function renderPath(root) {
   const today = new Date().setHours(0, 0, 0, 0);
   const spokeToday = content.some((c) => c.kind === CONTENT_KIND.SPEAKING && c.completedAt >= today);
   const plan = [
-    backupDue ? planRow('#/perfil', 'shield', '#1F9D6B', 'Salvar backup do progresso', lastBackup ? 'Seu último backup tem mais de 2 semanas' : 'Leva 10 segundos e protege tudo o que você já fez') : '',
-    dueCount ? planRow('#/flashcards/revisar', 'cards', '#B07A00', `Revisar ${dueCount} ${dueCount === 1 ? 'cartão' : 'cartões'}`, 'Repetição espaçada: poucos minutos, grande efeito na memória') : '',
-    spokeToday ? '' : planRow('#/falar/hoje', 'mic', '#1F9D6B', 'Falar: 8 frases em voz alta', 'Ouça, grave a sua voz e compare'),
-    nextTopic ? planRow(`#/gramatica/${esc(nextTopic.id)}`, 'grammar', '#6B3FC4', `Gramática: ${nextTopic.titlePt}`, `${nextTopic.cefr} · explicação curta e exercícios`) : '',
-    nextText ? planRow(`#/leitura/${esc(nextText.id)}`, 'book', '#C94A2E', `Leitura: ${nextText.titleEn}`, `${nextText.cefr} · ${nextText.readingMinutes ?? 3} min, com áudio`) : '',
+    backupDue ? planRow('#/perfil', 'shield', '#1F9D6B', 'Salvar backup do progresso', 'Para não perder o que já fez') : '',
+    dueCount ? planRow('#/flashcards/revisar', 'cards', '#B07A00', `Revisar ${dueCount} ${dueCount === 1 ? 'cartão' : 'cartões'}`) : '',
+    spokeToday ? '' : planRow('#/falar/hoje', 'mic', '#1F9D6B', 'Falar: 8 frases em voz alta'),
+    nextTopic ? planRow(`#/gramatica/${esc(nextTopic.id)}`, 'grammar', '#6B3FC4', `Gramática: ${nextTopic.titlePt}`) : '',
+    nextText ? planRow(`#/leitura/${esc(nextText.id)}`, 'book', '#C94A2E', `Leitura: ${nextText.titleEn}`) : '',
   ].filter(Boolean).join('');
 
   mount(root, `
@@ -288,34 +286,29 @@ export async function renderPath(root) {
     </div>
     ${firstVisit ? `
       <div class="ea-card ea-welcome">
-        <span class="ea-overline">Comece por aqui</span>
-        <h2 class="ea-h2" style="margin:0">Como funciona o app</h2>
+        <h2 class="ea-h2" style="margin:0">Comece por aqui</h2>
         <ol class="ea-steps">
-          <li><b>Descubra seu nível.</b> Um teste de 15 minutos define onde você começa na Trilha.</li>
-          <li><b>Siga a Trilha.</b> Cada fase ensina 4 palavras com áudio e termina com um teste rápido.</li>
-          <li><b>Revise todo dia.</b> As palavras que você aprende viram cartões em "Revisar".</li>
+          <li><b>Descubra seu nível.</b> Teste de 15 minutos.</li>
+          <li><b>Siga a Trilha.</b> Palavras novas e um teste rápido.</li>
+          <li><b>Revise todo dia.</b> Poucos minutos em "Revisar".</li>
         </ol>
         <a class="ea-btn ea-btn-filled ea-btn-block" href="#/teste-nivel">Fazer o teste de nível</a>
         <a class="ea-btn ea-btn-plain ea-btn-block" href="#/fase/${esc(units[0].phases[0].id)}">Prefiro começar do básico</a>
       </div>` : placements ? '' : `
       <a class="ea-card ea-card-link" href="#/teste-nivel">
         <div class="ea-card-row"><span class="ea-text" style="font-weight:700">Descubra seu nível</span>${icon('chevron', 18)}</div>
-        <p class="ea-meta">Faça o Teste de Nível (cerca de 15 min) para saber seu ponto de partida.</p>
       </a>`}
     ${firstVisit ? '' : cta}
     ${weak.length ? `<section class="ea-section ea-weak">
       <div class="ea-section-head"><p class="ea-section-title">Pontos de reforço</p><a class="ea-link" href="#/reforco">Ver todos</a></div>
-      <p class="ea-foot" style="margin:-4px 4px 6px">Onde você mais errou nas últimas semanas. Um treino curto resolve.</p>
       <div class="ea-list">${weak.map(weakRow).join('')}</div>
     </section>` : ''}
     ${plan ? `<section class="ea-section"><p class="ea-section-title">Também para hoje</p><div class="ea-list">${plan}</div></section>` : ''}
     <h2 class="ea-h2" style="margin:8px 4px 0">Sua trilha</h2>
-    <p class="ea-foot" style="margin:-8px 4px 0">Toque em qualquer fase para ver o que ela aborda. Dá para pular adiante, se quiser.</p>
     ${unitsHtml.replace(/(<details class="ea-unit-fold"[\s\S]*<\/details>)/, (future) => {
       const count = (future.match(/class="ea-unit-fold"/g) ?? []).length;
       return `<details class="ea-future">
-        <summary class="ea-btn ea-btn-tinted ea-btn-block">${icon('map', 18)}Ver as próximas unidades (${count} bloqueadas)</summary>
-        <p class="ea-foot" style="margin:10px 4px">Elas abrem conforme você avança. Toque numa unidade para ver as fases e, se quiser, pular até uma delas.</p>
+        <summary class="ea-btn ea-btn-tinted ea-btn-block">${icon('map', 18)}Próximas ${count} unidades</summary>
         <div class="ea-future-list">${future}</div>
       </details>`;
     })}

@@ -37,8 +37,7 @@ export async function offerVoices() {
     const choose = (auto) => db.put('meta', { key: 'audioChoice', auto });
     openSheet(`
       <h2 class="ea-h2">Baixar as vozes naturais?</h2>
-      <p class="ea-sub">São ${Math.round(pendingBytes / 1048576)} MB, uma vez só. Depois, os áudios funcionam até em modo avião. De preferência, use o Wi-Fi.</p>
-      <p class="ea-foot">Sem elas, o app usa a voz do iPhone, que é mais robótica.</p>
+      <p class="ea-sub">São ${Math.round(pendingBytes / 1048576)} MB, uma vez só. Use o Wi-Fi.</p>
       <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">
         <button class="ea-btn ea-btn-filled ea-btn-block" data-sheet="yes">Baixar agora</button>
         <button class="ea-btn ea-btn-tinted ea-btn-block" data-sheet="no">Agora não</button>

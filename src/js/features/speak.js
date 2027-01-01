@@ -37,18 +37,18 @@ export async function renderSpeakHome(root) {
   const [allThemes, trained] = await Promise.all([getThemes(), trainedIds()]);
   const themes = allThemes.slice().sort((a, b) => a.titlePt.localeCompare(b.titlePt, 'pt-BR'));
   mount(root, `
-    <div class="ea-hero" style="--mod-ink:#137A52"><a class="ea-back" href="#/estudar">${icon('back', 22)}Estudar</a><span class="ea-hud">Módulo · Falar</span><h1 class="ea-large-title">Falar</h1></div>
+    <div class="ea-hero" style="--mod-ink:#137A52"><a class="ea-back" href="#/estudar">${icon('back', 22)}Estudar</a><h1 class="ea-large-title">Falar</h1></div>
     <div class="ea-card">
       <span class="ea-text" style="font-weight:700">Treino rápido</span>
-      <p class="ea-sub" style="margin:0">${SESSION_SIZE} frases do seu nível. Ouça o modelo, grave a sua voz e compare as duas.</p>
+      <p class="ea-sub" style="margin:0">${SESSION_SIZE} frases do seu nível.</p>
       <a class="ea-btn ea-btn-filled ea-btn-block" href="#/falar/hoje">${icon('mic', 20)}Começar</a>
-      <p class="ea-foot" style="margin:0">Suas gravações não saem do aparelho e são apagadas ao passar de frase.</p>
+      <p class="ea-foot" style="margin:0">Suas gravações não saem do aparelho.</p>
     </div>
     <section class="ea-section"><p class="ea-section-title">Escolher um tema</p>
       <div class="ea-list">${themes.map((t) => {
         const done = t.phrases.filter((p) => trained.has(progressId(p))).length;
         return `<a class="ea-row" href="#/falar/${esc(t.id)}">
-          <span class="ea-row-text"><span class="ea-row-title" style="display:block">${esc(t.titlePt)}</span><span class="ea-row-sub" style="display:block">${done} de ${plural(t.phrases.length, 'frase treinada', 'frases treinadas')}</span></span>
+          <span class="ea-row-text"><span class="ea-row-title" style="display:block">${esc(t.titlePt)}</span>${done ? `<span class="ea-row-sub" style="display:block">${done} de ${t.phrases.length}</span>` : ''}</span>
           <span class="ea-chev">${icon('chevron', 16)}</span></a>`;
       }).join('')}</div>
     </section>`);
@@ -157,22 +157,21 @@ export async function renderSpeakSession(root, { params, navigate }) {
         <span class="ea-foot">${total - queue.length + 1}/${total}</span>
       </div>
       <div style="display:flex;flex-direction:column;gap:8px">
-        <p class="ea-overline">Fale em voz alta</p>
+        
         <h1 class="ea-prompt" lang="en">${esc(p.en)}</h1>
         <p class="ea-sub" style="margin:0">${esc(p.translationPt)}</p>
       </div>
       <div style="display:flex;flex-direction:column;gap:10px">
-        <button class="ea-btn ea-btn-tinted ea-btn-block" data-action="listen"${busy ? ' disabled' : ''}>${icon('speaker', 20)}1 · Ouvir o modelo</button>
+        <button class="ea-btn ea-btn-tinted ea-btn-block" data-action="listen"${busy ? ' disabled' : ''}>${icon('speaker', 20)}Ouvir</button>
         ${s.blocked ? '' : `
-        <button class="ea-btn ea-btn-filled ea-btn-block" data-action="${s.phase === 'recording' ? 'finish' : 'record'}"${s.phase === 'asking' ? ' disabled' : ''}${s.phase === 'recording' ? ' style="background:var(--danger)"' : ''}>${icon('mic', 20)}${{ asking: 'Abrindo o microfone…', recording: 'Gravando… toque para parar' }[s.phase] ?? (s.blob ? '2 · Gravar de novo' : '2 · Gravar a minha voz')}</button>
-        <button class="ea-btn ea-btn-tinted ea-btn-block" data-action="compare"${s.blob && !busy ? '' : ' disabled'}>${icon('wave', 20)}${s.phase === 'comparing' ? 'Tocando: modelo e depois você' : '3 · Comparar as duas'}</button>`}
+        <button class="ea-btn ea-btn-filled ea-btn-block" data-action="${s.phase === 'recording' ? 'finish' : 'record'}"${s.phase === 'asking' ? ' disabled' : ''}${s.phase === 'recording' ? ' style="background:var(--danger)"' : ''}>${icon('mic', 20)}${{ asking: 'Abrindo o microfone…', recording: 'Gravando… toque para parar' }[s.phase] ?? (s.blob ? 'Gravar de novo' : 'Gravar minha voz')}</button>
+        <button class="ea-btn ea-btn-tinted ea-btn-block" data-action="compare"${s.blob && !busy ? '' : ' disabled'}>${icon('wave', 20)}${s.phase === 'comparing' ? 'Tocando: modelo e depois você' : 'Comparar'}</button>`}
       </div>
       ${s.blocked ? `<div class="ea-note"><strong>Microfone indisponível</strong><p>${canRecord() ? 'Para gravar, libere o microfone para este app nos Ajustes do iPhone e abra a tela de novo.' : 'Este navegador não permite gravar.'} Enquanto isso, ouça o modelo e repita em voz alta.</p></div>` : ''}
       <div class="ea-bottom">
-        ${canRate ? '<p class="ea-foot" style="text-align:center;margin:0">Seu ritmo e os sons ficaram parecidos com o modelo?</p>' : ''}
         <div class="ea-rate ea-rate-2">
-          <button class="again" data-action="again"${canRate ? '' : ' disabled'}>De novo<small>volta no fim</small></button>
-          <button class="good" data-action="good"${canRate ? '' : ' disabled'}>Ficou bom<small>próxima</small></button>
+          <button class="again" data-action="again"${canRate ? '' : ' disabled'}>De novo</button>
+          <button class="good" data-action="good"${canRate ? '' : ' disabled'}>Ficou bom</button>
         </div>
       </div>`;
   };

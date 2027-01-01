@@ -40,7 +40,7 @@ export async function renderStudyHub(root) {
 
   const tile = (id, href, meta, value) => {
     const m = MODULES[id];
-    const bar = value == null ? '' : `<span class="ea-mod-meter"><span class="ea-bar"><span style="width:${value}%;background:${m.ink}"></span></span><b style="color:${m.ink}">${value}%</b></span>`;
+    const bar = !value ? '' : `<span class="ea-mod-meter"><span class="ea-bar"><span style="width:${value}%;background:${m.ink}"></span></span><b style="color:${m.ink}">${value}%</b></span>`;
     return `<a class="ea-mod" href="${href}" style="--mod-bg:${m.bg};--mod-ink:${m.ink}" data-module="${id}">
       <span class="ea-mod-icon">${icon(m.icon, 24)}</span>
       <span class="ea-mod-title">${esc(m.title)}</span>
@@ -51,18 +51,16 @@ export async function renderStudyHub(root) {
 
   mount(root, `
     <div class="ea-hero">
-      <span class="ea-hud">Menu de estudos</span>
       <h1 class="ea-large-title">Estudar</h1>
-      <p class="ea-sub">Escolha um módulo. A cor de cada um se repete dentro dele.</p>
     </div>
     <div class="ea-mod-grid">
       <a class="ea-mod ea-mod-wide" href="#/falar" style="--mod-bg:${MODULES.falar.bg};--mod-ink:${MODULES.falar.ink}" data-module="falar">
         <span class="ea-mod-icon">${icon('mic', 24)}</span>
-        <span class="ea-mod-text"><span class="ea-mod-title">Falar</span><span class="ea-mod-meta">${spoken ? `${num(spoken)} ${spoken === 1 ? 'frase treinada' : 'frases treinadas'} em voz alta` : 'Ouça, grave a sua voz e compare'}</span></span>
+        <span class="ea-mod-text"><span class="ea-mod-title">Falar</span><span class="ea-mod-meta">${spoken ? `${num(spoken)} ${spoken === 1 ? 'frase treinada' : 'frases treinadas'} em voz alta` : 'Grave e compare sua voz'}</span></span>
       </a>
       <a class="ea-mod ea-mod-wide" href="#/conversa" style="--mod-bg:${MODULES.conversa.bg};--mod-ink:${MODULES.conversa.ink}" data-module="conversa">
         <span class="ea-mod-icon">${icon('chat', 24)}</span>
-        <span class="ea-mod-text"><span class="ea-mod-title">${MODULES.conversa.title}</span><span class="ea-mod-meta">Fale em inglês, ele responde e corrige você</span></span>
+        <span class="ea-mod-text"><span class="ea-mod-title">${MODULES.conversa.title}</span><span class="ea-mod-meta">Converse por voz em inglês</span></span>
       </a>
       ${tile('frases', '#/frases', `${num(phraseTotal)} frases`, pct(phraseKnown, phraseTotal))}
       ${tile('gramatica', '#/gramatica', `${topics.length} tópicos`, pct(grammarDone, topics.length))}

@@ -135,12 +135,12 @@ export async function renderPlacement(root, { navigate }) {
     <div class="ea-topbar"><a class="ea-back" href="#/nivel">${icon('back', 22)}Nível</a></div>
     <div class="ea-hero" data-art="test"><h1 class="ea-large-title">Teste de Nível</h1></div>
     <div class="ea-card">
-      <p class="ea-text" style="line-height:1.5">São 4 partes, cerca de 15 a 20 minutos. As questões se ajustam às suas respostas: ficam mais difíceis quando você acerta e mais fáceis quando erra. Responda sem consultar nada.</p>
+      <p class="ea-text" style="line-height:1.5">15 a 20 minutos, sem consultar nada. Use fone ou volume alto.</p>
       <div class="ea-list" style="margin-top:8px;border:0">
-        ${part('dict', 'var(--accent)', 'Vocabulário', `${SIZES.vocabulary} palavras, do básico ao avançado`)}
-        ${part('book', '#6B3FC4', 'Gramática', `${SIZES.grammar} questões da gramática usada na fala`)}
-        ${part('text', '#C94A2E', 'Leitura', `${SIZES.reading} textos curtos com perguntas`)}
-        ${part('speaker', '#137A52', 'Compreensão auditiva', `${SIZES.listening} áudios e ditados (use fone ou volume alto)`)}
+        ${part('dict', 'var(--accent)', 'Vocabulário', `${SIZES.vocabulary} palavras`)}
+        ${part('book', '#6B3FC4', 'Gramática', `${SIZES.grammar} questões`)}
+        ${part('text', '#C94A2E', 'Leitura', `${SIZES.reading} textos`)}
+        ${part('speaker', '#137A52', 'Compreensão auditiva', `${SIZES.listening} áudios`)}
       </div>
     </div>
     <div class="ea-bottom"><button class="ea-btn ea-btn-filled ea-btn-block" data-action="start">${history.length ? 'Refazer o teste' : 'Começar'}</button></div>
@@ -150,7 +150,7 @@ export async function renderPlacement(root, { navigate }) {
   const selfAssess = () => mount(root, `
     <div class="ea-topbar"><a class="ea-back" href="#/nivel" aria-label="Sair">${icon('xmark', 22)}</a></div>
     <h1 class="ea-h2">Como você descreve o seu inglês hoje?</h1>
-    <p class="ea-sub" style="margin-top:-6px">Isso só define por onde o teste começa. O resultado vem das suas respostas.</p>
+    <p class="ea-sub" style="margin-top:-6px">Só define por onde o teste começa.</p>
     <div class="ea-options">
       <button class="ea-option ea-option-stack" data-action="go" data-start="1"><b>Estou começando</b><span class="ea-sub">Sei poucas palavras e frases.</span></button>
       <button class="ea-option ea-option-stack" data-action="go" data-start="2"><b>Básico</b><span class="ea-sub">Me viro em situações simples, como pedir comida.</span></button>
@@ -231,7 +231,6 @@ export async function renderPlacement(root, { navigate }) {
       </div>${(previous.testVersion ?? 1) !== TEST_VERSION ? '<p class="ea-foot" style="margin:8px 0 0 16px">O teste anterior usou outra versão; a comparação é aproximada.</p>' : ''}</section>` : ''}
       ${adviceHtml(advice, { limit: 3 })}
       <a class="ea-btn ea-btn-tinted ea-btn-block" href="#/nivel/teste/${savedId}">${icon('list', 18)}Ver gabarito completo e todos os erros</a>
-      <p class="ea-foot" style="text-align:center;margin:0">O nível geral pesa mais a compreensão auditiva, porque o foco do app é a conversação.</p>
       <div class="ea-bottom"><a class="ea-btn ea-btn-filled ea-btn-block" href="#/trilha">Continuar na Trilha</a><a class="ea-btn ea-btn-plain" href="#/nivel">Ver minha evolução</a></div>
     `, {
       cards: async (el) => {
@@ -303,11 +302,11 @@ export async function renderLevelHome(root) {
   };
 
   mount(root, `
-    <div class="ea-hero" data-art="test"><span class="ea-hud">Status do jogador</span><h1 class="ea-large-title">Nível</h1></div>
+    <div class="ea-hero" data-art="test"><h1 class="ea-large-title">Nível</h1></div>
     ${last ? `
       <div class="ea-card ea-level-card">
         <div>${first !== last && CEFR.indexOf(last.overall) > CEFR.indexOf(first.overall) ? '<span class="ea-hud ea-levelup">Level up!</span>' : ''}<span class="ea-sub" style="display:block">Seu nível atual</span><span class="ea-level-big" style="display:block">${esc(last.overall)}</span>
-          <span class="ea-meta">Teste de ${fmt(last.date)} · versão ${version(last)}</span></div>
+          <span class="ea-meta">Teste de ${fmt(last.date)}</span></div>
         ${first !== last ? `<div class="ea-level-since"><span class="ea-meta">Desde o primeiro teste</span><span class="ea-level-delta">${esc(first.overall)} → ${esc(last.overall)} ${deltaTag(CEFR.indexOf(last.overall) - CEFR.indexOf(first.overall))}</span></div>` : ''}
       </div>
       <section class="ea-section"><p class="ea-section-title">Evolução</p>
@@ -318,12 +317,11 @@ export async function renderLevelHome(root) {
       </section>
       <section class="ea-section"><p class="ea-section-title">Histórico · ${tests.length} ${tests.length === 1 ? 'teste' : 'testes'}</p>
         <div class="ea-list">${tests.map(historyRow).reverse().join('')}</div>
-        <p class="ea-foot" style="margin:8px 0 0 16px">O histórico entra no backup do progresso (Perfil → Salvar backup).</p>
       </section>
       <div class="ea-card ea-retest">
-        ${icon('target', 20)}<span class="ea-text">${Date.now() >= nextAt ? 'Já faz mais de um mês do último teste: bom momento para medir a sua evolução.' : `Para medir evolução real, refaça a partir de <strong>${fmt(nextAt)}</strong>. Testes muito próximos medem mais a sorte do que o progresso.`}</span>
+        ${icon('target', 20)}<span class="ea-text">${Date.now() >= nextAt ? 'Já dá para medir sua evolução.' : `Refaça a partir de <strong>${fmt(nextAt)}</strong>.`}</span>
       </div>` : `
-      <div class="ea-card"><p class="ea-text" style="line-height:1.5">Faça o teste para descobrir o seu nível em vocabulário, gramática, leitura e compreensão auditiva. Cada teste fica salvo aqui, com data e versão, para você acompanhar a evolução.</p></div>`}
+      <div class="ea-card"><p class="ea-text" style="line-height:1.5">Descubra seu nível de A1 a C2 em cerca de 15 minutos.</p></div>`}
     <div class="ea-bottom"><a class="ea-btn ea-btn-filled ea-btn-block" href="#/teste-nivel">${last ? 'Fazer o teste de novo' : 'Fazer o teste de nível'}</a></div>
   `);
 }
