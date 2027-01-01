@@ -96,6 +96,42 @@ export function speak(text, { onEnd } = {}) {
   return true;
 }
 
+/**
+ * Fala em partes, à medida que o texto chega. push(frase) põe na fila; finish(onEnd) avisa quando acabar.
+ * O iPhone às vezes não avisa o fim: por isso também olha se a voz parou. Devolve null sem voz no aparelho.
+ */
+export function speakLive() {
+  if (!('speechSynthesis' in window)) return null;
+  speechSynthesis.cancel();
+  if (!voice) loadVoices();
+  let waiting = 0, chars = 0, heard = false, idle = 0, timer = null, onEnd = null, closedAt = 0;
+  const close = () => { clearInterval(timer); const fn = onEnd; onEnd = null; fn?.(); };
+  const check = () => {
+    if (!onEnd) return;
+    if (waiting <= 0) return close();
+    const talking = speechSynthesis.speaking || speechSynthesis.pending;
+    if (talking) { heard = true; idle = 0; } else idle += 150;
+    if (idle >= (heard ? 450 : 2500) || Date.now() - closedAt > 4000 + chars * 110) close();
+  };
+  return {
+    push(text) {
+      const clean = normalizeForSpeech(text);
+      if (!clean) return;
+      const utterance = new SpeechSynthesisUtterance(clean);
+      utterance.lang = voice?.lang ?? 'en-US';
+      if (voice) utterance.voice = voice;
+      utterance.rate = rate;
+      waiting += 1;
+      chars += clean.length;
+      let over = false;
+      utterance.onend = utterance.onerror = () => { if (over) return; over = true; waiting -= 1; check(); };
+      speechSynthesis.speak(utterance);
+    },
+    finish(fn) { onEnd = fn; closedAt = Date.now(); timer = setInterval(check, 150); check(); },
+    cancel() { clearInterval(timer); onEnd = null; speechSynthesis.cancel(); },
+  };
+}
+
 export function stop() {
   if ('speechSynthesis' in window) speechSynthesis.cancel();
 }

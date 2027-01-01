@@ -18,18 +18,39 @@ const SCENES = {
 /** Falha com motivo conhecido: chave | limite | internet | falha. */
 const problem = (reason) => Object.assign(new Error(reason), { reason });
 
-async function call(path, key, body, signal) {
+async function open(path, key, body, signal) {
   let res;
   try {
     res = await fetch(API + path, { method: body ? 'POST' : 'GET', headers: { 'x-goog-api-key': key, ...(body && { 'content-type': 'application/json' }) }, body: body && JSON.stringify(body), signal });
   } catch (error) {
     throw signal?.aborted ? error : problem('internet');
   }
+  if (res.ok) return res;
   const data = await res.json().catch(() => null);
-  if (res.ok && data) return data;
   const error = data?.error;
   const badKey = res.status === 401 || error?.details?.some((d) => /^API_KEY_/.test(d.reason ?? ''));
   throw Object.assign(problem(badKey ? 'chave' : res.status === 429 ? 'limite' : 'falha'), { status: res.status });
+}
+
+async function call(path, key) {
+  const data = await (await open(path, key)).json().catch(() => null);
+  if (!data) throw problem('falha');
+  return data;
+}
+
+/** Abre a conexão com o Google antes da primeira fala. */
+export function warmUp() {
+  if (document.querySelector('link[data-john]')) return;
+  const link = Object.assign(document.createElement('link'), { rel: 'preconnect', href: new URL(API).origin, crossOrigin: 'anonymous' });
+  link.dataset.john = '';
+  document.head.append(link);
+}
+
+/** Lê o texto do JSON que ainda está chegando. */
+export function partial(json, key) {
+  const m = new RegExp(`"${key}"\\s*:\\s*"((?:[^"\\\\]|\\\\.)*)`).exec(json);
+  if (!m) return '';
+  try { return JSON.parse(`"${m[1].replace(/\\u[0-9a-f]{0,3}$/i, '')}"`); } catch { return ''; }
 }
 
 /** Modelos rápidos e estáveis, do mais novo ao mais antigo; os "lite" vêm antes porque têm a cota grátis mais folgada. */
@@ -53,23 +74,88 @@ export async function connect(key) {
   return names;
 }
 
-/** Pede uma resposta em JSON. Modelo sem cota, fora do ar ou aposentado: tenta o próximo. */
-async function generate({ key, models }, { system: rules, contents, schema }, signal) {
+const FIRST_TEXT_MS = 7000;     // modelo que não começa a responder nesse tempo: tenta o próximo
+const REST_MS = 10 * 60 * 1000; // modelo que falhou fica de fora por um tempo, para não atrasar cada fala
+const resting = new Map();      // modelo → até quando
+const noThinkingLevel = new Set(); // modelos que não aceitam o ajuste de "pensar pouco"
+/** Tempos da última resposta, para a tela de conversa. */
+export const lastRun = { model: '', first: 0, total: 0 };
+
+async function stream(model, key, body, { signal, onText, patient }) {
+  const own = new AbortController();
+  const stop = () => own.abort();
+  signal?.addEventListener('abort', stop, { once: true });
+  if (signal?.aborted) stop();
+  let slow = false;
+  const timer = setTimeout(() => { slow = true; stop(); }, patient ? 40000 : FIRST_TEXT_MS);
+  const began = performance.now();
+  let text = '';
+  try {
+    const res = await open(`models/${model}:streamGenerateContent?alt=sse`, key, body, own.signal);
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+    let pending = '';
+    const line = (row) => {
+      if (!row.startsWith('data:')) return;
+      const parts = JSON.parse(row.slice(5)).candidates?.[0]?.content?.parts ?? [];
+      const more = parts.filter((p) => !p.thought).map((p) => p.text ?? '').join('');
+      if (!more) return;
+      if (!text) { clearTimeout(timer); lastRun.first = performance.now() - began; }
+      text += more;
+      onText?.(text);
+    };
+    for (;;) {
+      const { done, value } = await reader.read();
+      pending += decoder.decode(value, { stream: !done });
+      const rows = pending.split(/\r?\n/);
+      pending = done ? '' : rows.pop();
+      rows.forEach(line);
+      if (done) break;
+    }
+    Object.assign(lastRun, { model, total: performance.now() - began });
+    return text;
+  } catch (error) {
+    if (slow) throw problem('falha');
+    if (signal?.aborted || error.reason) throw error;
+    throw problem(error instanceof SyntaxError ? 'falha' : 'internet');
+  } finally {
+    clearTimeout(timer);
+    signal?.removeEventListener('abort', stop);
+  }
+}
+
+/** Pede uma resposta em JSON, lida enquanto chega. Modelo sem cota, lento ou fora do ar: tenta o próximo. */
+async function generate({ key, models }, { system: rules, contents, schema }, { signal, onText } = {}) {
+  const now = Date.now();
+  const ready = models.filter((m) => !(resting.get(m) > now));
+  const order = ready.length ? ready : models;
   let last;
-  for (const model of models) {
-    try {
-      const data = await call(`models/${model}:generateContent`, key, {
+  for (const model of order) {
+    const ask = (light) => {
+      let shown = false;
+      return stream(model, key, {
         ...(rules && { systemInstruction: { parts: [{ text: rules }] } }),
         contents,
-        generationConfig: { responseMimeType: 'application/json', responseSchema: schema },
-      }, signal);
-      const text = (data.candidates?.[0]?.content?.parts ?? []).filter((p) => !p.thought).map((p) => p.text ?? '').join('');
-      return JSON.parse(text);
+        generationConfig: { responseMimeType: 'application/json', responseSchema: schema, ...(light && { thinkingConfig: { thinkingLevel: 'minimal' } }) },
+      }, { signal, patient: !onText || model === order.at(-1), onText: onText && ((t) => { shown = true; onText(t); }) }).catch((error) => { throw Object.assign(error, { shown }); });
+    };
+    try {
+      const light = !noThinkingLevel.has(model);
+      const text = await ask(light).catch((error) => {
+        if (!light || error.status !== 400 || error.reason === 'chave') throw error;
+        noThinkingLevel.add(model);
+        return ask(false);
+      });
+      const data = JSON.parse(text);
+      resting.delete(model);
+      return data;
     } catch (error) {
-      if (signal?.aborted || error.reason === 'chave' || error.reason === 'internet') throw error;
+      if (signal?.aborted || error.reason === 'chave' || error.reason === 'internet' || error.shown) throw error;
+      resting.set(model, Date.now() + REST_MS);
       if (last?.reason !== 'limite') last = error;
     }
   }
+  resting.clear(); // nenhum respondeu: na próxima, tenta todos de novo
   throw last?.reason ? last : problem('falha');
 }
 
@@ -82,7 +168,7 @@ Rules:
 
 /** A conversa precisa começar pelo aluno; a abertura do John vem pronta do app. */
 export function turns(log) {
-  const list = log.slice(-24).map((m) => ({ role: m.role === 'user' ? 'user' : 'model', parts: [{ text: m.content }] }));
+  const list = log.slice(-14).map((m) => ({ role: m.role === 'user' ? 'user' : 'model', parts: [{ text: m.content }] }));
   return list[0]?.role === 'user' ? list : [{ role: 'user', parts: [{ text: '(The learner has just joined the conversation.)' }] }, ...list];
 }
 
@@ -93,15 +179,15 @@ const REVIEW = object({ summary: text, fixes: { type: 'ARRAY', items: object({ s
 const str = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 
 const HEAR = `The learner's next line is this recording of a Brazilian speaking English.
-heard: exactly what was said, word for word. Keep grammar mistakes and wrong words; never correct or complete them. Skip "um" and "uh". Words in Portuguese stay in Portuguese. If there is no speech, use an empty string.
+heard: exactly what was said, word for word. Keep grammar mistakes and wrong words; never correct or complete them. The accent can be strong: when a word is unclear, use the conversation to choose the word that fits. Skip "um" and "uh". Words in Portuguese stay in Portuguese. If there is no speech, use an empty string.
 reply: your next line as John, or an empty string if there is no speech.`;
 
 /** Uma fala do aluno (áudio em WAV ou texto já no histórico) → o que foi dito e a resposta do John. */
-export async function talk(link, { level, scene, words, log, audio }, signal) {
+export async function talk(link, { level, scene, words, log, audio }, { signal, onPart } = {}) {
   const contents = turns(log);
   const ask = audio ? [{ inlineData: { mimeType: 'audio/wav', data: audio } }, { text: HEAR }] : [{ text: '(Now give your next line as John in "reply". Leave "heard" empty.)' }];
   if (contents.at(-1).role === 'user') contents.at(-1).parts.push(...ask); else contents.push({ role: 'user', parts: ask });
-  const r = await generate(link, { system: system({ level, scene, words }), contents, schema: TALK }, signal);
+  const r = await generate(link, { system: system({ level, scene, words }), contents, schema: TALK }, { signal, onText: (t) => onPart?.({ heard: partial(t, 'heard').trim(), reply: partial(t, 'reply') }) });
   const heard = str(r?.heard, 1500);
   const reply = str(r?.reply, 1500);
   if (!reply && (heard || !audio)) throw problem('falha');
@@ -110,7 +196,7 @@ export async function talk(link, { level, scene, words, log, audio }, signal) {
 
 /** Correções do fim da conversa. */
 export async function review(link, { level, log }, signal) {
-  const r = await generate(link, { contents: [{ role: 'user', parts: [{ text: reviewPrompt({ level, log }) }] }], schema: REVIEW }, signal);
+  const r = await generate(link, { contents: [{ role: 'user', parts: [{ text: reviewPrompt({ level, log }) }] }], schema: REVIEW }, { signal });
   if (!Array.isArray(r?.fixes)) throw problem('falha');
   return { summary: str(r.summary, 900), fixes: r.fixes.slice(0, 8).map((f) => ({ said: str(f?.said, 300), better: str(f?.better, 300), why: str(f?.why, 400) })).filter((f) => f.said && f.better) };
 }
