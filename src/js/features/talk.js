@@ -1,5 +1,5 @@
 // =============================================================
-//  talk.js — Conversa por voz com o John (v1.34)
+//  talk.js — Conversa por voz com o John (v1.35)
 //  O aluno fala, a fala vira texto e o John responde em voz alta;
 //  depois o microfone abre de novo sozinho. Sem servidor: ver core/john.js.
 //  No fim, as correções viram cartões em "Meus erros".
@@ -11,7 +11,7 @@ import { saveMistakes } from '../core/mistakes.js';
 import { connect, lastRun, suggest, translate, warmUp, review as reviewTalk, talk } from '../core/john.js';
 import { pickStudyWords } from '../core/talk-words.js';
 import { audioMode, canListen, listen, restMic, wakeMic } from '../core/voice-capture.js';
-import { leaveVoice, loadVoice, speakJohn, unlockPlayer, voiceInfo } from '../core/john-voice.js';
+import { leaveVoice, loadVoice, phrases, pickedVoice, pickVoice, speakJohn, unlockPlayer, voiceInfo, VOICES } from '../core/john-voice.js';
 import { stop as stopAudio } from '../core/audio.js';
 import { esc, icon, mount, onLeave, plural, toast, more } from '../ui.js';
 
@@ -128,7 +128,7 @@ export async function renderTalk(root) {
     if (!voice) { s.phase = 'parado'; draw(); return; }
     s.phase = 'falando';
     draw();
-    for (const part of text.match(/[^.!?]+[.!?]*/g) ?? [text]) voice.push(part);
+    phrases(text).forEach((part) => voice.push(part));
     voice.finish(yourTurn(mine));
   };
 
@@ -212,9 +212,9 @@ export async function renderTalk(root) {
       Object.assign(s.live, { heard: audio ? heard : '', reply });
       // Fala cada frase assim que ela fica completa
       const ready = whole ? reply.length : Math.max(0, ...[...reply.matchAll(/[.!?]+(?=\s)/g)].map((m) => m.index + m[0].length));
-      if (voice && ready > spoken && (!audio || heard)) {
+      if (voice && ready > spoken && (spoken || whole || ready >= 14) && (!audio || heard)) {
         if (!spoken) s.phase = 'falando';
-        for (const part of reply.slice(spoken, ready).match(/[^.!?]+[.!?]*/g) ?? []) voice.push(part);
+        for (const part of spoken ? [reply.slice(spoken, ready)] : phrases(reply.slice(0, ready))) voice.push(part);
         spoken = ready;
       }
       if (!whole || !reply || (audio && !heard)) { draw(); return; }
@@ -303,7 +303,7 @@ export async function renderTalk(root) {
         <div class="ea-list">${SCENES.map((x) => `<button class="ea-row" style="width:100%;text-align:left" data-action="start" data-id="${x.id}"><span class="ea-row-text"><span class="ea-row-title" style="display:block">${x.title}</span></span><span class="ea-chev">${icon('chevron', 16)}</span></button>`).join('')}</div>
       </section>
       <p class="ea-foot">Sua voz e a conversa vão para o Google, que pode usá-las para melhorar os produtos dele. Não conte dados pessoais.</p>
-      ${more('Ajustes', `${time.model ? `<p class="ea-foot">Última fala: microfone abriu em ${secs(time.mic)}, você falou ${secs(time.speech)}, John começou a falar após ${secs(time.wait)} (resposta do Google em ${secs(time.first)}, ${esc(time.model)}).</p>` : ''}
+      ${more('Ajustes', `<div id="talk-voices" hidden><p class="ea-sub" style="margin:0 0 8px">Voz do John: toque para ouvir</p><div style="display:flex;gap:8px;margin-bottom:14px">${Array.from({ length: VOICES }, (_, i) => `<button class="ea-btn ${i === pickedVoice() ? 'ea-btn-filled' : 'ea-btn-tinted'}" data-action="voice" data-i="${i}" aria-pressed="${i === pickedVoice()}" aria-label="Voz ${i + 1}" style="flex:1;min-width:0;padding-inline:0">${i + 1}</button>`).join('')}</div></div>${time.model ? `<p class="ea-foot">Última fala: microfone abriu em ${secs(time.mic)}, você falou ${secs(time.speech)}, John começou a falar após ${secs(time.wait)} (resposta do Google em ${secs(time.first)}, ${esc(time.model)}).</p>` : ''}
       <button class="ea-btn ea-btn-plain" data-action="forget">Trocar a chave</button>`)}`}`,
     // Casca fixa: só as partes que mudam são redesenhadas, para o teclado não fechar enquanto o John responde
     conversa: () => `
@@ -333,13 +333,16 @@ export async function renderTalk(root) {
   const john = (m, i) => `<div data-john style="${BUBBLE}background:var(--surface)">${s.speaking && (i < 0 || (!s.live && i === s.log.length - 1)) ? '<span class="ea-wave" role="img" aria-label="Áudio tocando"><i></i><i></i><i></i><i></i><i></i></span>' : ''}<p lang="en" style="margin:0">${esc(m.content)}</p>${m.open && m.pt ? `<p class="ea-sub" lang="pt-BR" style="margin:8px 0 0;padding-top:8px;border-top:.5px solid var(--hairline)">${esc(m.pt)}</p>` : ''}</div>
     ${i < 0 ? '' : `<div style="display:flex;margin:-8px 0 0"><button class="ea-btn ea-btn-plain" style="${SMALL}" data-action="translate" data-i="${i}" aria-expanded="${Boolean(m.open && m.pt)}"${busy.has(m) ? ' disabled' : ''}>${busy.has(m) ? 'Traduzindo…' : m.open && m.pt ? 'Ocultar tradução' : 'Traduzir'}</button></div>`}`;
 
-  const loading = () => (voiceInfo.state !== 'carregando' ? '' : voiceInfo.progress ? `Baixando a voz do John… ${Math.round(voiceInfo.progress * 100)}%` : 'Preparando a voz do John…');
+  const loading = () => (voiceInfo.state === 'carregando' ? 'Preparando a voz do John…' : '');
   /** Só mexe na tela quando o conteúdo mudou: numa conversa longa, redesenhar tudo a cada palavra pesava. */
   const put = (el, html) => { if (el.shown !== html) { el.shown = html; el.innerHTML = html; } };
   const voiceChanged = () => {
     if (s.view === 'conversa') { if (s.phase === 'falando') draw(false); return; }
     const note = root.querySelector('#talk-voice');
-    if (note) { note.textContent = loading() && `${loading()}${voiceInfo.progress ? ' (24 MB, só uma vez)' : ''}`; note.hidden = !note.textContent || read(MODE_KEY) === 'texto'; }
+    if (!note) return;
+    note.textContent = voiceInfo.natural === 'baixando' && voiceInfo.progress ? `Baixando a voz natural do John… ${Math.round(voiceInfo.progress * 100)}% (96 MB, só uma vez)` : '';
+    note.hidden = !note.textContent || read(MODE_KEY) === 'texto';
+    root.querySelector('#talk-voices').hidden = voiceInfo.natural !== 'pronta';
   };
   const prepareVoice = () => { if (s.link && read(MODE_KEY) !== 'texto') loadVoice(voiceChanged); voiceChanged(); };
 
@@ -398,6 +401,17 @@ export async function renderTalk(root) {
       if (s.view === 'conversa') draw();
     },
     closeTips: () => { tipsFor = null; draw(false); },
+    voice: (el) => {
+      pickVoice(el.dataset.i);
+      root.querySelectorAll('[data-action=voice]').forEach((b) => {
+        b.classList.toggle('ea-btn-filled', b === el);
+        b.classList.toggle('ea-btn-tinted', b !== el);
+        b.setAttribute('aria-pressed', b === el);
+      });
+      const sample = speakJohn();
+      sample.push("Hi, I'm John! It's so nice to talk to you today.");
+      sample.finish(() => {});
+    },
     hearTip: (el) => {
       const tip = s.log.at(-1)?.tips?.[el.dataset.i];
       if (!tip) return;

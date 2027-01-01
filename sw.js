@@ -6,7 +6,7 @@
 //  baixar os arquivos novos na próxima abertura com internet.
 // =============================================================
 
-const VERSION = 'ea-v1.34.0';
+const VERSION = 'ea-v1.35.0';
 const VOICE = 'ea-voz-1'; // voz do John: fica guardada entre as versões do app
 
 const ASSETS = [
@@ -46,7 +46,7 @@ self.addEventListener('fetch', (event) => {
   if (/\/audio-[^/]+$/.test(url.pathname)) return;
 
   // Voz do John: os arquivos grandes são guardados por voz/voz.js; os pequenos, aqui
-  if (/\/voz\/[^/]+$/.test(url.pathname)) {
+  if (/\/voz\/.+$/.test(url.pathname)) {
     if (/\.(onnx|wasm|json)$/.test(url.pathname)) return;
     event.respondWith(caches.open(VOICE).then(async (cache) => {
       const cached = await cache.match(request);
