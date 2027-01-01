@@ -7,7 +7,7 @@
 
 import { openDB, getProfile, getSettings, requestPersistentStorage } from './core/db.js';
 import { setRate } from './core/tts.js';
-import { play, refreshInstalled, stop, packStatus, downloadPacks } from './core/audio.js';
+import { play, refreshInstalled, stop } from './core/audio.js';
 import { toast, hideToast, closeSheet } from './ui.js';
 import { renderPath, renderPhase } from './features/path.js';
 import { renderLearn } from './features/learn.js';
@@ -19,6 +19,8 @@ import { renderSlangHome } from './features/slang.js';
 import { renderStudyHub } from './features/study.js';
 import { renderCardsHome, renderReview, renderPractice, renderDeck } from './features/flashcards.js';
 import { renderProfile } from './features/profile.js';
+import { renderSpeakHome, renderSpeakSession } from './features/speak.js';
+import { offerVoices } from './features/voices.js';
 
 const view = document.getElementById('view');
 const tabbar = document.getElementById('tabbar');
@@ -39,6 +41,8 @@ const ROUTES = [
   { pattern: /^#\/teste-nivel$/, tab: 'nivel', render: renderPlacement, full: true },
   { pattern: /^#\/nivel$/, tab: 'nivel', render: renderLevelHome },
   { pattern: /^#\/nivel\/teste\/(\d+)$/, tab: 'nivel', render: renderPlacementReview }, // v1.22: gabarito do teste
+  { pattern: /^#\/falar$/, tab: 'estudar', render: renderSpeakHome }, // v1.25
+  { pattern: /^#\/falar\/([\w.-]+)$/, tab: 'estudar', render: renderSpeakSession, full: true },
   { pattern: /^#\/girias$/, tab: 'estudar', render: renderSlangHome },
   { pattern: /^#\/dicionario(\/[\w.-]+)?$/, tab: 'estudar', render: renderStudyHub }, // v1.21: Dicionário removido; endereço antigo abre Estudar
   { pattern: /^#\/flashcards$/, tab: 'flashcards', render: renderCardsHome },
@@ -132,24 +136,7 @@ async function start() {
 
   window.addEventListener('hashchange', route);
   await route();
-  autoDownloadVoices();
-}
-
-/**
- * Vozes naturais (Kokoro): baixa sozinho, em segundo plano, os pacotes de áudio que faltam.
- * Sem eles, o app cai na voz do próprio iPhone, que soa robótica.
- * Respeita o modo "Economia de dados" e tenta de novo na próxima abertura se falhar.
- */
-async function autoDownloadVoices() {
-  try {
-    if (!navigator.onLine || navigator.connection?.saveData) return;
-    const { pending } = await packStatus();
-    if (!pending.length) return;
-    await downloadPacks();
-    toast('Vozes naturais instaladas. O áudio agora funciona offline.');
-  } catch (error) {
-    console.warn('[áudio] download automático interrompido:', error);
-  }
+  offerVoices();
 }
 
 start();

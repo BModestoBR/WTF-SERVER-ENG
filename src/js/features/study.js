@@ -1,6 +1,6 @@
 // =============================================================
 //  features/study.js — tela "Estudar" (v1.19)
-//  Central dos módulos: Frases, Gramática, Leitura,
+//  Central dos módulos: Falar, Frases, Gramática, Leitura,
 //  Gírias e Teste de nível. Cada módulo tem cor própria, que se
 //  repete dentro dele (o aluno reconhece o módulo pela cor).
 // =============================================================
@@ -14,6 +14,7 @@ export const MODULES = {
   frases: { title: 'Frases', icon: 'chat', bg: '#FFE9E3', ink: '#B8402A' },
   gramatica: { title: 'Gramática', icon: 'grammar', bg: '#EEF1FD', ink: '#2348D8' },
   leitura: { title: 'Leitura', icon: 'book', bg: '#FFF3D6', ink: '#8A5A00' },
+  falar: { title: 'Falar', icon: 'mic', bg: '#E2F5EC', ink: '#137A52' },
   girias: { title: 'Gírias', icon: 'slang', bg: '#F1E8FF', ink: '#6B3FC4' },
 };
 
@@ -28,6 +29,7 @@ export async function renderStudyHub(root) {
   const phraseTotal = themes.reduce((s, t) => s + t.phrases.length, 0);
   const phraseKnown = done(CONTENT_KIND.PHRASE);
   const grammarDone = done(CONTENT_KIND.GRAMMAR_TOPIC);
+  const spoken = done(CONTENT_KIND.SPEAKING);
   const readDone = done(CONTENT_KIND.READING_TEXT);
 
   // Teste de nível: quando refazer (a cada 30 dias)
@@ -53,6 +55,10 @@ export async function renderStudyHub(root) {
       <p class="ea-sub">Escolha um módulo. A cor de cada um se repete dentro dele.</p>
     </div>
     <div class="ea-mod-grid">
+      <a class="ea-mod ea-mod-wide" href="#/falar" style="--mod-bg:${MODULES.falar.bg};--mod-ink:${MODULES.falar.ink}" data-module="falar">
+        <span class="ea-mod-icon">${icon('mic', 24)}</span>
+        <span class="ea-mod-text"><span class="ea-mod-title">Falar</span><span class="ea-mod-meta">${spoken ? `${num(spoken)} ${spoken === 1 ? 'frase treinada' : 'frases treinadas'} em voz alta` : 'Ouça, grave a sua voz e compare'}</span></span>
+      </a>
       ${tile('frases', '#/frases', `${num(phraseTotal)} frases`, pct(phraseKnown, phraseTotal))}
       ${tile('gramatica', '#/gramatica', `${topics.length} tópicos`, pct(grammarDone, topics.length))}
       ${tile('leitura', '#/leitura', `${texts.length} textos`, pct(readDone, texts.length))}

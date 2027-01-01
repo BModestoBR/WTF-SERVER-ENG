@@ -255,9 +255,13 @@ export async function renderPath(root) {
   const lastBackup = await lastBackupAt();
   const passedTotal = [...progress.values()].filter((p) => p?.passed).length;
   const backupDue = passedTotal >= 3 && (!lastBackup || Date.now() - Date.parse(lastBackup) > 14 * 86400000);
+  // Fala: some do plano quando já houve treino hoje
+  const today = new Date().setHours(0, 0, 0, 0);
+  const spokeToday = content.some((c) => c.kind === CONTENT_KIND.SPEAKING && c.completedAt >= today);
   const plan = [
     backupDue ? planRow('#/perfil', 'shield', '#1F9D6B', 'Salvar backup do progresso', lastBackup ? 'Seu último backup tem mais de 2 semanas' : 'Leva 10 segundos e protege tudo o que você já fez') : '',
     dueCount ? planRow('#/flashcards/revisar', 'cards', '#B07A00', `Revisar ${dueCount} ${dueCount === 1 ? 'cartão' : 'cartões'}`, 'Repetição espaçada: poucos minutos, grande efeito na memória') : '',
+    spokeToday ? '' : planRow('#/falar/hoje', 'mic', '#1F9D6B', 'Falar: 8 frases em voz alta', 'Ouça, grave a sua voz e compare'),
     nextTopic ? planRow(`#/gramatica/${esc(nextTopic.id)}`, 'grammar', '#6B3FC4', `Gramática: ${nextTopic.titlePt}`, `${nextTopic.cefr} · explicação curta e exercícios`) : '',
     nextText ? planRow(`#/leitura/${esc(nextText.id)}`, 'book', '#C94A2E', `Leitura: ${nextText.titleEn}`, `${nextText.cefr} · ${nextText.readingMinutes ?? 3} min, com áudio`) : '',
   ].filter(Boolean).join('');

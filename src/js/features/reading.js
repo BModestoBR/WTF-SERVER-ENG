@@ -8,7 +8,7 @@
 import { db, newContentProgress, newFlashcard, CONTENT_KIND, CARD_MODE } from '../core/db.js';
 import { loadJSON, getWords } from '../core/content.js';
 import { play, stop } from '../core/audio.js';
-import { normalize } from '../core/answers.js';
+import { makeLookup } from '../core/lookup.js';
 import { esc, icon, mount, cefrBadge, toast, onLeave } from '../ui.js';
 import { runQuiz, mistakesHtml } from './quiz.js';
 import { ensureWordCard } from './dictionary.js';
@@ -70,8 +70,8 @@ export async function renderReadingText(root, { params, navigate }) {
   const texts = await getTexts();
   const t = texts.find((x) => x.id === params[0]);
   if (!t) return navigate('#/leitura');
-  const words = await getWords();
-  const glossary = new Map(t.glossary.map((g) => [normalize(g.term), g]));
+  const [words, wordlist] = await Promise.all([getWords(), loadJSON('content/reading/wordlist.json')]);
+  const lookup = makeLookup({ words, wordlist, glossary: t.glossary, textId: t.id });
   const state = { translation: false, playing: false, current: -1, popup: null };
   let timer = null; // pausa entre as frases
   const endPlayback = () => {
@@ -84,23 +84,11 @@ export async function renderReadingText(root, { params, navigate }) {
   const sentenceHtml = (s, i) => {
     const tokens = s.en.split(/(\s+)/).map((part) => {
       if (/^\s+$/.test(part)) return part;
-      const m = part.match(/^([^A-Za-z']*)([A-Za-z][A-Za-z'-]*)(.*)$/);
+      const m = part.match(/^([^\p{L}']*)(\p{L}[\p{L}'-]*)(.*)$/u);
       if (!m) return esc(part);
       return `${esc(m[1])}<button class="ea-tw" data-action="word" data-w="${esc(m[2])}">${esc(m[2])}</button>${esc(m[3])}`;
     }).join('');
     return `<span class="ea-sentence${state.current === i ? ' is-reading' : ''}" data-i="${i}">${tokens}</span>${state.translation ? `<span class="ea-sentence-pt">${esc(s.pt)}</span>` : ' '}`;
-  };
-
-  // Busca a palavra tocada: forma exata, depois sem sufixo (-s, -ed, -ing),
-  // e por último um phrasal verb que comece com ela (follow → follow up).
-  // Expressões idiomáticas ficam de fora dessa última regra: tocar em "the"
-  // não pode abrir "the elephant in the room".
-  const findWord = (raw) => {
-    const w = normalize(raw);
-    const stem = w.replace(/(ing|ed|es|s)$/, '');
-    return words.find((x) => normalize(x.word) === w)
-      || words.find((x) => normalize(x.word) === stem)
-      || words.find((x) => x.senses?.[0]?.partOfSpeech === 'phrasal verb' && normalize(x.word).split(' ')[0] === w);
   };
 
   const popupHtml = () => {
@@ -111,7 +99,7 @@ export async function renderReadingText(root, { params, navigate }) {
         <div style="display:flex;gap:4px"><button class="ea-audio-btn" data-say="${esc(p.word ? p.word.word : p.raw)}" aria-label="Ouvir" style="width:36px;height:36px">${icon('speaker', 18)}</button>
         <button class="ea-icon-btn" data-action="closePopup" aria-label="Fechar">${icon('xmark', 20)}</button></div></div>
       ${p.word ? `<span class="ea-ipa">${esc(p.word.ipa)} · ${esc(p.word.simplifiedPt)}</span><span class="ea-text">${esc(p.word.senses.map((s) => s.meaningPt).join('; '))}</span>`
-        : p.gloss ? `<span class="ea-text">${esc(p.gloss.pt)}</span>` : '<span class="ea-sub">Esta palavra ainda não está no dicionário desta versão.</span>'}
+        : p.gloss ? `${p.gloss.term.toLowerCase() === p.raw.toLowerCase() ? '' : `<span class="ea-sub" lang="en">${esc(p.gloss.term)}</span>`}<span class="ea-text">${esc(p.gloss.pt)}</span>` : p.name ? '<span class="ea-sub">Nome próprio: não se traduz.</span>' : '<span class="ea-sub">Esta palavra ainda não está no dicionário desta versão.</span>'}
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         ${p.word || p.gloss ? '<button class="ea-btn ea-btn-tinted" data-action="addWord" style="min-height:40px;font-size:.88rem">Enviar aos Flashcards</button>' : ''}
       </div></div>`;
@@ -172,7 +160,7 @@ export async function renderReadingText(root, { params, navigate }) {
     },
     word: (el) => {
       const raw = el.dataset.w;
-      state.popup = { raw, word: findWord(raw), gloss: glossary.get(normalize(raw)) ?? [...glossary.values()].find((g) => normalize(g.term).split(' ').includes(normalize(raw))) };
+      state.popup = { raw, sentence: t.sentences[Number(el.closest('.ea-sentence')?.dataset.i)], ...lookup(raw) };
       draw();
     },
     closePopup: () => { state.popup = null; draw(); },
@@ -182,7 +170,7 @@ export async function renderReadingText(root, { params, navigate }) {
         const created = await ensureWordCard(p.word, 'deck.favorites');
         toast(created ? 'Enviada aos Flashcards.' : 'Já está nos Flashcards.');
       } else if (p.gloss) {
-        const card = newFlashcard({ contentId: `${t.id}.${normalize(p.gloss.term)}`, kind: CONTENT_KIND.WORD, mode: CARD_MODE.EN_TO_PT, deckId: 'deck.favorites', front: p.gloss.term, back: p.gloss.pt });
+        const card = newFlashcard({ contentId: p.gloss.id, kind: CONTENT_KIND.WORD, mode: CARD_MODE.EN_TO_PT, deckId: 'deck.favorites', front: p.gloss.term, back: p.gloss.pt, extra: p.sentence ? { example: { en: p.sentence.en, pt: p.sentence.pt } } : null });
         if (await db.get('flashcards', card.id)) toast('Já está nos Flashcards.');
         else { await db.put('flashcards', card); toast('Enviada aos Flashcards.'); }
       }

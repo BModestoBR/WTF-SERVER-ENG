@@ -24,7 +24,7 @@ export function cefrFromRank(value) {
   return CEFR[index];
 }
 
-// Fala (speaking) está fora do escopo.
+// A fala (features/speak.js) é autoavaliada e não entra no teste de nível.
 export const SKILLS = Object.freeze(['grammar', 'listening', 'reading']);
 
 export const CONTENT_KIND = Object.freeze({
@@ -33,6 +33,7 @@ export const CONTENT_KIND = Object.freeze({
   PHRASE_THEME: 'phraseTheme',
   QUESTION: 'question',
   READING_TEXT: 'readingText',
+  SPEAKING: 'speaking',
   WORD: 'word',
 });
 
@@ -345,7 +346,7 @@ export async function storageEstimate() {
 // -------------------------------------------------------------
 
 /** Registros de "meta" que são do aparelho, não do aluno: nunca vão no backup nem são sobrescritos. */
-const DEVICE_META_KEYS = new Set(['audioPacks', 'backupInfo']);
+const DEVICE_META_KEYS = new Set(['audioPacks', 'audioChoice', 'backupInfo']);
 
 /** Resumo legível de um conjunto de dados (para a confirmação e para o Perfil). */
 function summarize(data) {

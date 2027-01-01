@@ -165,7 +165,7 @@ export function runQuiz(root, { questions = null, pick = null, total = null, exi
         // Já respondeu alguma questão: confirma antes de descartar a tentativa
         openSheet(`
           <h2 class="ea-h2">Sair do exercício?</h2>
-          <p class="ea-sub">Você respondeu ${results.length} de ${count()}. As respostas desta tentativa não serão salvas.</p>
+          <p class="ea-sub">Você respondeu ${results.length} de ${count()}. ${context ? 'Esta tentativa fica sem nota, mas as respostas já dadas contam nos Pontos de reforço.' : 'O resultado desta tentativa não será salvo.'}</p>
           <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">
             <button class="ea-btn ea-btn-filled ea-btn-block" data-close>Continuar o exercício</button>
             <button class="ea-btn ea-btn-tinted ea-btn-block" data-sheet="leave">Sair</button>

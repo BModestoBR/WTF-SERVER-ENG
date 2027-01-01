@@ -9,6 +9,7 @@
 // =============================================================
 
 import { db } from './db.js';
+import { toast } from '../ui.js';
 import { speak as ttsSpeak, stop as ttsStop, getRate } from './tts.js';
 
 const FNV_OFFSET = 0xcbf29ce484222325n;
@@ -70,7 +71,7 @@ let fallbackWarned = false;
 function warnFallback() {
   if (fallbackWarned || installed.size > 100) return; // pacotes já instalados: falta só esta frase
   fallbackWarned = true;
-  import('../ui.js').then(({ toast }) => toast('Voz do iPhone (provisória). As vozes naturais baixam sozinhas com internet, ou em Perfil.')).catch(() => {});
+  toast('Voz do iPhone (provisória). Baixe as vozes naturais em Perfil.');
 }
 
 /** Toca um texto em inglês. Devolve true se algo vai tocar. */
@@ -103,6 +104,24 @@ export function play(text, { onEnd } = {}) {
   return true;
 }
 
+/** Toca uma gravação do aluno (Falar), no mesmo player já liberado pelo toque. */
+export function playBlob(blob, { onEnd } = {}) {
+  stop();
+  if (!player) return false;
+  const mine = turn;
+  if (currentUrl) URL.revokeObjectURL(currentUrl);
+  currentUrl = URL.createObjectURL(blob);
+  player.src = currentUrl;
+  player.playbackRate = 1;
+  player.onended = () => onEnd?.();
+  player.play().catch(() => {
+    if (mine !== turn) return;
+    toast('Não foi possível tocar a gravação.');
+    onEnd?.();
+  });
+  return true;
+}
+
 export function stop() {
   turn += 1;
   ttsStop();
@@ -127,7 +146,27 @@ export async function packStatus() {
  * Baixa os pacotes que faltam e guarda cada áudio no IndexedDB.
  * onProgress(feito, total) é chamado a cada pacote.
  */
-export async function downloadPacks(onProgress = () => {}) {
+export function downloadPacks(onProgress = () => {}) {
+  // Um download por vez: quem pedir de novo acompanha o que já está em andamento
+  listeners.add(onProgress);
+  downloading ??= runDownload((...args) => listeners.forEach((fn) => fn(...args))).finally(() => {
+    downloading = null;
+    listeners.clear();
+  });
+  return downloading;
+}
+let downloading = null;
+const listeners = new Set();
+
+async function runDownload(onProgress) {
+  try {
+    return await fetchPending(onProgress);
+  } finally {
+    await refreshInstalled(); // se parar no meio, o que já baixou passa a valer
+  }
+}
+
+async function fetchPending(onProgress) {
   const { pending } = await packStatus();
   const doneRecord = (await db.get('meta', 'audioPacks')) ?? { key: 'audioPacks', packs: {} };
   let count = 0;
@@ -147,6 +186,5 @@ export async function downloadPacks(onProgress = () => {}) {
     count += 1;
     onProgress(count, pending.length);
   }
-  await refreshInstalled();
   return count;
 }

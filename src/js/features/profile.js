@@ -8,9 +8,10 @@ import { getUnits } from '../core/content.js';
 import { voiceName } from '../core/tts.js';
 import { packStatus, downloadPacks, installedCount, refreshInstalled } from '../core/audio.js';
 import { esc, icon, mount, toast, num, openSheet } from '../ui.js';
+import { offerVoices } from './voices.js';
 import { skillSummary, weakAreas } from '../core/weakness.js';
 
-const APP_VERSION = '1.24.0';
+const APP_VERSION = '1.25.0';
 
 /** 07/12/2026 (ou 07/12/2026 às 15:30). */
 function fmtDate(iso, withTime = false) {
@@ -171,8 +172,8 @@ export async function renderProfile(root, ctx) {
             await refreshInstalled();
             toast('Backup restaurado.');
             renderProfile(root, ctx);
-            // Aparelho novo: baixa as vozes que faltarem, em segundo plano
-            if (navigator.onLine) downloadPacks().then(() => refreshInstalled()).catch(() => {});
+            // Aparelho novo: oferece as vozes que faltarem
+            offerVoices();
           } catch (error) {
             toast(error.message || 'Não foi possível restaurar. Nada foi alterado.');
           }
