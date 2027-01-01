@@ -1,0 +1,6394 @@
+[
+  {
+    "id": "gr.a1.verb-to-be",
+    "cefr": "A1",
+    "order": 1,
+    "titleEn": "The Verb To Be",
+    "titlePt": "Verbo to be (ser e estar)",
+    "explanationPt": "Em inglês, ser e estar são o mesmo verbo: to be. No presente ele muda conforme a pessoa: am (I), is (he, she, it) e are (you, we, they). Na conversa, quase sempre aparece contraído: I'm, she's, we're.",
+    "formula": [
+      {
+        "form": "affirmative",
+        "pattern": "Sujeito + am/is/are + complemento"
+      },
+      {
+        "form": "negative",
+        "pattern": "Sujeito + am/is/are + not + complemento"
+      },
+      {
+        "form": "interrogative",
+        "pattern": "Am/Is/Are + sujeito + complemento?"
+      }
+    ],
+    "examples": [
+      {
+        "form": "affirmative",
+        "en": "I'm the new project manager.",
+        "pt": "Sou o novo gerente de projetos."
+      },
+      {
+        "form": "negative",
+        "en": "She isn't in the office today.",
+        "pt": "Ela não está no escritório hoje."
+      },
+      {
+        "form": "interrogative",
+        "en": "Are you available after lunch?",
+        "pt": "Você está disponível depois do almoço?"
+      }
+    ],
+    "comparisonPt": "Em português, a idade usa \"ter\" (tenho 30 anos). Em inglês, usa to be: I'm 30 (years old). O mesmo vale para fome, sede e frio: I'm hungry, I'm thirsty, I'm cold.",
+    "commonMistakes": [
+      {
+        "wrong": "I have 30 years.",
+        "right": "I'm 30.",
+        "whyPt": "Idade usa to be, não have."
+      },
+      {
+        "wrong": "She is agree with me.",
+        "right": "She agrees with me.",
+        "whyPt": "Agree já é verbo; não leva to be."
+      }
+    ],
+    "cheatSheetPt": [
+      "I am · he/she/it is · you/we/they are",
+      "Negativa: isn't, aren't (I'm not)",
+      "Idade, fome, frio: to be"
+    ],
+    "exercises": [
+      {
+        "id": "gr.a1.be.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "My manager ___ on vacation this week.",
+        "options": [
+          "is",
+          "are",
+          "am"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "My manager = he/she, então is."
+      },
+      {
+        "id": "gr.a1.be.q2",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "We ___ ready for the presentation.",
+        "answers": [
+          "are",
+          "'re"
+        ],
+        "hintPt": "estamos",
+        "feedbackPt": "We pede are."
+      },
+      {
+        "id": "gr.a1.be.q3",
+        "type": "multipleChoice",
+        "promptPt": "Como se diz \"Tenho 35 anos\"?",
+        "promptEn": "",
+        "options": [
+          "I'm 35.",
+          "I have 35 years.",
+          "I have 35."
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Idade em inglês usa to be."
+      }
+    ]
+  },
+  {
+    "id": "gr.a1.possessives",
+    "cefr": "A1",
+    "order": 2,
+    "titleEn": "Possessive Adjectives",
+    "titlePt": "Possessivos (my, your, his, her...)",
+    "explanationPt": "Os possessivos vêm antes do substantivo e não mudam no plural: \"my car\", \"my cars\". O que muda é o dono: his (dele), her (dela), their (deles).",
+    "formula": [
+      {
+        "form": "singular",
+        "pattern": "my / your / his / her / its + substantivo",
+        "labelPt": "Singular"
+      },
+      {
+        "form": "plural",
+        "pattern": "our / your / their + substantivo",
+        "labelPt": "Plural"
+      },
+      {
+        "form": "s",
+        "pattern": "nome + 's + substantivo",
+        "labelPt": "Com 's"
+      }
+    ],
+    "examples": [
+      {
+        "form": "singular",
+        "en": "Her husband works in sales.",
+        "pt": "O marido dela trabalha com vendas.",
+        "labelPt": "Her"
+      },
+      {
+        "form": "plural",
+        "en": "Our office is on the third floor.",
+        "pt": "O nosso escritório fica no terceiro andar.",
+        "labelPt": "Our"
+      },
+      {
+        "form": "s",
+        "en": "This is Bruno's laptop.",
+        "pt": "Este é o notebook do Bruno.",
+        "labelPt": "'s"
+      }
+    ],
+    "comparisonPt": "Em português, \"seu\" pode ser dele, dela ou de você. Em inglês não há ambiguidade: his (dele), her (dela), your (seu/de você).",
+    "commonMistakes": [
+      {
+        "wrong": "She loves his job. (o trabalho dela)",
+        "right": "She loves her job.",
+        "whyPt": "Dono feminino: her."
+      },
+      {
+        "wrong": "Their are my friends.",
+        "right": "They are my friends.",
+        "whyPt": "Their = deles; they are = eles são."
+      }
+    ],
+    "cheatSheetPt": [
+      "my = meu",
+      "your = seu (de você)",
+      "his = dele",
+      "her = dela",
+      "our = nosso",
+      "their = deles",
+      "nome + 's = de alguém"
+    ],
+    "exercises": [
+      {
+        "id": "gr.a1.possessives.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "Ana loves ___ new apartment.",
+        "options": [
+          "her",
+          "his",
+          "their"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Ana é mulher: her."
+      },
+      {
+        "id": "gr.a1.possessives.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "Paul and Maria sold ___ car.",
+        "options": [
+          "their",
+          "his",
+          "our"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Dois donos (eles): their."
+      },
+      {
+        "id": "gr.a1.possessives.q3",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "We love ___ neighborhood. (nosso)",
+        "answers": [
+          "our"
+        ],
+        "hintPt": "nosso",
+        "feedbackPt": "Nosso = our."
+      }
+    ]
+  },
+  {
+    "id": "gr.a1.present-simple",
+    "cefr": "A1",
+    "order": 3,
+    "titleEn": "Present Simple",
+    "titlePt": "Presente simples",
+    "explanationPt": "Usamos o Present Simple para rotinas, hábitos e fatos. Na 3ª pessoa (he, she, it) o verbo ganha -s.",
+    "formula": [
+      {
+        "form": "affirmative",
+        "pattern": "Sujeito + verbo (+ -s com he/she/it)"
+      },
+      {
+        "form": "negative",
+        "pattern": "Sujeito + don't/doesn't + verbo"
+      },
+      {
+        "form": "interrogative",
+        "pattern": "Do/Does + sujeito + verbo?"
+      }
+    ],
+    "examples": [
+      {
+        "form": "affirmative",
+        "en": "She works in marketing.",
+        "pt": "Ela trabalha com marketing."
+      },
+      {
+        "form": "negative",
+        "en": "I don't drink coffee.",
+        "pt": "Eu não tomo café."
+      },
+      {
+        "form": "interrogative",
+        "en": "Do you live near here?",
+        "pt": "Você mora aqui perto?"
+      }
+    ],
+    "comparisonPt": "Em português o verbo muda em todas as pessoas. Em inglês, só a 3ª pessoa muda: I work, she works.",
+    "commonMistakes": [
+      {
+        "wrong": "She work every day.",
+        "right": "She works every day.",
+        "whyPt": "He/she/it: verbo com -s."
+      },
+      {
+        "wrong": "He doesn't works here.",
+        "right": "He doesn't work here.",
+        "whyPt": "Com doesn't, o verbo volta para a forma base."
+      }
+    ],
+    "cheatSheetPt": [
+      "he/she/it + -s",
+      "don't / doesn't + verbo base",
+      "do / does nas perguntas"
+    ],
+    "exercises": [
+      {
+        "id": "gr.a1.present-simple.q1",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "My brother ___ (live) in Campinas.",
+        "answers": [
+          "lives"
+        ],
+        "hintPt": "mora (3ª pessoa)",
+        "feedbackPt": "He/she/it: live → lives."
+      },
+      {
+        "id": "gr.a1.present-simple.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "___ you work on Saturdays?",
+        "options": [
+          "Do",
+          "Does",
+          "Are"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "You → do."
+      },
+      {
+        "id": "gr.a1.present-simple.q3",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a frase correta",
+        "promptEn": "",
+        "options": [
+          "She doesn't like tea.",
+          "She don't like tea.",
+          "She doesn't likes tea."
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "She + doesn't + verbo base."
+      }
+    ]
+  },
+  {
+    "id": "gr.a1.wh-questions",
+    "cefr": "A1",
+    "order": 4,
+    "titleEn": "Wh- Questions",
+    "titlePt": "Perguntas com what, where, when, who, how",
+    "explanationPt": "Para fazer perguntas abertas, a palavra interrogativa vem primeiro, depois o auxiliar (do/does/is/are) e o sujeito. É a base de qualquer conversa.",
+    "formula": [
+      {
+        "form": "with-be",
+        "pattern": "Wh- + is/are + sujeito?",
+        "labelPt": "Com to be"
+      },
+      {
+        "form": "with-do",
+        "pattern": "Wh- + do/does + sujeito + verbo?",
+        "labelPt": "Com outros verbos"
+      }
+    ],
+    "examples": [
+      {
+        "form": "with-be",
+        "en": "Where is the meeting room?",
+        "pt": "Onde fica a sala de reunião?",
+        "labelPt": "Com to be"
+      },
+      {
+        "form": "with-do",
+        "en": "What do you do?",
+        "pt": "O que você faz (profissão)?",
+        "labelPt": "Com do"
+      },
+      {
+        "form": "with-do",
+        "en": "How often do you travel for work?",
+        "pt": "Com que frequência você viaja a trabalho?",
+        "labelPt": "Com do"
+      }
+    ],
+    "comparisonPt": "Em português dizemos \"Onde você mora?\" sem auxiliar. Em inglês o auxiliar é obrigatório: \"Where do you live?\", nunca \"Where you live?\".",
+    "commonMistakes": [
+      {
+        "wrong": "Where you work?",
+        "right": "Where do you work?",
+        "whyPt": "Falta o auxiliar do."
+      },
+      {
+        "wrong": "What means this word?",
+        "right": "What does this word mean?",
+        "whyPt": "Com does, o verbo volta para a forma base."
+      }
+    ],
+    "cheatSheetPt": [
+      "what = o que / qual",
+      "where = onde",
+      "when = quando",
+      "who = quem",
+      "why = por que",
+      "how = como",
+      "how much / how many = quanto(s)"
+    ],
+    "exercises": [
+      {
+        "id": "gr.a1.wh-questions.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "___ do you live?",
+        "options": [
+          "Where",
+          "Who",
+          "What"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Lugar: where."
+      },
+      {
+        "id": "gr.a1.wh-questions.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "What ___ she do?",
+        "options": [
+          "does",
+          "do",
+          "is"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "She: does."
+      },
+      {
+        "id": "gr.a1.wh-questions.q3",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "___ are you? I'm fine, thanks.",
+        "answers": [
+          "How",
+          "how"
+        ],
+        "hintPt": "como",
+        "feedbackPt": "How are you? = Como vai?"
+      }
+    ]
+  },
+  {
+    "id": "gr.a1.there-is-are",
+    "cefr": "A1",
+    "order": 5,
+    "titleEn": "There Is / There Are",
+    "titlePt": "Há / existe (there is, there are)",
+    "explanationPt": "There is (singular) e there are (plural) dizem que algo existe ou está em um lugar. É o nosso \"tem\" de \"tem um café aqui perto\".",
+    "formula": [
+      {
+        "form": "affirmative",
+        "pattern": "There is + singular / There are + plural"
+      },
+      {
+        "form": "negative",
+        "pattern": "There isn't / There aren't"
+      },
+      {
+        "form": "interrogative",
+        "pattern": "Is there...? / Are there...?"
+      }
+    ],
+    "examples": [
+      {
+        "form": "affirmative",
+        "en": "There's a pharmacy on the corner.",
+        "pt": "Tem uma farmácia na esquina."
+      },
+      {
+        "form": "negative",
+        "en": "There aren't any seats left.",
+        "pt": "Não tem mais lugares."
+      },
+      {
+        "form": "interrogative",
+        "en": "Is there a bank near here?",
+        "pt": "Tem um banco aqui perto?"
+      }
+    ],
+    "comparisonPt": "Em português dizemos \"tem\" para existir. Em inglês, \"have\" é posse: \"There is a bank here\", nunca \"Have a bank here\".",
+    "commonMistakes": [
+      {
+        "wrong": "Have a restaurant near the hotel.",
+        "right": "There's a restaurant near the hotel.",
+        "whyPt": "Para existir, use there is."
+      },
+      {
+        "wrong": "There is three people.",
+        "right": "There are three people.",
+        "whyPt": "Plural pede there are."
+      }
+    ],
+    "cheatSheetPt": [
+      "there's = there is",
+      "any em negativas e perguntas",
+      "some em afirmativas"
+    ],
+    "exercises": [
+      {
+        "id": "gr.a1.there-is-are.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "___ two meetings today.",
+        "options": [
+          "There are",
+          "There is",
+          "Have"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Plural: there are."
+      },
+      {
+        "id": "gr.a1.there-is-are.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "___ a gym in the hotel?",
+        "options": [
+          "Is there",
+          "Are there",
+          "Has"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Singular na pergunta: is there."
+      },
+      {
+        "id": "gr.a1.there-is-are.q3",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "There ___ any milk in the fridge.",
+        "answers": [
+          "isn't",
+          "is not"
+        ],
+        "hintPt": "não tem (singular)",
+        "feedbackPt": "Milk é incontável: there isn't."
+      }
+    ]
+  },
+  {
+    "id": "gr.a1.demonstratives",
+    "cefr": "A1",
+    "order": 6,
+    "titleEn": "This, That, These, Those",
+    "titlePt": "Este, esse, aquele (this, that, these, those)",
+    "explanationPt": "This/these para o que está perto de você; that/those para o que está longe. These e those são plurais.",
+    "formula": [
+      {
+        "form": "near",
+        "pattern": "this (singular) / these (plural) = perto",
+        "labelPt": "Perto"
+      },
+      {
+        "form": "far",
+        "pattern": "that (singular) / those (plural) = longe",
+        "labelPt": "Longe"
+      }
+    ],
+    "examples": [
+      {
+        "form": "near",
+        "en": "This is my colleague, Paul.",
+        "pt": "Este é o meu colega, Paul.",
+        "labelPt": "Perto"
+      },
+      {
+        "form": "near",
+        "en": "These shoes are new.",
+        "pt": "Estes sapatos são novos.",
+        "labelPt": "Perto, plural"
+      },
+      {
+        "form": "far",
+        "en": "Is that your car over there?",
+        "pt": "Aquele ali é o seu carro?",
+        "labelPt": "Longe"
+      }
+    ],
+    "comparisonPt": "O inglês não diferencia \"esse\" e \"este\": os dois são this. \"That\" cobre \"esse/aquele\" quando está mais longe.",
+    "commonMistakes": [
+      {
+        "wrong": "This shoes are new.",
+        "right": "These shoes are new.",
+        "whyPt": "Plural pede these."
+      },
+      {
+        "wrong": "Those is my bag.",
+        "right": "That is my bag.",
+        "whyPt": "Singular pede that."
+      }
+    ],
+    "cheatSheetPt": [
+      "this = este(a), singular, perto",
+      "these = estes(as), plural, perto",
+      "that = aquele(a), singular, longe",
+      "those = aqueles(as), plural, longe",
+      "This is… = para apresentar alguém"
+    ],
+    "exercises": [
+      {
+        "id": "gr.a1.demonstratives.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "___ are my kids, Lucas and Clara.",
+        "options": [
+          "These",
+          "This",
+          "That"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Plural e perto: these."
+      },
+      {
+        "id": "gr.a1.demonstratives.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "Can you pass me ___ book over there?",
+        "options": [
+          "that",
+          "these",
+          "those"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Singular e longe: that."
+      },
+      {
+        "id": "gr.a1.demonstratives.q3",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "___ is my wife, Jessica. (perto)",
+        "answers": [
+          "This",
+          "this"
+        ],
+        "hintPt": "esta",
+        "feedbackPt": "Para apresentar: This is…"
+      }
+    ]
+  },
+  {
+    "id": "gr.a1.frequency-adverbs",
+    "cefr": "A1",
+    "order": 7,
+    "titleEn": "Adverbs of Frequency",
+    "titlePt": "Frequência (always, usually, sometimes, never)",
+    "explanationPt": "Dizem com que frequência você faz algo. Vêm antes do verbo principal, mas depois do verbo to be.",
+    "formula": [
+      {
+        "form": "main",
+        "pattern": "sujeito + always/usually/often/sometimes/never + verbo",
+        "labelPt": "Com verbo"
+      },
+      {
+        "form": "be",
+        "pattern": "sujeito + am/is/are + advérbio",
+        "labelPt": "Com to be"
+      }
+    ],
+    "examples": [
+      {
+        "form": "main",
+        "en": "I usually work from home on Fridays.",
+        "pt": "Normalmente trabalho de casa às sextas.",
+        "labelPt": "Com verbo"
+      },
+      {
+        "form": "main",
+        "en": "We never eat lunch at our desks.",
+        "pt": "Nunca almoçamos na mesa de trabalho.",
+        "labelPt": "Com verbo"
+      },
+      {
+        "form": "be",
+        "en": "She is always on time.",
+        "pt": "Ela está sempre no horário.",
+        "labelPt": "Com to be"
+      }
+    ],
+    "comparisonPt": "Em português a posição é livre (\"Eu sempre trabalho\" ou \"Eu trabalho sempre\"). Em inglês, antes do verbo: \"I always work\".",
+    "commonMistakes": [
+      {
+        "wrong": "I go always to the gym.",
+        "right": "I always go to the gym.",
+        "whyPt": "O advérbio vem antes do verbo."
+      },
+      {
+        "wrong": "He never is late.",
+        "right": "He is never late.",
+        "whyPt": "Com to be, o advérbio vem depois."
+      }
+    ],
+    "cheatSheetPt": [
+      "always = sempre (100%)",
+      "usually = normalmente",
+      "often = com frequência",
+      "sometimes = às vezes",
+      "rarely = raramente",
+      "never = nunca (0%)"
+    ],
+    "exercises": [
+      {
+        "id": "gr.a1.frequency-adverbs.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a frase correta",
+        "promptEn": "",
+        "options": [
+          "I always drink coffee in the morning.",
+          "I drink always coffee in the morning.",
+          "Always I drink coffee in the morning."
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Antes do verbo principal."
+      },
+      {
+        "id": "gr.a1.frequency-adverbs.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a frase correta",
+        "promptEn": "",
+        "options": [
+          "They are usually busy on Mondays.",
+          "They usually are busy on Mondays.",
+          "They are busy usually on Mondays."
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Depois do to be."
+      },
+      {
+        "id": "gr.a1.frequency-adverbs.q3",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "I ___ (nunca) work on Sundays.",
+        "answers": [
+          "never"
+        ],
+        "hintPt": "nunca",
+        "feedbackPt": "Nunca = never."
+      }
+    ]
+  },
+  {
+    "id": "gr.a1.prepositions-place",
+    "cefr": "A1",
+    "order": 8,
+    "titleEn": "Prepositions of Place",
+    "titlePt": "Onde fica (in, on, at, next to, between)",
+    "explanationPt": "In para dentro de algo; on para sobre uma superfície; at para um ponto ou endereço. Next to, between e across from ajudam a dar direções.",
+    "formula": [
+      {
+        "form": "in-on-at",
+        "pattern": "in (dentro) · on (sobre) · at (ponto)",
+        "labelPt": "In, on, at"
+      },
+      {
+        "form": "position",
+        "pattern": "next to · between · across from · behind",
+        "labelPt": "Posição"
+      }
+    ],
+    "examples": [
+      {
+        "form": "in-on-at",
+        "en": "The keys are in my bag.",
+        "pt": "As chaves estão na minha bolsa.",
+        "labelPt": "In"
+      },
+      {
+        "form": "in-on-at",
+        "en": "I'll meet you at the station.",
+        "pt": "Te encontro na estação.",
+        "labelPt": "At"
+      },
+      {
+        "form": "position",
+        "en": "The pharmacy is next to the bank.",
+        "pt": "A farmácia fica ao lado do banco.",
+        "labelPt": "Posição"
+      }
+    ],
+    "comparisonPt": "Em português \"em\" serve para tudo. Em inglês: in the room, on the table, at the airport.",
+    "commonMistakes": [
+      {
+        "wrong": "The book is in the table.",
+        "right": "The book is on the table.",
+        "whyPt": "Sobre a superfície: on."
+      },
+      {
+        "wrong": "I'm in the airport now. (no ponto de encontro)",
+        "right": "I'm at the airport now.",
+        "whyPt": "Local como ponto: at."
+      }
+    ],
+    "cheatSheetPt": [
+      "in = dentro (in the box, in Brazil)",
+      "on = sobre (on the table, on the wall)",
+      "at = ponto (at home, at work)",
+      "next to = ao lado de",
+      "between = entre",
+      "across from = em frente a"
+    ],
+    "exercises": [
+      {
+        "id": "gr.a1.prepositions-place.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "Your phone is ___ the table.",
+        "options": [
+          "on",
+          "in",
+          "at"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Superfície: on."
+      },
+      {
+        "id": "gr.a1.prepositions-place.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "I'm ___ home right now.",
+        "options": [
+          "at",
+          "in",
+          "on"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Expressão fixa: at home."
+      },
+      {
+        "id": "gr.a1.prepositions-place.q3",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "The bank is ___ ___ the pharmacy. (ao lado de)",
+        "answers": [
+          "next to"
+        ],
+        "hintPt": "ao lado de",
+        "feedbackPt": "Ao lado = next to."
+      }
+    ]
+  },
+  {
+    "id": "gr.a1.can",
+    "cefr": "A1",
+    "order": 9,
+    "titleEn": "Can and Could",
+    "titlePt": "Poder (can, could)",
+    "explanationPt": "Can fala de habilidade, permissão e pedidos. Could é a forma mais educada para pedir e também o passado de can.",
+    "formula": [
+      {
+        "form": "affirmative",
+        "pattern": "Sujeito + can + verbo"
+      },
+      {
+        "form": "negative",
+        "pattern": "Sujeito + can't + verbo"
+      },
+      {
+        "form": "interrogative",
+        "pattern": "Can/Could + sujeito + verbo?"
+      }
+    ],
+    "examples": [
+      {
+        "form": "affirmative",
+        "en": "I can speak a little English.",
+        "pt": "Falo um pouco de inglês."
+      },
+      {
+        "form": "negative",
+        "en": "I can't find my phone.",
+        "pt": "Não consigo achar o meu celular."
+      },
+      {
+        "form": "interrogative",
+        "en": "Could you help me, please?",
+        "pt": "Você poderia me ajudar, por favor?"
+      }
+    ],
+    "comparisonPt": "Can não muda na 3ª pessoa e nunca leva to: she can swim (não \"she cans\", nem \"can to swim\").",
+    "commonMistakes": [
+      {
+        "wrong": "She cans drive.",
+        "right": "She can drive.",
+        "whyPt": "Can não ganha -s."
+      },
+      {
+        "wrong": "I can to help you.",
+        "right": "I can help you.",
+        "whyPt": "Depois de can, verbo sem to."
+      }
+    ],
+    "cheatSheetPt": [
+      "can = consigo / posso",
+      "could = poderia (mais educado)",
+      "can't = não consigo"
+    ],
+    "exercises": [
+      {
+        "id": "gr.a1.can.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "___ you open the window, please?",
+        "options": [
+          "Could",
+          "Do",
+          "Are"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Pedido educado: could you...?"
+      },
+      {
+        "id": "gr.a1.can.q2",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "I ___ (not) hear you. The signal is bad.",
+        "answers": [
+          "can't",
+          "cannot"
+        ],
+        "hintPt": "não consigo",
+        "feedbackPt": "Can't = não consigo."
+      },
+      {
+        "id": "gr.a1.can.q3",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a frase correta",
+        "promptEn": "",
+        "options": [
+          "He can play the guitar.",
+          "He cans play the guitar.",
+          "He can plays the guitar."
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Can + verbo base, sem -s."
+      }
+    ]
+  },
+  {
+    "id": "gr.a1.imperatives",
+    "cefr": "A1",
+    "order": 10,
+    "titleEn": "Imperatives",
+    "titlePt": "Imperativo (ordens, pedidos e instruções)",
+    "explanationPt": "Para dar instruções, convidar ou pedir algo, use o verbo na forma base, sem sujeito: \"Open the door.\" Na negativa, use Don't. Para soar educado, acrescente please.",
+    "formula": [
+      {
+        "form": "affirmative",
+        "pattern": "verbo base + resto",
+        "labelPt": "Afirmativa"
+      },
+      {
+        "form": "negative",
+        "pattern": "Don't + verbo base",
+        "labelPt": "Negativa"
+      },
+      {
+        "form": "lets",
+        "pattern": "Let's + verbo base",
+        "labelPt": "Convite (vamos)"
+      }
+    ],
+    "examples": [
+      {
+        "form": "affirmative",
+        "en": "Please fill out this form.",
+        "pt": "Por favor, preencha este formulário.",
+        "labelPt": "Afirmativa"
+      },
+      {
+        "form": "negative",
+        "en": "Don't forget your passport.",
+        "pt": "Não esqueça o passaporte.",
+        "labelPt": "Negativa"
+      },
+      {
+        "form": "lets",
+        "en": "Let's grab lunch.",
+        "pt": "Vamos almoçar.",
+        "labelPt": "Let's"
+      }
+    ],
+    "comparisonPt": "É igual ao nosso imperativo, só que o verbo não muda: \"Sit down\", \"Sente-se\". Em inglês, o please é o que suaviza o tom.",
+    "commonMistakes": [
+      {
+        "wrong": "Not touch the screen.",
+        "right": "Don't touch the screen.",
+        "whyPt": "Negativa: Don't + verbo."
+      },
+      {
+        "wrong": "Let's to go.",
+        "right": "Let's go.",
+        "whyPt": "Depois de Let's: verbo sem to."
+      }
+    ],
+    "cheatSheetPt": [
+      "verbo base = ordem",
+      "Don't + verbo = proibição",
+      "Let's + verbo = vamos",
+      "please = mais educado"
+    ],
+    "exercises": [
+      {
+        "id": "gr.a1.imperatives.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "___ late, the meeting starts at nine.",
+        "options": [
+          "Don't be",
+          "Not be",
+          "Don't to be"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Negativa: Don't + be."
+      },
+      {
+        "id": "gr.a1.imperatives.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "___ take a break.",
+        "options": [
+          "Let's",
+          "Lets to",
+          "Let us to"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Let's + verbo base."
+      },
+      {
+        "id": "gr.a1.imperatives.q3",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "___ the window, please. (fechar)",
+        "answers": [
+          "close",
+          "Close",
+          "shut",
+          "Shut"
+        ],
+        "hintPt": "feche",
+        "feedbackPt": "Verbo base: close."
+      }
+    ]
+  },
+  {
+    "id": "gr.a2.present-continuous",
+    "cefr": "A2",
+    "order": 1,
+    "titleEn": "Present Continuous",
+    "titlePt": "Presente contínuo",
+    "explanationPt": "O Present Continuous fala do que está acontecendo agora ou nesta fase (this week, this quarter), e também de planos já combinados para o futuro próximo. Forma: to be + verbo com -ing.",
+    "formula": [
+      {
+        "form": "affirmative",
+        "pattern": "Sujeito + am/is/are + verbo-ing"
+      },
+      {
+        "form": "negative",
+        "pattern": "Sujeito + am/is/are + not + verbo-ing"
+      },
+      {
+        "form": "interrogative",
+        "pattern": "Am/Is/Are + sujeito + verbo-ing?"
+      }
+    ],
+    "examples": [
+      {
+        "form": "affirmative",
+        "en": "We're working on the new launch this quarter.",
+        "pt": "Estamos trabalhando no novo lançamento neste trimestre."
+      },
+      {
+        "form": "negative",
+        "en": "I'm not taking any calls right now.",
+        "pt": "Não estou atendendo ligações agora."
+      },
+      {
+        "form": "interrogative",
+        "en": "Are you meeting the team tomorrow?",
+        "pt": "Você vai se reunir com a equipe amanhã?"
+      }
+    ],
+    "comparisonPt": "O português também usa \"estou fazendo\", mas o inglês exige o -ing para planos combinados (\"I'm meeting the CEO on Monday\" = vou me reunir com o CEO na segunda). Já para rotinas, use o Simple Present: I work from home on Fridays.",
+    "commonMistakes": [
+      {
+        "wrong": "I am work on it.",
+        "right": "I'm working on it.",
+        "whyPt": "Depois de am/is/are, o verbo leva -ing."
+      },
+      {
+        "wrong": "I'm knowing the answer.",
+        "right": "I know the answer.",
+        "whyPt": "Verbos de estado (know, like, need) quase nunca usam -ing."
+      }
+    ],
+    "cheatSheetPt": [
+      "to be + -ing",
+      "Agora, nesta fase, plano combinado",
+      "know, need, want: sem -ing"
+    ],
+    "exercises": [
+      {
+        "id": "gr.a2.cont.q1",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "Sorry, I can't talk. I ___ (drive).",
+        "answers": [
+          "am driving",
+          "'m driving"
+        ],
+        "hintPt": "estou dirigindo",
+        "feedbackPt": "Ação acontecendo agora: am driving."
+      },
+      {
+        "id": "gr.a2.cont.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a frase correta",
+        "promptEn": "",
+        "options": [
+          "I need more time.",
+          "I'm needing more time.",
+          "I needing more time."
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Need é verbo de estado: não usa -ing."
+      },
+      {
+        "id": "gr.a2.cont.q3",
+        "type": "multipleChoice",
+        "promptPt": "Qual frase fala de um plano já combinado?",
+        "promptEn": "",
+        "options": [
+          "We're visiting the plant on Thursday.",
+          "We visit the plant on Thursday.",
+          "We visited the plant on Thursday."
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Present Continuous também indica compromisso marcado."
+      }
+    ]
+  },
+  {
+    "id": "gr.a2.simple-past",
+    "cefr": "A2",
+    "order": 2,
+    "titleEn": "Simple Past",
+    "titlePt": "Passado simples",
+    "explanationPt": "Usamos o Simple Past para ações concluídas num momento definido do passado (yesterday, last week, in 2023). Verbos regulares ganham -ed; os irregulares têm forma própria (go → went, send → sent). Na negativa e na pergunta, usamos did e o verbo volta à forma básica.",
+    "formula": [
+      {
+        "form": "affirmative",
+        "pattern": "Sujeito + verbo no passado"
+      },
+      {
+        "form": "negative",
+        "pattern": "Sujeito + didn't + verbo na forma básica"
+      },
+      {
+        "form": "interrogative",
+        "pattern": "Did + sujeito + verbo na forma básica?"
+      }
+    ],
+    "examples": [
+      {
+        "form": "affirmative",
+        "en": "I sent the report yesterday.",
+        "pt": "Mandei o relatório ontem."
+      },
+      {
+        "form": "negative",
+        "en": "We didn't finish the review on Friday.",
+        "pt": "Não terminamos a revisão na sexta."
+      },
+      {
+        "form": "interrogative",
+        "en": "Did you talk to the supplier?",
+        "pt": "Você falou com o fornecedor?"
+      }
+    ],
+    "comparisonPt": "Em português o verbo já carrega o passado na pergunta (\"Você falou?\"). Em inglês, quem marca o passado é o did, e o verbo principal fica na forma básica: Did you talk? (nunca \"Did you talked?\").",
+    "commonMistakes": [
+      {
+        "wrong": "Did you sent the email?",
+        "right": "Did you send the email?",
+        "whyPt": "Depois de did, o verbo volta à forma básica."
+      },
+      {
+        "wrong": "I didn't went to the meeting.",
+        "right": "I didn't go to the meeting.",
+        "whyPt": "O passado já está no didn't."
+      }
+    ],
+    "cheatSheetPt": [
+      "Regular: work → worked",
+      "Irregular: go → went, make → made",
+      "did/didn't + verbo na forma básica"
+    ],
+    "exercises": [
+      {
+        "id": "gr.a2.past.q1",
+        "type": "fillBlank",
+        "promptPt": "Complete no passado",
+        "promptEn": "She ___ (call) the client this morning.",
+        "answers": [
+          "called"
+        ],
+        "hintPt": "ligou",
+        "feedbackPt": "Call é regular: called."
+      },
+      {
+        "id": "gr.a2.past.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a pergunta correta",
+        "promptEn": "",
+        "options": [
+          "Did they approve the budget?",
+          "Did they approved the budget?",
+          "They did approve the budget?"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Did + verbo na forma básica (approve)."
+      },
+      {
+        "id": "gr.a2.past.q3",
+        "type": "reorder",
+        "promptPt": "Monte a frase: \"Não fomos à feira no ano passado.\"",
+        "promptEn": "",
+        "answer": "We didn't go to the trade show last year.",
+        "feedbackPt": "Didn't + go (forma básica)."
+      }
+    ]
+  },
+  {
+    "id": "gr.a2.object-pronouns",
+    "cefr": "A2",
+    "order": 3,
+    "titleEn": "Object Pronouns",
+    "titlePt": "Pronomes objeto (me, him, her, us, them)",
+    "explanationPt": "Depois do verbo ou de uma preposição, use a forma objeto: call me, tell him, with them. Aparece em quase toda frase falada.",
+    "formula": [
+      {
+        "form": "object",
+        "pattern": "verbo/preposição + me, you, him, her, it, us, them",
+        "labelPt": "Objeto"
+      }
+    ],
+    "examples": [
+      {
+        "form": "object",
+        "en": "Can you call me later?",
+        "pt": "Você pode me ligar depois?",
+        "labelPt": "Objeto"
+      },
+      {
+        "form": "object",
+        "en": "I'll send them the report.",
+        "pt": "Vou mandar o relatório para eles.",
+        "labelPt": "Objeto"
+      },
+      {
+        "form": "object",
+        "en": "Come with us!",
+        "pt": "Vem com a gente!",
+        "labelPt": "Objeto"
+      }
+    ],
+    "comparisonPt": "Em português o pronome muitas vezes vem antes do verbo (\"me ligue\"). Em inglês vem depois: \"call me\".",
+    "commonMistakes": [
+      {
+        "wrong": "Can you help I?",
+        "right": "Can you help me?",
+        "whyPt": "Depois do verbo: me."
+      },
+      {
+        "wrong": "I talked with she.",
+        "right": "I talked with her.",
+        "whyPt": "Depois de preposição: her."
+      }
+    ],
+    "cheatSheetPt": [
+      "I → me",
+      "he → him",
+      "she → her",
+      "we → us",
+      "they → them",
+      "you e it não mudam"
+    ],
+    "exercises": [
+      {
+        "id": "gr.a2.object-pronouns.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "Please tell ___ the truth.",
+        "options": [
+          "me",
+          "I",
+          "my"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Depois do verbo: me."
+      },
+      {
+        "id": "gr.a2.object-pronouns.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "I'll meet ___ at the airport. (eles)",
+        "options": [
+          "them",
+          "they",
+          "their"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Objeto de they: them."
+      },
+      {
+        "id": "gr.a2.object-pronouns.q3",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "Do you know Ana? I work with ___.",
+        "answers": [
+          "her"
+        ],
+        "hintPt": "ela",
+        "feedbackPt": "She → her."
+      }
+    ]
+  },
+  {
+    "id": "gr.a2.some-any",
+    "cefr": "A2",
+    "order": 4,
+    "titleEn": "Some and Any",
+    "titlePt": "Some e any (algum, nenhum, algum?)",
+    "explanationPt": "Some em frases afirmativas e em ofertas e pedidos; any em negativas e perguntas. Muito usado em restaurante, loja e hotel.",
+    "formula": [
+      {
+        "form": "some",
+        "pattern": "afirmativa / oferta / pedido: some",
+        "labelPt": "Some"
+      },
+      {
+        "form": "any",
+        "pattern": "negativa / pergunta: any",
+        "labelPt": "Any"
+      }
+    ],
+    "examples": [
+      {
+        "form": "some",
+        "en": "I need some help with this.",
+        "pt": "Preciso de uma ajuda com isso.",
+        "labelPt": "Some"
+      },
+      {
+        "form": "some",
+        "en": "Would you like some water?",
+        "pt": "Quer um pouco de água?",
+        "labelPt": "Oferta"
+      },
+      {
+        "form": "any",
+        "en": "Do you have any questions?",
+        "pt": "Vocês têm alguma pergunta?",
+        "labelPt": "Any"
+      }
+    ],
+    "comparisonPt": "Em português muitas vezes não usamos palavra nenhuma (\"Tem perguntas?\"). Em inglês o natural é \"Any questions?\".",
+    "commonMistakes": [
+      {
+        "wrong": "I don't have some time.",
+        "right": "I don't have any time.",
+        "whyPt": "Negativa: any."
+      },
+      {
+        "wrong": "Would you like any coffee?",
+        "right": "Would you like some coffee?",
+        "whyPt": "Oferta: some."
+      }
+    ],
+    "cheatSheetPt": [
+      "some = afirmativa",
+      "any = negativa e pergunta",
+      "oferta/pedido = some",
+      "something / anything",
+      "someone / anyone"
+    ],
+    "exercises": [
+      {
+        "id": "gr.a2.some-any.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "There aren't ___ seats left.",
+        "options": [
+          "any",
+          "some",
+          "a"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Negativa: any."
+      },
+      {
+        "id": "gr.a2.some-any.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "Can I have ___ more bread, please?",
+        "options": [
+          "some",
+          "any",
+          "a"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Pedido: some."
+      },
+      {
+        "id": "gr.a2.some-any.q3",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "Is there ___ news from the supplier?",
+        "answers": [
+          "any"
+        ],
+        "hintPt": "alguma",
+        "feedbackPt": "Pergunta: any."
+      }
+    ]
+  },
+  {
+    "id": "gr.a2.polite-requests",
+    "cefr": "A2",
+    "order": 5,
+    "titleEn": "Polite Requests",
+    "titlePt": "Pedidos educados (would like, could you, can I)",
+    "explanationPt": "Para pedir sem soar rude: I'd like… (quero), Could you…? (você poderia), Can I / Could I…? (posso). Could é mais educado que can.",
+    "formula": [
+      {
+        "form": "want",
+        "pattern": "I'd like + substantivo / to + verbo",
+        "labelPt": "Querer"
+      },
+      {
+        "form": "ask",
+        "pattern": "Could you + verbo…?",
+        "labelPt": "Pedir algo a alguém"
+      },
+      {
+        "form": "permission",
+        "pattern": "Can I / Could I + verbo…?",
+        "labelPt": "Pedir permissão"
+      }
+    ],
+    "examples": [
+      {
+        "form": "want",
+        "en": "I'd like a table for two, please.",
+        "pt": "Queria uma mesa para dois, por favor.",
+        "labelPt": "Querer"
+      },
+      {
+        "form": "ask",
+        "en": "Could you send me the file?",
+        "pt": "Você poderia me mandar o arquivo?",
+        "labelPt": "Pedir"
+      },
+      {
+        "form": "permission",
+        "en": "Could I ask you something?",
+        "pt": "Posso te perguntar uma coisa?",
+        "labelPt": "Permissão"
+      }
+    ],
+    "comparisonPt": "\"I want\" soa direto demais em inglês, quase mal-educado. No restaurante e no trabalho, prefira \"I'd like\" e \"Could you…?\".",
+    "commonMistakes": [
+      {
+        "wrong": "I want a coffee. (ao garçom)",
+        "right": "I'd like a coffee, please.",
+        "whyPt": "I'd like é o padrão educado."
+      },
+      {
+        "wrong": "Could you to help me?",
+        "right": "Could you help me?",
+        "whyPt": "Depois de could: verbo sem to."
+      }
+    ],
+    "cheatSheetPt": [
+      "I'd like = eu gostaria / queria",
+      "Could you…? = você poderia…?",
+      "Can I…? = posso…?",
+      "Could I…? = posso…? (mais formal)",
+      "Would you mind + -ing? = você se importaria de…?"
+    ],
+    "exercises": [
+      {
+        "id": "gr.a2.polite-requests.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "___ the check, please. (ao garçom)",
+        "options": [
+          "I'd like",
+          "I want",
+          "Give me"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Educado: I'd like."
+      },
+      {
+        "id": "gr.a2.polite-requests.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "Could you ___ the window?",
+        "options": [
+          "open",
+          "to open",
+          "opening"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Could you + verbo base."
+      },
+      {
+        "id": "gr.a2.polite-requests.q3",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "___ I use your phone? (posso)",
+        "answers": [
+          "Can",
+          "Could",
+          "can",
+          "could"
+        ],
+        "hintPt": "posso",
+        "feedbackPt": "Permissão: Can/Could I…?"
+      }
+    ]
+  },
+  {
+    "id": "gr.a2.going-to",
+    "cefr": "A2",
+    "order": 6,
+    "titleEn": "Going To",
+    "titlePt": "Futuro com going to",
+    "explanationPt": "Going to fala de planos e intenções já decididos e de previsões com evidências (\"vai chover, olha as nuvens\").",
+    "formula": [
+      {
+        "form": "affirmative",
+        "pattern": "Sujeito + am/is/are + going to + verbo"
+      },
+      {
+        "form": "negative",
+        "pattern": "Sujeito + isn't/aren't + going to + verbo"
+      },
+      {
+        "form": "interrogative",
+        "pattern": "Am/Is/Are + sujeito + going to + verbo?"
+      }
+    ],
+    "examples": [
+      {
+        "form": "affirmative",
+        "en": "We're going to visit New York in May.",
+        "pt": "Vamos visitar Nova York em maio."
+      },
+      {
+        "form": "negative",
+        "en": "I'm not going to work tomorrow.",
+        "pt": "Não vou trabalhar amanhã."
+      },
+      {
+        "form": "interrogative",
+        "en": "Are you going to stay at a hotel?",
+        "pt": "Você vai ficar num hotel?"
+      }
+    ],
+    "comparisonPt": "É o nosso \"vou + verbo\". Na fala americana, going to vira \"gonna\" (GÂ-na).",
+    "commonMistakes": [
+      {
+        "wrong": "I going to travel.",
+        "right": "I'm going to travel.",
+        "whyPt": "Não esqueça am/is/are."
+      },
+      {
+        "wrong": "She is going to traveling.",
+        "right": "She is going to travel.",
+        "whyPt": "Depois de going to: verbo base."
+      }
+    ],
+    "cheatSheetPt": [
+      "plano decidido → going to",
+      "decisão na hora → will",
+      "gonna (fala informal)"
+    ],
+    "exercises": [
+      {
+        "id": "gr.a2.going-to.q1",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "They ___ (move) to Curitiba next year.",
+        "answers": [
+          "are going to move",
+          "'re going to move"
+        ],
+        "hintPt": "vão se mudar",
+        "feedbackPt": "They + are going to + verbo."
+      },
+      {
+        "id": "gr.a2.going-to.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "Look at those clouds. It ___ rain.",
+        "options": [
+          "is going to",
+          "goes to",
+          "is go to"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Previsão com evidência: going to."
+      },
+      {
+        "id": "gr.a2.going-to.q3",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a frase correta",
+        "promptEn": "",
+        "options": [
+          "Are you going to call her?",
+          "Do you going to call her?",
+          "You are going call her?"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Pergunta: are + sujeito + going to."
+      }
+    ]
+  },
+  {
+    "id": "gr.a2.present-continuous-future",
+    "cefr": "A2",
+    "order": 7,
+    "titleEn": "Present Continuous for Plans",
+    "titlePt": "Planos combinados (I'm meeting him tomorrow)",
+    "explanationPt": "Para compromissos já marcados, o inglês falado usa o presente contínuo com uma expressão de futuro: \"I'm flying to Chicago on Monday\".",
+    "formula": [
+      {
+        "form": "plan",
+        "pattern": "sujeito + am/is/are + verbo-ing + quando",
+        "labelPt": "Plano marcado"
+      }
+    ],
+    "examples": [
+      {
+        "form": "plan",
+        "en": "I'm meeting the supplier tomorrow.",
+        "pt": "Vou me reunir com o fornecedor amanhã.",
+        "labelPt": "Plano"
+      },
+      {
+        "form": "plan",
+        "en": "We're flying to Chicago on Monday.",
+        "pt": "Vamos voar para Chicago na segunda.",
+        "labelPt": "Plano"
+      },
+      {
+        "form": "plan",
+        "en": "What are you doing this weekend?",
+        "pt": "O que você vai fazer neste fim de semana?",
+        "labelPt": "Pergunta"
+      }
+    ],
+    "comparisonPt": "Em português dizemos \"vou encontrar\". Em inglês, para algo já combinado, o mais natural é \"I'm meeting\", e não \"I will meet\".",
+    "commonMistakes": [
+      {
+        "wrong": "I will see the doctor tomorrow at 3. (já marcado)",
+        "right": "I'm seeing the doctor tomorrow at 3.",
+        "whyPt": "Compromisso marcado: presente contínuo."
+      },
+      {
+        "wrong": "What do you do tonight?",
+        "right": "What are you doing tonight?",
+        "whyPt": "Planos: are you doing."
+      }
+    ],
+    "cheatSheetPt": [
+      "compromisso marcado = am/is/are + -ing",
+      "sempre com quando: tomorrow, on Monday, next week",
+      "What are you doing…? = o que vai fazer…?",
+      "decisão na hora = will"
+    ],
+    "exercises": [
+      {
+        "id": "gr.a2.present-continuous-future.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "I ___ lunch with Paul tomorrow. It's booked.",
+        "options": [
+          "am having",
+          "have",
+          "had"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Plano marcado."
+      },
+      {
+        "id": "gr.a2.present-continuous-future.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "What ___ you doing on Saturday?",
+        "options": [
+          "are",
+          "do",
+          "will"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Are you doing."
+      },
+      {
+        "id": "gr.a2.present-continuous-future.q3",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "We ___ (leave) for Europe next week.",
+        "answers": [
+          "are leaving",
+          "'re leaving"
+        ],
+        "hintPt": "vamos partir",
+        "feedbackPt": "Plano: are leaving."
+      }
+    ]
+  },
+  {
+    "id": "gr.a2.past-continuous",
+    "cefr": "A2",
+    "order": 8,
+    "titleEn": "Past Continuous",
+    "titlePt": "Passado contínuo (was / were + -ing)",
+    "explanationPt": "Descreve uma ação em andamento num momento do passado, muitas vezes interrompida por outra: \"I was driving when you called\" (eu estava dirigindo quando você ligou).",
+    "formula": [
+      {
+        "form": "affirmative",
+        "pattern": "Sujeito + was/were + verbo-ing"
+      },
+      {
+        "form": "negative",
+        "pattern": "Sujeito + wasn't/weren't + verbo-ing"
+      },
+      {
+        "form": "interrogative",
+        "pattern": "Was/Were + sujeito + verbo-ing?"
+      }
+    ],
+    "examples": [
+      {
+        "form": "affirmative",
+        "en": "I was driving when you called.",
+        "pt": "Eu estava dirigindo quando você ligou."
+      },
+      {
+        "form": "negative",
+        "en": "We weren't working at that time.",
+        "pt": "Não estávamos trabalhando naquela hora."
+      },
+      {
+        "form": "interrogative",
+        "en": "What were you doing at eight?",
+        "pt": "O que você estava fazendo às oito?"
+      }
+    ],
+    "comparisonPt": "É o nosso \"estava fazendo\". A ação longa vai no past continuous e a curta, que interrompe, no simple past (when you called).",
+    "commonMistakes": [
+      {
+        "wrong": "They was waiting outside.",
+        "right": "They were waiting outside.",
+        "whyPt": "They/We/You: were."
+      },
+      {
+        "wrong": "I was drive to work.",
+        "right": "I was driving to work.",
+        "whyPt": "Depois de was/were: verbo-ing."
+      }
+    ],
+    "cheatSheetPt": [
+      "I/he/she/it + was",
+      "you/we/they + were",
+      "ação longa = was/were + -ing",
+      "interrupção = simple past"
+    ],
+    "exercises": [
+      {
+        "id": "gr.a2.past-continuous.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "She ___ dinner when the power went out.",
+        "options": [
+          "was cooking",
+          "were cooking",
+          "cooked"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Ação em andamento: was + -ing."
+      },
+      {
+        "id": "gr.a2.past-continuous.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "What ___ you doing yesterday at 10?",
+        "options": [
+          "were",
+          "was",
+          "did"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "You: were."
+      },
+      {
+        "id": "gr.a2.past-continuous.q3",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "It ___ (rain) when we left the hotel.",
+        "answers": [
+          "was raining"
+        ],
+        "hintPt": "estava chovendo",
+        "feedbackPt": "It + was + raining."
+      }
+    ]
+  },
+  {
+    "id": "gr.a2.comparatives",
+    "cefr": "A2",
+    "order": 9,
+    "titleEn": "Comparatives and Superlatives",
+    "titlePt": "Comparativo e superlativo",
+    "explanationPt": "Palavras curtas ganham -er (mais) e -est (o mais). Palavras longas usam more e the most.",
+    "formula": [
+      {
+        "form": "short",
+        "pattern": "adjetivo curto + -er than / the + adjetivo + -est",
+        "labelPt": "Adjetivos curtos"
+      },
+      {
+        "form": "long",
+        "pattern": "more + adjetivo + than / the most + adjetivo",
+        "labelPt": "Adjetivos longos"
+      },
+      {
+        "form": "irregular",
+        "pattern": "good → better → the best; bad → worse → the worst",
+        "labelPt": "Irregulares"
+      }
+    ],
+    "examples": [
+      {
+        "form": "short",
+        "en": "This hotel is cheaper than the other one.",
+        "pt": "Este hotel é mais barato que o outro.",
+        "labelPt": "Curto"
+      },
+      {
+        "form": "long",
+        "en": "The new process is more efficient.",
+        "pt": "O processo novo é mais eficiente.",
+        "labelPt": "Longo"
+      },
+      {
+        "form": "irregular",
+        "en": "This is the best coffee in town.",
+        "pt": "Este é o melhor café da cidade.",
+        "labelPt": "Irregular"
+      }
+    ],
+    "comparisonPt": "Nunca junte as duas formas: \"more cheaper\" está errado. Escolha -er ou more.",
+    "commonMistakes": [
+      {
+        "wrong": "It is more cheaper.",
+        "right": "It is cheaper.",
+        "whyPt": "Curto: só -er."
+      },
+      {
+        "wrong": "She is more good than me.",
+        "right": "She is better than me.",
+        "whyPt": "Good é irregular: better."
+      }
+    ],
+    "cheatSheetPt": [
+      "-er / -est (curtos)",
+      "more / the most (longos)",
+      "than = do que"
+    ],
+    "exercises": [
+      {
+        "id": "gr.a2.comparatives.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "São Paulo is ___ than Sorocaba.",
+        "options": [
+          "bigger",
+          "more big",
+          "biggest"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Big → bigger (dobra o g)."
+      },
+      {
+        "id": "gr.a2.comparatives.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "This is the ___ restaurant in the city.",
+        "options": [
+          "most expensive",
+          "expensivest",
+          "more expensive"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Longo: the most."
+      },
+      {
+        "id": "gr.a2.comparatives.q3",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "My English is ___ (good) now than last year.",
+        "answers": [
+          "better"
+        ],
+        "hintPt": "melhor",
+        "feedbackPt": "Good → better."
+      }
+    ]
+  },
+  {
+    "id": "gr.a2.superlatives",
+    "cefr": "A2",
+    "order": 10,
+    "titleEn": "Superlatives",
+    "titlePt": "Superlativos (the biggest, the most important)",
+    "explanationPt": "Para dizer que algo é o mais (ou o menos) de um grupo: palavras curtas recebem the + -est; palavras longas usam the most. Irregulares: good → the best, bad → the worst.",
+    "formula": [
+      {
+        "form": "short",
+        "pattern": "the + adjetivo-est",
+        "labelPt": "Curtos"
+      },
+      {
+        "form": "long",
+        "pattern": "the most + adjetivo",
+        "labelPt": "Longos"
+      },
+      {
+        "form": "irregular",
+        "pattern": "the best / the worst / the farthest",
+        "labelPt": "Irregulares"
+      }
+    ],
+    "examples": [
+      {
+        "form": "short",
+        "en": "It's the cheapest hotel in the area.",
+        "pt": "É o hotel mais barato da região.",
+        "labelPt": "Curto"
+      },
+      {
+        "form": "long",
+        "en": "This is the most important meeting of the year.",
+        "pt": "Esta é a reunião mais importante do ano.",
+        "labelPt": "Longo"
+      },
+      {
+        "form": "irregular",
+        "en": "That was the best trip of my life.",
+        "pt": "Foi a melhor viagem da minha vida.",
+        "labelPt": "Irregular"
+      }
+    ],
+    "comparisonPt": "Em português dizemos \"o mais caro de\"; em inglês, depois do superlativo usamos in para lugares e grupos (in the city, in the team) e of para períodos (of the year).",
+    "commonMistakes": [
+      {
+        "wrong": "She is the most smart person here.",
+        "right": "She is the smartest person here.",
+        "whyPt": "Palavra curta: -est."
+      },
+      {
+        "wrong": "It is the better restaurant in town.",
+        "right": "It is the best restaurant in town.",
+        "whyPt": "Superlativo de good: the best."
+      }
+    ],
+    "cheatSheetPt": [
+      "curto: the + -est",
+      "longo: the most + adjetivo",
+      "good → the best",
+      "bad → the worst",
+      "in + lugar / of + período"
+    ],
+    "exercises": [
+      {
+        "id": "gr.a2.superlatives.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "August is the ___ month here.",
+        "options": [
+          "hottest",
+          "most hot",
+          "hotter"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Curto: hot → the hottest."
+      },
+      {
+        "id": "gr.a2.superlatives.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "It was the ___ decision of my career.",
+        "options": [
+          "most difficult",
+          "difficultest",
+          "more difficult"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Longo: the most difficult."
+      },
+      {
+        "id": "gr.a2.superlatives.q3",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "That's the ___ (bad) traffic I've ever seen.",
+        "answers": [
+          "worst"
+        ],
+        "hintPt": "pior",
+        "feedbackPt": "Bad → the worst."
+      }
+    ]
+  },
+  {
+    "id": "gr.b1.present-perfect",
+    "cefr": "B1",
+    "order": 1,
+    "titleEn": "Present Perfect",
+    "titlePt": "Presente perfeito",
+    "explanationPt": "Usamos o Present Perfect para ações que começaram no passado e continuam até agora, para experiências sem tempo definido e para resultados que importam agora (I've finished the report).",
+    "formula": [
+      {
+        "form": "affirmative",
+        "pattern": "Sujeito + have/has + particípio"
+      },
+      {
+        "form": "negative",
+        "pattern": "Sujeito + haven't/hasn't + particípio"
+      },
+      {
+        "form": "interrogative",
+        "pattern": "Have/Has + sujeito + particípio?"
+      }
+    ],
+    "examples": [
+      {
+        "form": "affirmative",
+        "en": "I've worked here since 2019.",
+        "pt": "Trabalho aqui desde 2019."
+      },
+      {
+        "form": "negative",
+        "en": "She hasn't sent the report yet.",
+        "pt": "Ela ainda não mandou o relatório."
+      },
+      {
+        "form": "interrogative",
+        "en": "Have you ever been to New York?",
+        "pt": "Você já foi a Nova York?"
+      }
+    ],
+    "comparisonPt": "Em português usamos o presente (\"Trabalho aqui desde 2019\"). Em inglês, com since e for, o certo é o Present Perfect. E se você disser quando aconteceu (yesterday, in 2022), volte para o Simple Past.",
+    "commonMistakes": [
+      {
+        "wrong": "I work here since 2019.",
+        "right": "I've worked here since 2019.",
+        "whyPt": "Since pede Present Perfect."
+      },
+      {
+        "wrong": "I have finished it yesterday.",
+        "right": "I finished it yesterday.",
+        "whyPt": "Com tempo definido (yesterday), use Simple Past."
+      }
+    ],
+    "cheatSheetPt": [
+      "since + ponto no tempo (since Monday)",
+      "for + período (for two years)",
+      "ever, never, yet, already"
+    ],
+    "exercises": [
+      {
+        "id": "gr.b1.pp.q1",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "They ___ (finish) the budget review.",
+        "answers": [
+          "have finished",
+          "'ve finished"
+        ],
+        "hintPt": "terminaram (resultado agora)",
+        "feedbackPt": "They + have + particípio (finished)."
+      },
+      {
+        "id": "gr.b1.pp.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "We ___ this supplier for five years.",
+        "options": [
+          "have used",
+          "use",
+          "used"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "For + período até agora: Present Perfect."
+      },
+      {
+        "id": "gr.b1.pp.q3",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a frase correta",
+        "promptEn": "",
+        "options": [
+          "I sent it last night.",
+          "I've sent it last night.",
+          "I have send it last night."
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Last night é tempo definido: Simple Past."
+      }
+    ]
+  },
+  {
+    "id": "gr.b1.will-going-to",
+    "cefr": "B1",
+    "order": 2,
+    "titleEn": "Will or Going To",
+    "titlePt": "Futuro: will ou going to",
+    "explanationPt": "Going to é para planos já decididos. Will é para decisões na hora, promessas, ofertas e previsões de opinião.",
+    "formula": [
+      {
+        "form": "plan",
+        "pattern": "am/is/are + going to + verbo",
+        "labelPt": "Plano decidido"
+      },
+      {
+        "form": "instant",
+        "pattern": "will + verbo",
+        "labelPt": "Decisão na hora"
+      },
+      {
+        "form": "promise",
+        "pattern": "I'll + verbo",
+        "labelPt": "Promessa ou oferta"
+      }
+    ],
+    "examples": [
+      {
+        "form": "plan",
+        "en": "We're going to open an office in Miami.",
+        "pt": "Vamos abrir um escritório em Miami.",
+        "labelPt": "Plano"
+      },
+      {
+        "form": "instant",
+        "en": "The phone's ringing. I'll get it.",
+        "pt": "O telefone está tocando. Eu atendo.",
+        "labelPt": "Na hora"
+      },
+      {
+        "form": "promise",
+        "en": "I'll send it by noon, I promise.",
+        "pt": "Mando até o meio-dia, prometo.",
+        "labelPt": "Promessa"
+      }
+    ],
+    "comparisonPt": "Em português dizemos \"vou\" para tudo. Em inglês, \"I'll\" mostra que você decidiu agora; \"I'm going to\" mostra que já estava planejado.",
+    "commonMistakes": [
+      {
+        "wrong": "I'm going to help you with that bag! (oferta na hora)",
+        "right": "I'll help you with that bag!",
+        "whyPt": "Oferta na hora: will."
+      },
+      {
+        "wrong": "I will to call you.",
+        "right": "I'll call you.",
+        "whyPt": "Depois de will, verbo sem to."
+      }
+    ],
+    "cheatSheetPt": [
+      "plano → going to",
+      "decisão na hora → will",
+      "promessa/oferta → I'll"
+    ],
+    "exercises": [
+      {
+        "id": "gr.b1.will-going-to.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "\"We're out of coffee.\" \"OK, I ___ buy some.\"",
+        "options": [
+          "will",
+          "am going to",
+          "go to"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Decisão na hora: will."
+      },
+      {
+        "id": "gr.b1.will-going-to.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "I've already booked the flight. I ___ visit Boston in May.",
+        "options": [
+          "am going to",
+          "will",
+          "visit"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Plano decidido: going to."
+      },
+      {
+        "id": "gr.b1.will-going-to.q3",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "Don't worry, I ___ tell anyone.",
+        "answers": [
+          "won't",
+          "will not"
+        ],
+        "hintPt": "não vou (promessa)",
+        "feedbackPt": "Promessa negativa: won't."
+      }
+    ]
+  },
+  {
+    "id": "gr.b1.prepositions-time",
+    "cefr": "B1",
+    "order": 3,
+    "titleEn": "Prepositions of Time",
+    "titlePt": "Preposições de tempo (in, on, at)",
+    "explanationPt": "Do maior para o menor: in para meses, anos e períodos longos; on para dias e datas; at para horários e momentos exatos.",
+    "formula": [
+      {
+        "form": "in",
+        "pattern": "in + mês / ano / estação / parte do dia",
+        "labelPt": "In"
+      },
+      {
+        "form": "on",
+        "pattern": "on + dia da semana / data",
+        "labelPt": "On"
+      },
+      {
+        "form": "at",
+        "pattern": "at + horário / night / the weekend",
+        "labelPt": "At"
+      }
+    ],
+    "examples": [
+      {
+        "form": "in",
+        "en": "We launched the product in March.",
+        "pt": "Lançamos o produto em março.",
+        "labelPt": "In"
+      },
+      {
+        "form": "on",
+        "en": "The meeting is on Monday.",
+        "pt": "A reunião é na segunda.",
+        "labelPt": "On"
+      },
+      {
+        "form": "at",
+        "en": "My flight leaves at 6 a.m.",
+        "pt": "O meu voo sai às 6 da manhã.",
+        "labelPt": "At"
+      }
+    ],
+    "comparisonPt": "Em português usamos \"em\" ou \"a\" para quase tudo. Pense numa pirâmide: in (grande) → on (dia) → at (ponto exato). Nos EUA se diz on the weekend; at the weekend é britânico.",
+    "commonMistakes": [
+      {
+        "wrong": "See you in Friday.",
+        "right": "See you on Friday.",
+        "whyPt": "Dias da semana: on."
+      },
+      {
+        "wrong": "The call is on 3 p.m.",
+        "right": "The call is at 3 p.m.",
+        "whyPt": "Horários: at."
+      }
+    ],
+    "cheatSheetPt": [
+      "in = mês, ano, estação",
+      "on = dia, data",
+      "at = hora, night",
+      "in the morning / at night",
+      "EUA: on the weekend"
+    ],
+    "exercises": [
+      {
+        "id": "gr.b1.prepositions-time.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "Our audit is ___ June 15th.",
+        "options": [
+          "on",
+          "in",
+          "at"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Data específica: on."
+      },
+      {
+        "id": "gr.b1.prepositions-time.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "I usually read ___ night.",
+        "options": [
+          "at",
+          "in",
+          "on"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Expressão fixa: at night."
+      },
+      {
+        "id": "gr.b1.prepositions-time.q3",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "The company was founded ___ 1998.",
+        "answers": [
+          "in"
+        ],
+        "hintPt": "em",
+        "feedbackPt": "Ano: in."
+      }
+    ]
+  },
+  {
+    "id": "gr.b1.modals-advice",
+    "cefr": "B1",
+    "order": 4,
+    "titleEn": "Should, Must and Have To",
+    "titlePt": "Conselho e obrigação (should, must, have to)",
+    "explanationPt": "Should dá conselho (\"deveria\"). Have to é obrigação externa (regra, chefe). Must é obrigação forte, mais comum em avisos e na escrita.",
+    "formula": [
+      {
+        "form": "affirmative",
+        "pattern": "Sujeito + should / have to / must + verbo"
+      },
+      {
+        "form": "negative",
+        "pattern": "Sujeito + shouldn't / don't have to + verbo"
+      },
+      {
+        "form": "interrogative",
+        "pattern": "Should + sujeito + verbo? / Do + sujeito + have to + verbo?"
+      }
+    ],
+    "examples": [
+      {
+        "form": "affirmative",
+        "en": "You should talk to your manager.",
+        "pt": "Você deveria falar com o seu gestor."
+      },
+      {
+        "form": "negative",
+        "en": "You don't have to come to the office on Fridays.",
+        "pt": "Você não precisa vir ao escritório às sextas."
+      },
+      {
+        "form": "interrogative",
+        "en": "Do we have to wear a suit?",
+        "pt": "Precisamos ir de terno?"
+      }
+    ],
+    "comparisonPt": "Atenção: \"don't have to\" é \"não precisa\"; \"mustn't\" é \"é proibido\". Em português os dois parecem \"não deve\".",
+    "commonMistakes": [
+      {
+        "wrong": "You should to call him.",
+        "right": "You should call him.",
+        "whyPt": "Depois de should, verbo sem to."
+      },
+      {
+        "wrong": "You mustn't come tomorrow (= não precisa).",
+        "right": "You don't have to come tomorrow.",
+        "whyPt": "Mustn't é proibição; don't have to é falta de obrigação."
+      }
+    ],
+    "cheatSheetPt": [
+      "should = conselho",
+      "have to = obrigação externa",
+      "don't have to = não precisa",
+      "mustn't = proibido"
+    ],
+    "exercises": [
+      {
+        "id": "gr.b1.modals-advice.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "You ___ submit the report by noon. It's a company rule.",
+        "options": [
+          "have to",
+          "should to",
+          "don't have to"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Regra da empresa: obrigação externa (have to)."
+      },
+      {
+        "id": "gr.b1.modals-advice.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "It's optional. You ___ attend.",
+        "options": [
+          "don't have to",
+          "mustn't",
+          "have to"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Opcional = não precisa: don't have to."
+      },
+      {
+        "id": "gr.b1.modals-advice.q3",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "I think you ___ ask for a raise.",
+        "answers": [
+          "should"
+        ],
+        "hintPt": "deveria (conselho)",
+        "feedbackPt": "Conselho: should + verbo."
+      }
+    ]
+  },
+  {
+    "id": "gr.b1.first-conditional",
+    "cefr": "B1",
+    "order": 5,
+    "titleEn": "First Conditional",
+    "titlePt": "Condicional real (first conditional)",
+    "explanationPt": "O first conditional fala de situações reais e prováveis no futuro: se isto acontecer, aquilo vai acontecer.",
+    "formula": [
+      {
+        "form": "affirmative",
+        "pattern": "If + presente, will + verbo"
+      },
+      {
+        "form": "negative",
+        "pattern": "If + presente, won't + verbo"
+      },
+      {
+        "form": "interrogative",
+        "pattern": "Will + sujeito + verbo + if + presente?"
+      }
+    ],
+    "examples": [
+      {
+        "form": "affirmative",
+        "en": "If we finish early, I'll call you.",
+        "pt": "Se terminarmos cedo, eu te ligo."
+      },
+      {
+        "form": "negative",
+        "en": "If it rains, we won't go out.",
+        "pt": "Se chover, não vamos sair."
+      },
+      {
+        "form": "interrogative",
+        "en": "Will you join us if you have time?",
+        "pt": "Você vem com a gente se tiver tempo?"
+      }
+    ],
+    "comparisonPt": "Em português usamos o futuro do subjuntivo (\"se terminarmos\"). Em inglês, depois de if vem o presente simples, nunca will.",
+    "commonMistakes": [
+      {
+        "wrong": "If it will rain, we'll stay home.",
+        "right": "If it rains, we'll stay home.",
+        "whyPt": "Nunca use will depois de if."
+      },
+      {
+        "wrong": "If you will need help, call me.",
+        "right": "If you need help, call me.",
+        "whyPt": "Depois de if: presente simples."
+      }
+    ],
+    "cheatSheetPt": [
+      "if + presente → will",
+      "unless = a menos que",
+      "as soon as / when + presente"
+    ],
+    "exercises": [
+      {
+        "id": "gr.b1.first-conditional.q1",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "If the client ___ (approve), we'll start on Monday.",
+        "answers": [
+          "approves"
+        ],
+        "hintPt": "aprovar (3ª pessoa)",
+        "feedbackPt": "Depois de if: presente simples, com -s na 3ª pessoa."
+      },
+      {
+        "id": "gr.b1.first-conditional.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "If you send it today, they ___ it tomorrow.",
+        "options": [
+          "will receive",
+          "receive",
+          "received"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Resultado no futuro: will + verbo."
+      },
+      {
+        "id": "gr.b1.first-conditional.q3",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a frase correta",
+        "promptEn": "",
+        "options": [
+          "If I see her, I'll tell her.",
+          "If I will see her, I tell her.",
+          "If I'll see her, I'll tell her."
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "If + presente, will no resultado."
+      }
+    ]
+  },
+  {
+    "id": "gr.b1.zero-conditional",
+    "cefr": "B1",
+    "order": 6,
+    "titleEn": "Zero Conditional",
+    "titlePt": "Condicional zero (verdades e regras)",
+    "explanationPt": "O zero conditional fala de coisas que sempre acontecem: regras, fatos e processos. Se isto acontece, aquilo acontece.",
+    "formula": [
+      {
+        "form": "affirmative",
+        "pattern": "If/When + presente, presente"
+      },
+      {
+        "form": "negative",
+        "pattern": "If + presente, sujeito + don't/doesn't + verbo"
+      },
+      {
+        "form": "interrogative",
+        "pattern": "What happens if + presente?"
+      }
+    ],
+    "examples": [
+      {
+        "form": "affirmative",
+        "en": "If you heat water to 100 degrees, it boils.",
+        "pt": "Se você aquece a água a 100 graus, ela ferve."
+      },
+      {
+        "form": "negative",
+        "en": "If the order is late, the client doesn't pay the fee.",
+        "pt": "Se o pedido atrasa, o cliente não paga a taxa."
+      },
+      {
+        "form": "interrogative",
+        "en": "What happens if the system fails?",
+        "pt": "O que acontece se o sistema falha?"
+      }
+    ],
+    "comparisonPt": "É ótimo para descrever processos e procedimentos: \"If the temperature rises, the alarm goes off.\"",
+    "commonMistakes": [
+      {
+        "wrong": "If you press this, the machine will stops.",
+        "right": "If you press this, the machine stops.",
+        "whyPt": "Fato ou regra: presente nas duas partes."
+      },
+      {
+        "wrong": "When it rain, the traffic is bad.",
+        "right": "When it rains, the traffic is bad.",
+        "whyPt": "It + -s."
+      }
+    ],
+    "cheatSheetPt": [
+      "if/when + presente, presente",
+      "regras, fatos, processos",
+      "when = sempre que"
+    ],
+    "exercises": [
+      {
+        "id": "gr.b1.zero-conditional.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "If the temperature ___ too high, the alarm goes off.",
+        "options": [
+          "gets",
+          "will get",
+          "got"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Zero conditional: presente."
+      },
+      {
+        "id": "gr.b1.zero-conditional.q2",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "When customers ___ (complain), we call them back.",
+        "answers": [
+          "complain"
+        ],
+        "hintPt": "reclamam",
+        "feedbackPt": "Presente simples, plural."
+      },
+      {
+        "id": "gr.b1.zero-conditional.q3",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a frase correta",
+        "promptEn": "",
+        "options": [
+          "If you mix red and blue, you get purple.",
+          "If you will mix red and blue, you get purple.",
+          "If you mixed red and blue, you get purple."
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Fato: presente nas duas partes."
+      }
+    ]
+  },
+  {
+    "id": "gr.b1.indirect-questions",
+    "cefr": "B1",
+    "order": 7,
+    "titleEn": "Indirect Questions",
+    "titlePt": "Perguntas indiretas (Could you tell me where…?)",
+    "explanationPt": "Para perguntar com mais educação, comece com \"Could you tell me…\", \"Do you know…\" ou \"I was wondering…\". Depois, a frase volta à ordem normal: sujeito + verbo, sem do/does.",
+    "formula": [
+      {
+        "form": "indirect",
+        "pattern": "Could you tell me / Do you know + wh- + sujeito + verbo?",
+        "labelPt": "Pergunta indireta"
+      },
+      {
+        "form": "yesno",
+        "pattern": "Do you know if + sujeito + verbo?",
+        "labelPt": "Sim ou não"
+      }
+    ],
+    "examples": [
+      {
+        "form": "indirect",
+        "en": "Could you tell me where the restroom is?",
+        "pt": "Você poderia me dizer onde fica o banheiro?",
+        "labelPt": "Indireta"
+      },
+      {
+        "form": "indirect",
+        "en": "Do you know what time the meeting starts?",
+        "pt": "Você sabe que horas começa a reunião?",
+        "labelPt": "Indireta"
+      },
+      {
+        "form": "yesno",
+        "en": "I was wondering if you could help me.",
+        "pt": "Eu queria saber se você poderia me ajudar.",
+        "labelPt": "Sim ou não"
+      }
+    ],
+    "comparisonPt": "O erro mais comum de brasileiros é manter a inversão: \"Do you know where is the bank?\". O certo é \"where the bank is\".",
+    "commonMistakes": [
+      {
+        "wrong": "Do you know where is the station?",
+        "right": "Do you know where the station is?",
+        "whyPt": "Na indireta, sujeito antes do verbo."
+      },
+      {
+        "wrong": "Can you tell me what time does it start?",
+        "right": "Can you tell me what time it starts?",
+        "whyPt": "Sem does na indireta."
+      }
+    ],
+    "cheatSheetPt": [
+      "Could you tell me…? = Você poderia me dizer…?",
+      "Do you know…? = Você sabe…?",
+      "I was wondering if… = Eu queria saber se…",
+      "ordem: sujeito + verbo",
+      "sim/não: if"
+    ],
+    "exercises": [
+      {
+        "id": "gr.b1.indirect-questions.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "Do you know where ___?",
+        "options": [
+          "the hotel is",
+          "is the hotel",
+          "does the hotel"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Sujeito + verbo."
+      },
+      {
+        "id": "gr.b1.indirect-questions.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "Could you tell me how much ___?",
+        "options": [
+          "it costs",
+          "does it cost",
+          "costs it"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Sem does."
+      },
+      {
+        "id": "gr.b1.indirect-questions.q3",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "I was wondering ___ you could join us.",
+        "answers": [
+          "if",
+          "whether"
+        ],
+        "hintPt": "se",
+        "feedbackPt": "Sim/não: if."
+      }
+    ]
+  },
+  {
+    "id": "gr.b1.so-neither",
+    "cefr": "B1",
+    "order": 8,
+    "titleEn": "So do I / Neither do I",
+    "titlePt": "Concordar rápido (so do I, neither do I, me too)",
+    "explanationPt": "Para dizer \"eu também\" na conversa: so + auxiliar + sujeito (afirmativa) e neither + auxiliar + sujeito (negativa). O auxiliar acompanha a frase da outra pessoa.",
+    "formula": [
+      {
+        "form": "so",
+        "pattern": "So + auxiliar + sujeito = eu também",
+        "labelPt": "So"
+      },
+      {
+        "form": "neither",
+        "pattern": "Neither + auxiliar + sujeito = eu também não",
+        "labelPt": "Neither"
+      }
+    ],
+    "examples": [
+      {
+        "form": "so",
+        "en": "\"I love Chicago.\" \"So do I.\"",
+        "pt": "\"Adoro Chicago.\" \"Eu também.\"",
+        "labelPt": "So"
+      },
+      {
+        "form": "neither",
+        "en": "\"I can't stay late.\" \"Neither can I.\"",
+        "pt": "\"Não posso ficar até tarde.\" \"Nem eu.\"",
+        "labelPt": "Neither"
+      },
+      {
+        "form": "so",
+        "en": "\"I'm tired.\" \"So am I.\"",
+        "pt": "\"Estou cansado.\" \"Eu também.\"",
+        "labelPt": "So"
+      }
+    ],
+    "comparisonPt": "\"Me too\" e \"Me neither\" também valem no informal. So/neither soa mais natural e mais fluente.",
+    "commonMistakes": [
+      {
+        "wrong": "\"I don't like it.\" \"Me too.\"",
+        "right": "\"I don't like it.\" \"Me neither.\"",
+        "whyPt": "Negativa: me neither / neither do I."
+      },
+      {
+        "wrong": "\"I'm hungry.\" \"So do I.\"",
+        "right": "\"I'm hungry.\" \"So am I.\"",
+        "whyPt": "O auxiliar segue a frase: am."
+      }
+    ],
+    "cheatSheetPt": [
+      "So do I = eu também (presente)",
+      "So am I = eu também (to be)",
+      "So did I = eu também (passado)",
+      "Neither do I = eu também não",
+      "Me too / Me neither = informal"
+    ],
+    "exercises": [
+      {
+        "id": "gr.b1.so-neither.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "\"I went to the conference.\" \"So ___ I.\"",
+        "options": [
+          "did",
+          "do",
+          "was"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Passado: did."
+      },
+      {
+        "id": "gr.b1.so-neither.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "\"I don't eat meat.\" \"___ do I.\"",
+        "options": [
+          "Neither",
+          "So",
+          "Too"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Negativa: neither."
+      },
+      {
+        "id": "gr.b1.so-neither.q3",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "\"I can swim.\" \"So ___ I.\"",
+        "answers": [
+          "can"
+        ],
+        "hintPt": "posso",
+        "feedbackPt": "Repete o auxiliar: can."
+      }
+    ]
+  },
+  {
+    "id": "gr.b1.used-to",
+    "cefr": "B1",
+    "order": 9,
+    "titleEn": "Used To",
+    "titlePt": "Hábitos do passado (used to)",
+    "explanationPt": "Used to fala de hábitos ou situações do passado que não acontecem mais. É o nosso \"costumava\".",
+    "formula": [
+      {
+        "form": "affirmative",
+        "pattern": "Sujeito + used to + verbo"
+      },
+      {
+        "form": "negative",
+        "pattern": "Sujeito + didn't use to + verbo"
+      },
+      {
+        "form": "interrogative",
+        "pattern": "Did + sujeito + use to + verbo?"
+      }
+    ],
+    "examples": [
+      {
+        "form": "affirmative",
+        "en": "I used to work in Curitiba.",
+        "pt": "Eu trabalhava em Curitiba."
+      },
+      {
+        "form": "negative",
+        "en": "We didn't use to have remote meetings.",
+        "pt": "A gente não fazia reuniões remotas."
+      },
+      {
+        "form": "interrogative",
+        "en": "Did you use to travel a lot?",
+        "pt": "Você costumava viajar muito?"
+      }
+    ],
+    "comparisonPt": "Em português usamos o imperfeito (\"trabalhava\") ou \"costumava\". Em inglês, used to marca que o hábito acabou.",
+    "commonMistakes": [
+      {
+        "wrong": "I use to work late.",
+        "right": "I used to work late.",
+        "whyPt": "No passado é used, com -d."
+      },
+      {
+        "wrong": "Did you used to play soccer?",
+        "right": "Did you use to play soccer?",
+        "whyPt": "Depois de did, volta para use."
+      }
+    ],
+    "cheatSheetPt": [
+      "used to = costumava (acabou)",
+      "be used to + -ing = estar acostumado",
+      "didn't use to (sem -d)"
+    ],
+    "exercises": [
+      {
+        "id": "gr.b1.used-to.q1",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "I ___ (live) in São Paulo before.",
+        "answers": [
+          "used to live"
+        ],
+        "hintPt": "morava (hábito passado)",
+        "feedbackPt": "Used to + verbo na forma base."
+      },
+      {
+        "id": "gr.b1.used-to.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "We ___ have a printer on every floor.",
+        "options": [
+          "used to",
+          "use to",
+          "are used to"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Hábito do passado: used to."
+      },
+      {
+        "id": "gr.b1.used-to.q3",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a frase correta",
+        "promptEn": "",
+        "options": [
+          "Did you use to work there?",
+          "Did you used to work there?",
+          "Do you used to work there?"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Depois de did: use to."
+      }
+    ]
+  },
+  {
+    "id": "gr.b1.present-perfect-continuous",
+    "cefr": "B1",
+    "order": 10,
+    "titleEn": "Present Perfect Continuous",
+    "titlePt": "Presente perfeito contínuo",
+    "explanationPt": "Usamos para ações que começaram no passado, continuam até agora e destacam a duração: \"Estou trabalhando nisso há duas horas\".",
+    "formula": [
+      {
+        "form": "affirmative",
+        "pattern": "Sujeito + have/has + been + verbo-ing"
+      },
+      {
+        "form": "negative",
+        "pattern": "Sujeito + haven't/hasn't + been + verbo-ing"
+      },
+      {
+        "form": "interrogative",
+        "pattern": "How long + have/has + sujeito + been + verbo-ing?"
+      }
+    ],
+    "examples": [
+      {
+        "form": "affirmative",
+        "en": "I've been working on this report all morning.",
+        "pt": "Estou trabalhando neste relatório a manhã toda."
+      },
+      {
+        "form": "negative",
+        "en": "She hasn't been feeling well lately.",
+        "pt": "Ela não tem se sentido bem ultimamente."
+      },
+      {
+        "form": "interrogative",
+        "en": "How long have you been learning English?",
+        "pt": "Há quanto tempo você estuda inglês?"
+      }
+    ],
+    "comparisonPt": "Em português usamos o presente (\"estudo inglês há dois anos\"). Em inglês, com for e since, use have been + -ing.",
+    "commonMistakes": [
+      {
+        "wrong": "I am learning English for two years.",
+        "right": "I've been learning English for two years.",
+        "whyPt": "Duração até agora: have been + -ing."
+      },
+      {
+        "wrong": "How long are you waiting?",
+        "right": "How long have you been waiting?",
+        "whyPt": "Pergunta de duração: have been + -ing."
+      }
+    ],
+    "cheatSheetPt": [
+      "have/has been + -ing",
+      "for + período / since + início",
+      "how long...?"
+    ],
+    "exercises": [
+      {
+        "id": "gr.b1.present-perfect-continuous.q1",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "We ___ (wait) for the supplier since nine.",
+        "answers": [
+          "have been waiting",
+          "'ve been waiting"
+        ],
+        "hintPt": "estamos esperando",
+        "feedbackPt": "Since + duração até agora: have been + -ing."
+      },
+      {
+        "id": "gr.b1.present-perfect-continuous.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "How long ___ here?",
+        "options": [
+          "have you been working",
+          "are you working",
+          "do you work"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Duração: have you been working."
+      },
+      {
+        "id": "gr.b1.present-perfect-continuous.q3",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a frase correta",
+        "promptEn": "",
+        "options": [
+          "It's been raining all day.",
+          "It's raining all day since morning.",
+          "It rains all day."
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Duração até agora: has been raining."
+      }
+    ]
+  },
+  {
+    "id": "gr.b1.past-perfect",
+    "cefr": "B1",
+    "order": 11,
+    "titleEn": "Past Perfect",
+    "titlePt": "Passado perfeito (mais-que-perfeito)",
+    "explanationPt": "O Past Perfect mostra qual de duas ações passadas aconteceu primeiro. A ação mais antiga vai para had + particípio. Aparece muito com by the time, before, after e already.",
+    "formula": [
+      {
+        "form": "affirmative",
+        "pattern": "Sujeito + had + particípio"
+      },
+      {
+        "form": "negative",
+        "pattern": "Sujeito + hadn't + particípio"
+      },
+      {
+        "form": "interrogative",
+        "pattern": "Had + sujeito + particípio?"
+      }
+    ],
+    "examples": [
+      {
+        "form": "affirmative",
+        "en": "By the time we arrived, the meeting had already started.",
+        "pt": "Quando chegamos, a reunião já tinha começado."
+      },
+      {
+        "form": "negative",
+        "en": "I hadn't seen the numbers before the call.",
+        "pt": "Eu não tinha visto os números antes da call."
+      },
+      {
+        "form": "interrogative",
+        "en": "Had they signed the contract when you joined?",
+        "pt": "Eles já tinham assinado o contrato quando você entrou?"
+      }
+    ],
+    "comparisonPt": "Equivale ao nosso \"tinha feito\". A diferença é que o inglês é mais rígido: com by the time + passado, a ação anterior precisa do Past Perfect.",
+    "commonMistakes": [
+      {
+        "wrong": "By the time we arrived, the meeting already started.",
+        "right": "By the time we arrived, the meeting had already started.",
+        "whyPt": "A ação anterior pede had + particípio."
+      }
+    ],
+    "cheatSheetPt": [
+      "had + particípio = a ação que veio antes",
+      "by the time, before, already",
+      "Na fala: I'd, she'd, they'd"
+    ],
+    "exercises": [
+      {
+        "id": "gr.b1.pastp.q1",
+        "type": "multipleChoice",
+        "promptPt": "Complete",
+        "promptEn": "By the time we arrived, the meeting ___.",
+        "options": [
+          "had already started",
+          "has already started",
+          "already starts"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "By the time + passado pede Past Perfect."
+      },
+      {
+        "id": "gr.b1.pastp.q2",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "She realized she ___ (forget) her badge.",
+        "answers": [
+          "had forgotten",
+          "'d forgotten"
+        ],
+        "hintPt": "tinha esquecido",
+        "feedbackPt": "Esquecer veio antes de perceber: had forgotten."
+      },
+      {
+        "id": "gr.b1.pastp.q3",
+        "type": "reorder",
+        "promptPt": "Monte a frase: \"Eu nunca tinha visto um resultado assim.\"",
+        "promptEn": "",
+        "answer": "I had never seen a result like that.",
+        "feedbackPt": "had + never + particípio."
+      }
+    ]
+  },
+  {
+    "id": "gr.b1.quantifiers",
+    "cefr": "B1",
+    "order": 12,
+    "titleEn": "Much, Many, Few, Little",
+    "titlePt": "Quantificadores (much, many, few, little)",
+    "explanationPt": "Many e few vão com coisas contáveis (meetings, people). Much e little vão com incontáveis (time, money, information).",
+    "formula": [
+      {
+        "form": "countable",
+        "pattern": "many / a few / few + plural",
+        "labelPt": "Contáveis"
+      },
+      {
+        "form": "uncountable",
+        "pattern": "much / a little / little + incontável",
+        "labelPt": "Incontáveis"
+      },
+      {
+        "form": "both",
+        "pattern": "a lot of / lots of + os dois",
+        "labelPt": "Os dois"
+      }
+    ],
+    "examples": [
+      {
+        "form": "countable",
+        "en": "We have a few questions.",
+        "pt": "Temos algumas perguntas.",
+        "labelPt": "Contável"
+      },
+      {
+        "form": "uncountable",
+        "en": "We don't have much time.",
+        "pt": "Não temos muito tempo.",
+        "labelPt": "Incontável"
+      },
+      {
+        "form": "both",
+        "en": "There are a lot of new clients.",
+        "pt": "Há muitos clientes novos.",
+        "labelPt": "Os dois"
+      }
+    ],
+    "comparisonPt": "A few = alguns (positivo); few = poucos (negativo). \"A few people came\" é bom; \"few people came\" é ruim.",
+    "commonMistakes": [
+      {
+        "wrong": "How much meetings do you have?",
+        "right": "How many meetings do you have?",
+        "whyPt": "Meetings é contável: many."
+      },
+      {
+        "wrong": "I need an information.",
+        "right": "I need some information.",
+        "whyPt": "Information é incontável: sem \"an\"."
+      }
+    ],
+    "cheatSheetPt": [
+      "many / few + contável",
+      "much / little + incontável",
+      "a lot of = os dois",
+      "information, advice, feedback: incontáveis"
+    ],
+    "exercises": [
+      {
+        "id": "gr.b1.quantifiers.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "How ___ people work here?",
+        "options": [
+          "many",
+          "much",
+          "little"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "People é contável: many."
+      },
+      {
+        "id": "gr.b1.quantifiers.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "There isn't ___ information in the report.",
+        "options": [
+          "much",
+          "many",
+          "few"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Information é incontável: much."
+      },
+      {
+        "id": "gr.b1.quantifiers.q3",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "I have a ___ ideas to share.",
+        "answers": [
+          "few"
+        ],
+        "hintPt": "algumas (contável)",
+        "feedbackPt": "A few + plural = algumas."
+      }
+    ]
+  },
+  {
+    "id": "gr.b1.too-enough",
+    "cefr": "B1",
+    "order": 13,
+    "titleEn": "Too and Enough",
+    "titlePt": "Demais e suficiente (too, enough)",
+    "explanationPt": "Too vem antes do adjetivo e indica excesso (ruim). Enough vem depois do adjetivo e antes do substantivo.",
+    "formula": [
+      {
+        "form": "too",
+        "pattern": "too + adjetivo (+ to + verbo)",
+        "labelPt": "Too"
+      },
+      {
+        "form": "enough",
+        "pattern": "adjetivo + enough / enough + substantivo",
+        "labelPt": "Enough"
+      }
+    ],
+    "examples": [
+      {
+        "form": "too",
+        "en": "It's too expensive for us.",
+        "pt": "É caro demais para nós.",
+        "labelPt": "Too"
+      },
+      {
+        "form": "enough",
+        "en": "The room isn't big enough.",
+        "pt": "A sala não é grande o suficiente.",
+        "labelPt": "Enough"
+      },
+      {
+        "form": "enough",
+        "en": "We don't have enough time.",
+        "pt": "Não temos tempo suficiente.",
+        "labelPt": "Enough"
+      }
+    ],
+    "comparisonPt": "Cuidado: \"very\" é só intensidade (\"muito\"); \"too\" é excesso, com problema. \"It's very hot\" ≠ \"It's too hot (to go out)\".",
+    "commonMistakes": [
+      {
+        "wrong": "It's enough big.",
+        "right": "It's big enough.",
+        "whyPt": "Enough vem depois do adjetivo."
+      },
+      {
+        "wrong": "The coffee is too good! (elogio)",
+        "right": "The coffee is really good!",
+        "whyPt": "Too indica excesso; para elogio, really/very."
+      }
+    ],
+    "cheatSheetPt": [
+      "too + adjetivo = demais",
+      "adjetivo + enough = suficiente",
+      "enough + substantivo",
+      "too… to… = … demais para…",
+      "very = muito (sem problema)"
+    ],
+    "exercises": [
+      {
+        "id": "gr.b1.too-enough.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "This box is ___ to carry.",
+        "options": [
+          "too heavy",
+          "heavy enough",
+          "enough heavy"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Excesso: too heavy."
+      },
+      {
+        "id": "gr.b1.too-enough.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "Are you old ___ to drive?",
+        "options": [
+          "enough",
+          "too",
+          "very"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Adjetivo + enough."
+      },
+      {
+        "id": "gr.b1.too-enough.q3",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "We don't have ___ chairs for everyone.",
+        "answers": [
+          "enough"
+        ],
+        "hintPt": "suficientes",
+        "feedbackPt": "Enough + substantivo."
+      }
+    ]
+  },
+  {
+    "id": "gr.b1.make-do",
+    "cefr": "B1",
+    "order": 14,
+    "titleEn": "Make vs Do",
+    "titlePt": "Make ou do (fazer)",
+    "explanationPt": "Os dois significam \"fazer\". Make: criar, produzir algo novo (make a decision, make money). Do: tarefas, trabalho e atividades (do homework, do business).",
+    "formula": [
+      {
+        "form": "make",
+        "pattern": "make = criar / produzir / resultado",
+        "labelPt": "Make"
+      },
+      {
+        "form": "do",
+        "pattern": "do = tarefa / atividade / trabalho",
+        "labelPt": "Do"
+      }
+    ],
+    "examples": [
+      {
+        "form": "make",
+        "en": "We need to make a decision today.",
+        "pt": "Precisamos tomar uma decisão hoje.",
+        "labelPt": "Make"
+      },
+      {
+        "form": "make",
+        "en": "Can I make a suggestion?",
+        "pt": "Posso fazer uma sugestão?",
+        "labelPt": "Make"
+      },
+      {
+        "form": "do",
+        "en": "I'll do my best.",
+        "pt": "Vou fazer o meu melhor.",
+        "labelPt": "Do"
+      }
+    ],
+    "comparisonPt": "Não existe regra 100%: aprenda as combinações mais usadas. Make a mistake, make a call, make sense; do business, do a favor, do the dishes.",
+    "commonMistakes": [
+      {
+        "wrong": "I did a mistake.",
+        "right": "I made a mistake.",
+        "whyPt": "Make a mistake."
+      },
+      {
+        "wrong": "Can you make me a favor?",
+        "right": "Can you do me a favor?",
+        "whyPt": "Do a favor."
+      }
+    ],
+    "cheatSheetPt": [
+      "make a decision / a mistake / a call / money / sense",
+      "make a suggestion / progress / an effort",
+      "do business / a favor / the dishes",
+      "do your best / homework / a good job"
+    ],
+    "exercises": [
+      {
+        "id": "gr.b1.make-do.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "That doesn't ___ sense.",
+        "options": [
+          "make",
+          "do",
+          "have"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Make sense."
+      },
+      {
+        "id": "gr.b1.make-do.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "Could you ___ me a favor?",
+        "options": [
+          "do",
+          "make",
+          "give"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Do a favor."
+      },
+      {
+        "id": "gr.b1.make-do.q3",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "Don't worry, everybody ___ mistakes.",
+        "answers": [
+          "makes"
+        ],
+        "hintPt": "comete",
+        "feedbackPt": "Make a mistake."
+      }
+    ]
+  },
+  {
+    "id": "gr.b1.phrasal-verbs",
+    "cefr": "B1",
+    "order": 15,
+    "titleEn": "Separable Phrasal Verbs",
+    "titlePt": "Phrasal verbs separáveis",
+    "explanationPt": "Muitos phrasal verbs podem separar: \"turn off the light\" ou \"turn the light off\". Com pronomes (it, them), a separação é obrigatória: \"turn it off\".",
+    "formula": [
+      {
+        "form": "noun",
+        "pattern": "verbo + partícula + objeto / verbo + objeto + partícula",
+        "labelPt": "Com substantivo"
+      },
+      {
+        "form": "pronoun",
+        "pattern": "verbo + it/them + partícula",
+        "labelPt": "Com pronome"
+      },
+      {
+        "form": "inseparable",
+        "pattern": "look after / deal with + objeto (não separam)",
+        "labelPt": "Inseparáveis"
+      }
+    ],
+    "examples": [
+      {
+        "form": "noun",
+        "en": "Please fill out the form. / Please fill the form out.",
+        "pt": "Por favor, preencha o formulário.",
+        "labelPt": "Substantivo"
+      },
+      {
+        "form": "pronoun",
+        "en": "Can you send it back?",
+        "pt": "Você pode devolver?",
+        "labelPt": "Pronome"
+      },
+      {
+        "form": "inseparable",
+        "en": "I'll deal with the client.",
+        "pt": "Eu cuido do cliente.",
+        "labelPt": "Inseparável"
+      }
+    ],
+    "comparisonPt": "Não existe isso em português. A regra de ouro: pronome sempre no meio — \"pick it up\", nunca \"pick up it\".",
+    "commonMistakes": [
+      {
+        "wrong": "Turn off it, please.",
+        "right": "Turn it off, please.",
+        "whyPt": "Pronome fica no meio."
+      },
+      {
+        "wrong": "Can you look the kids after?",
+        "right": "Can you look after the kids?",
+        "whyPt": "Look after não separa."
+      }
+    ],
+    "cheatSheetPt": [
+      "pronome no meio: turn it off",
+      "fill out, pick up, call back, set up: separáveis",
+      "look after, deal with: inseparáveis"
+    ],
+    "exercises": [
+      {
+        "id": "gr.b1.phrasal-verbs.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "This is the wrong file. Please send ___.",
+        "options": [
+          "it back",
+          "back it",
+          "it"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Pronome no meio: send it back."
+      },
+      {
+        "id": "gr.b1.phrasal-verbs.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a frase correta",
+        "promptEn": "",
+        "options": [
+          "Could you pick them up at six?",
+          "Could you pick up them at six?",
+          "Could you up pick them at six?"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Pick them up: pronome no meio."
+      },
+      {
+        "id": "gr.b1.phrasal-verbs.q3",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "It's cold. Can you turn the AC ___?",
+        "answers": [
+          "off"
+        ],
+        "hintPt": "desligar",
+        "feedbackPt": "Turn the AC off = desligar o ar."
+      }
+    ]
+  },
+  {
+    "id": "gr.b1.short-answers",
+    "cefr": "B1",
+    "titleEn": "Short answers and echo questions",
+    "titlePt": "Respostas curtas e perguntas de reação (Yes, I do / Oh, did you?)",
+    "explanationPt": "Na conversa, ninguém responde só \"yes\" nem repete a frase inteira. A resposta curta usa o auxiliar da pergunta: Yes, I do. No, she hasn't. Para mostrar interesse no que a pessoa contou, faça a pergunta de reação, também com o auxiliar: \"I went to Japan.\" \"Oh, did you?\"",
+    "formula": [
+      {
+        "form": "short",
+        "pattern": "Yes / No + sujeito + auxiliar",
+        "labelPt": "Resposta curta"
+      },
+      {
+        "form": "echo",
+        "pattern": "Auxiliar + sujeito? (= é mesmo?)",
+        "labelPt": "Reação"
+      }
+    ],
+    "examples": [
+      {
+        "form": "short",
+        "en": "\"Do you work here?\" \"Yes, I do.\"",
+        "pt": "\"Você trabalha aqui?\" \"Trabalho, sim.\"",
+        "labelPt": "Resposta curta"
+      },
+      {
+        "form": "short",
+        "en": "\"Have you seen it?\" \"No, I haven't.\"",
+        "pt": "\"Você viu?\" \"Não, não vi.\"",
+        "labelPt": "Resposta curta"
+      },
+      {
+        "form": "echo",
+        "en": "\"I just got promoted.\" \"Did you? Congratulations!\"",
+        "pt": "\"Acabei de ser promovido.\" \"Sério? Parabéns!\"",
+        "labelPt": "Reação"
+      }
+    ],
+    "comparisonPt": "O auxiliar acompanha o tempo da frase: do / does (presente), did (passado), have / has (present perfect), am / is / are (to be), can, will.",
+    "commonMistakes": [
+      {
+        "wrong": "\"Do you like it?\" \"Yes, I like.\"",
+        "right": "\"Do you like it?\" \"Yes, I do.\"",
+        "whyPt": "A resposta curta usa o auxiliar, não o verbo principal."
+      },
+      {
+        "wrong": "\"I'm from Texas.\" \"Oh, do you?\"",
+        "right": "\"I'm from Texas.\" \"Oh, are you?\"",
+        "whyPt": "A frase usa to be, então a reação também: are you?"
+      }
+    ],
+    "cheatSheetPt": [
+      "Yes, I do / No, I don't (presente)",
+      "Yes, I did / No, I didn't (passado)",
+      "Yes, I have / No, I haven't (present perfect)",
+      "Did you? / Are you? / Have you? = é mesmo?",
+      "Really? também serve, mas a reação com auxiliar soa mais fluente"
+    ],
+    "order": 16,
+    "exercises": [
+      {
+        "id": "gr.b1.short-answers.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "\"Are you coming?\" \"Yes, I ___.\"",
+        "options": [
+          "am",
+          "do",
+          "are"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Pergunta com are → resposta com am."
+      },
+      {
+        "id": "gr.b1.short-answers.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "\"I've been to Peru.\" \"___ you? When?\"",
+        "options": [
+          "Have",
+          "Did",
+          "Are"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "I've been → Have you?"
+      },
+      {
+        "id": "gr.b1.short-answers.q3",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "\"Can you swim?\" \"No, I ___.\"",
+        "answers": [
+          "can't",
+          "cannot"
+        ],
+        "hintPt": "não sei",
+        "feedbackPt": "Pergunta com can → No, I can't."
+      }
+    ]
+  },
+  {
+    "id": "gr.b1.subject-questions",
+    "cefr": "B1",
+    "titleEn": "Subject questions and end prepositions",
+    "titlePt": "Perguntas sem auxiliar e preposição no final (Who called? What are you looking for?)",
+    "explanationPt": "Quando a pergunta é sobre o sujeito (quem fez, o que aconteceu), não há do, does nem did: Who called? What happened? E quando o verbo pede preposição, na fala ela vai para o final da pergunta: Who are you talking to? What are you looking for?",
+    "formula": [
+      {
+        "form": "subject",
+        "pattern": "Who / What + verbo (pergunta sobre o sujeito)",
+        "labelPt": "Sobre o sujeito"
+      },
+      {
+        "form": "prep",
+        "pattern": "Who / What + auxiliar + sujeito + verbo + preposição?",
+        "labelPt": "Preposição no final"
+      }
+    ],
+    "examples": [
+      {
+        "form": "subject",
+        "en": "Who called you this morning?",
+        "pt": "Quem te ligou hoje de manhã?",
+        "labelPt": "Sobre o sujeito"
+      },
+      {
+        "form": "subject",
+        "en": "What happened in the meeting?",
+        "pt": "O que aconteceu na reunião?",
+        "labelPt": "Sobre o sujeito"
+      },
+      {
+        "form": "prep",
+        "en": "What are you waiting for?",
+        "pt": "O que você está esperando?",
+        "labelPt": "Preposição no final"
+      }
+    ],
+    "comparisonPt": "\"Who did you call?\" = para quem você ligou. \"Who called you?\" = quem ligou para você. Na fala, \"To whom are you talking?\" soa formal demais; diga \"Who are you talking to?\".",
+    "commonMistakes": [
+      {
+        "wrong": "What did happen?",
+        "right": "What happened?",
+        "whyPt": "Pergunta sobre o sujeito: sem did."
+      },
+      {
+        "wrong": "About what are you talking?",
+        "right": "What are you talking about?",
+        "whyPt": "A preposição vai para o final."
+      }
+    ],
+    "cheatSheetPt": [
+      "Who called? = quem ligou?",
+      "Who did you call? = para quem você ligou?",
+      "What happened? = o que aconteceu?",
+      "What are you looking for? = o que você está procurando?",
+      "Where are you from? = de onde você é?"
+    ],
+    "order": 17,
+    "exercises": [
+      {
+        "id": "gr.b1.subject-questions.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "Who ___ the project?",
+        "options": [
+          "leads",
+          "does lead",
+          "do leads"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Pergunta sobre o sujeito: sem auxiliar."
+      },
+      {
+        "id": "gr.b1.subject-questions.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a pergunta",
+        "promptEn": "Qual soa natural?",
+        "options": [
+          "What are you talking about?",
+          "About what are you talking?",
+          "What about you are talking?"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Preposição no final."
+      },
+      {
+        "id": "gr.b1.subject-questions.q3",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "What ___ (happen) yesterday?",
+        "answers": [
+          "happened"
+        ],
+        "hintPt": "aconteceu",
+        "feedbackPt": "Sobre o sujeito: What happened?"
+      }
+    ]
+  },
+  {
+    "id": "gr.b1.verb-prepositions",
+    "cefr": "B1",
+    "titleEn": "Verbs and adjectives with prepositions",
+    "titlePt": "Verbos e adjetivos + preposição (depend on, good at)",
+    "explanationPt": "Muitos verbos e adjetivos andam com uma preposição fixa, e ela costuma ser diferente do português: depend on (depender de), wait for (esperar), listen to (ouvir), good at (bom em), interested in (interessado em), worried about (preocupado com). Vale aprender em bloco, como uma palavra só.",
+    "formula": [
+      {
+        "form": "verb",
+        "pattern": "verbo + preposição + objeto",
+        "labelPt": "Verbo"
+      },
+      {
+        "form": "adj",
+        "pattern": "adjetivo + preposição + substantivo ou verbo com -ing",
+        "labelPt": "Adjetivo"
+      }
+    ],
+    "examples": [
+      {
+        "form": "verb",
+        "en": "It depends on the budget.",
+        "pt": "Depende do orçamento.",
+        "labelPt": "Verbo"
+      },
+      {
+        "form": "adj",
+        "en": "She's really good at negotiating.",
+        "pt": "Ela é muito boa em negociar.",
+        "labelPt": "Adjetivo"
+      },
+      {
+        "form": "adj",
+        "en": "I'm worried about the deadline.",
+        "pt": "Estou preocupado com o prazo.",
+        "labelPt": "Adjetivo"
+      }
+    ],
+    "comparisonPt": "Depois da preposição, o verbo vai com -ing: interested in learning (e não \"in learn\"), good at speaking.",
+    "commonMistakes": [
+      {
+        "wrong": "It depends of the client.",
+        "right": "It depends on the client.",
+        "whyPt": "Depend on, mesmo sendo \"depender de\"."
+      },
+      {
+        "wrong": "I'm waiting the bus.",
+        "right": "I'm waiting for the bus.",
+        "whyPt": "Wait for: a preposição é obrigatória."
+      }
+    ],
+    "cheatSheetPt": [
+      "depend on = depender de",
+      "wait for = esperar",
+      "listen to = ouvir",
+      "look for = procurar",
+      "good at / bad at = bom / ruim em",
+      "interested in / worried about / responsible for"
+    ],
+    "order": 18,
+    "exercises": [
+      {
+        "id": "gr.b1.verb-prepositions.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "It depends ___ the weather.",
+        "options": [
+          "on",
+          "of",
+          "in"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Depend on."
+      },
+      {
+        "id": "gr.b1.verb-prepositions.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "She's interested ___ marketing.",
+        "options": [
+          "in",
+          "on",
+          "at"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Interested in."
+      },
+      {
+        "id": "gr.b1.verb-prepositions.q3",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "I'm really bad ___ remembering names.",
+        "answers": [
+          "at"
+        ],
+        "hintPt": "em",
+        "feedbackPt": "Bad at."
+      }
+    ]
+  },
+  {
+    "id": "gr.b2.second-conditional",
+    "cefr": "B2",
+    "order": 1,
+    "titleEn": "Second Conditional",
+    "titlePt": "Condicional hipotética (2ª condicional)",
+    "explanationPt": "Usamos a Second Conditional para situações imaginárias ou pouco prováveis no presente e no futuro. A parte do if vai no passado e a outra usa would + verbo. É ótima para propor ideias com educação em negociações.",
+    "formula": [
+      {
+        "form": "affirmative",
+        "pattern": "If + sujeito + passado, sujeito + would + verbo"
+      },
+      {
+        "form": "negative",
+        "pattern": "If + sujeito + passado, sujeito + wouldn't + verbo"
+      },
+      {
+        "form": "interrogative",
+        "pattern": "What would + sujeito + verbo + if + passado?"
+      }
+    ],
+    "examples": [
+      {
+        "form": "affirmative",
+        "en": "If we had a bigger budget, we would hire two more analysts.",
+        "pt": "Se tivéssemos um orçamento maior, contrataríamos mais dois analistas."
+      },
+      {
+        "form": "negative",
+        "en": "If I were you, I wouldn't sign that contract yet.",
+        "pt": "No seu lugar, eu ainda não assinaria esse contrato."
+      },
+      {
+        "form": "interrogative",
+        "en": "What would you do if the supplier raised prices again?",
+        "pt": "O que você faria se o fornecedor aumentasse os preços de novo?"
+      }
+    ],
+    "comparisonPt": "Corresponde ao nosso \"se + imperfeito do subjuntivo + futuro do pretérito\" (se eu tivesse, eu faria). Atenção: no inglês formal, usa-se were para todas as pessoas: If I were you.",
+    "commonMistakes": [
+      {
+        "wrong": "If I would have more time, I would help.",
+        "right": "If I had more time, I would help.",
+        "whyPt": "Would não entra na parte do if."
+      },
+      {
+        "wrong": "If I was you, I'd wait.",
+        "right": "If I were you, I'd wait.",
+        "whyPt": "Em contexto profissional, prefira were."
+      }
+    ],
+    "cheatSheetPt": [
+      "If + passado, would + verbo",
+      "If I were you… = no seu lugar…",
+      "Would never na parte do if"
+    ],
+    "exercises": [
+      {
+        "id": "gr.b2.cond.q1",
+        "type": "multipleChoice",
+        "promptPt": "Complete",
+        "promptEn": "If we ___ the deadline, the client would be happy.",
+        "options": [
+          "met",
+          "would meet",
+          "meet"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Parte do if no passado: met."
+      },
+      {
+        "id": "gr.b2.cond.q2",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "If I ___ you, I would ask for a discount.",
+        "answers": [
+          "were"
+        ],
+        "hintPt": "fosse",
+        "feedbackPt": "If I were you = no seu lugar."
+      },
+      {
+        "id": "gr.b2.cond.q3",
+        "type": "reorder",
+        "promptPt": "Monte a frase: \"O que você faria no meu lugar?\"",
+        "promptEn": "",
+        "answer": "What would you do if you were me?",
+        "feedbackPt": "What would you do + if + passado."
+      }
+    ]
+  },
+  {
+    "id": "gr.b2.question-tags",
+    "cefr": "B2",
+    "order": 2,
+    "titleEn": "Question Tags",
+    "titlePt": "Né? (question tags: isn't it?, don't you?)",
+    "explanationPt": "No fim da frase, para confirmar algo ou puxar conversa, como o nosso \"né?\". Frase afirmativa → tag negativa; frase negativa → tag afirmativa, com o mesmo auxiliar.",
+    "formula": [
+      {
+        "form": "positive",
+        "pattern": "frase afirmativa, + auxiliar negativo + pronome?",
+        "labelPt": "Afirmativa"
+      },
+      {
+        "form": "negative",
+        "pattern": "frase negativa, + auxiliar afirmativo + pronome?",
+        "labelPt": "Negativa"
+      }
+    ],
+    "examples": [
+      {
+        "form": "positive",
+        "en": "It's a nice day, isn't it?",
+        "pt": "Está um dia bonito, né?",
+        "labelPt": "Afirmativa"
+      },
+      {
+        "form": "positive",
+        "en": "You work with Ana, don't you?",
+        "pt": "Você trabalha com a Ana, né?",
+        "labelPt": "Afirmativa"
+      },
+      {
+        "form": "negative",
+        "en": "They haven't arrived yet, have they?",
+        "pt": "Eles ainda não chegaram, né?",
+        "labelPt": "Negativa"
+      }
+    ],
+    "comparisonPt": "O nosso \"né?\" é sempre igual; em inglês a tag muda com o verbo da frase. Dica: se não souber, \"right?\" funciona no informal.",
+    "commonMistakes": [
+      {
+        "wrong": "You are from Brazil, isn't it?",
+        "right": "You are from Brazil, aren't you?",
+        "whyPt": "Repete o verbo e o sujeito."
+      },
+      {
+        "wrong": "She likes coffee, isn't she?",
+        "right": "She likes coffee, doesn't she?",
+        "whyPt": "Presente simples: does."
+      }
+    ],
+    "cheatSheetPt": [
+      "it's…, isn't it?",
+      "you work…, don't you?",
+      "she can…, can't she?",
+      "they didn't…, did they?",
+      "informal: …, right?"
+    ],
+    "exercises": [
+      {
+        "id": "gr.b2.question-tags.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "You're coming to the meeting, ___?",
+        "options": [
+          "aren't you",
+          "don't you",
+          "isn't it"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Are → aren't you."
+      },
+      {
+        "id": "gr.b2.question-tags.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "He didn't call, ___?",
+        "options": [
+          "did he",
+          "didn't he",
+          "does he"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Negativa → did he."
+      },
+      {
+        "id": "gr.b2.question-tags.q3",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "This is your first time here, ___ it?",
+        "answers": [
+          "isn't"
+        ],
+        "hintPt": "né",
+        "feedbackPt": "Is → isn't it."
+      }
+    ]
+  },
+  {
+    "id": "gr.b2.modals-deduction",
+    "cefr": "B2",
+    "order": 3,
+    "titleEn": "Modals of Deduction",
+    "titlePt": "Dedução (must, might, can't)",
+    "explanationPt": "Must, might/may e can't mostram o quanto temos certeza de algo. Com have + particípio, a dedução é sobre o passado.",
+    "formula": [
+      {
+        "form": "present",
+        "pattern": "must / might / can't + verbo",
+        "labelPt": "Presente"
+      },
+      {
+        "form": "past",
+        "pattern": "must / might / can't + have + particípio",
+        "labelPt": "Passado"
+      },
+      {
+        "form": "scale",
+        "pattern": "must (quase certo) > might (talvez) > can't (impossível)",
+        "labelPt": "Escala de certeza"
+      }
+    ],
+    "examples": [
+      {
+        "form": "present",
+        "en": "She must be in a meeting.",
+        "pt": "Ela deve estar em reunião.",
+        "labelPt": "Presente"
+      },
+      {
+        "form": "past",
+        "en": "He might have missed the email.",
+        "pt": "Ele pode ter perdido o e-mail.",
+        "labelPt": "Passado"
+      },
+      {
+        "form": "scale",
+        "en": "That can't be right. Let me check.",
+        "pt": "Isso não pode estar certo. Deixa eu conferir.",
+        "labelPt": "Impossível"
+      }
+    ],
+    "comparisonPt": "Cuidado: o contrário de must (dedução) é can't, não mustn't. \"It mustn't be true\" soa errado; diga \"It can't be true\".",
+    "commonMistakes": [
+      {
+        "wrong": "It mustn't be him.",
+        "right": "It can't be him.",
+        "whyPt": "Dedução negativa: can't."
+      },
+      {
+        "wrong": "She must left early.",
+        "right": "She must have left early.",
+        "whyPt": "Passado: must have + particípio."
+      }
+    ],
+    "cheatSheetPt": [
+      "must = deve (certeza)",
+      "might/may = talvez",
+      "can't = não pode ser",
+      "+ have + particípio = passado"
+    ],
+    "exercises": [
+      {
+        "id": "gr.b2.modals-deduction.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "The lights are off. They ___ have gone home.",
+        "options": [
+          "must",
+          "can't",
+          "should"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Evidência forte: must have."
+      },
+      {
+        "id": "gr.b2.modals-deduction.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "He ___ be the new CFO. He's only twenty.",
+        "options": [
+          "can't",
+          "must",
+          "might"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Impossível: can't."
+      },
+      {
+        "id": "gr.b2.modals-deduction.q3",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "I'm not sure. She ___ be working from home today.",
+        "answers": [
+          "might",
+          "may"
+        ],
+        "hintPt": "talvez (possibilidade)",
+        "feedbackPt": "Possibilidade: might ou may."
+      }
+    ]
+  },
+  {
+    "id": "gr.b2.reported-speech",
+    "cefr": "B2",
+    "order": 4,
+    "titleEn": "Reported Speech",
+    "titlePt": "Discurso indireto (reported speech)",
+    "explanationPt": "Usamos reported speech para contar o que alguém disse. Em geral o verbo \"volta\" um tempo no passado: is → was, will → would.",
+    "formula": [
+      {
+        "form": "affirmative",
+        "pattern": "Sujeito + said (that) + frase um tempo atrás"
+      },
+      {
+        "form": "negative",
+        "pattern": "Sujeito + said (that) + sujeito + didn't / wasn't..."
+      },
+      {
+        "form": "interrogative",
+        "pattern": "Sujeito + asked + if/what + sujeito + verbo"
+      }
+    ],
+    "examples": [
+      {
+        "form": "affirmative",
+        "en": "She said she was busy.",
+        "pt": "Ela disse que estava ocupada."
+      },
+      {
+        "form": "negative",
+        "en": "He told me he wouldn't be there.",
+        "pt": "Ele me disse que não estaria lá."
+      },
+      {
+        "form": "interrogative",
+        "en": "They asked if we could start earlier.",
+        "pt": "Eles perguntaram se poderíamos começar mais cedo."
+      }
+    ],
+    "comparisonPt": "Say não leva pessoa direto (say to me); tell leva (tell me). E na pergunta indireta a ordem é de afirmação: asked what time it was.",
+    "commonMistakes": [
+      {
+        "wrong": "She said me that she was late.",
+        "right": "She told me that she was late.",
+        "whyPt": "Com a pessoa, use tell."
+      },
+      {
+        "wrong": "He asked where was the room.",
+        "right": "He asked where the room was.",
+        "whyPt": "Pergunta indireta: ordem de frase afirmativa."
+      }
+    ],
+    "cheatSheetPt": [
+      "say something / tell someone",
+      "will → would; can → could",
+      "is → was; am going → was going"
+    ],
+    "exercises": [
+      {
+        "id": "gr.b2.reported-speech.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "\"I'm tired.\" → She said she ___ tired.",
+        "options": [
+          "was",
+          "is being",
+          "were"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Is volta para was."
+      },
+      {
+        "id": "gr.b2.reported-speech.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "He ___ me the deadline had changed.",
+        "options": [
+          "told",
+          "said",
+          "spoke"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Com a pessoa logo depois: told."
+      },
+      {
+        "id": "gr.b2.reported-speech.q3",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "\"I will call you.\" → He said he ___ call me.",
+        "answers": [
+          "would"
+        ],
+        "hintPt": "will no passado",
+        "feedbackPt": "Will vira would no discurso indireto."
+      }
+    ]
+  },
+  {
+    "id": "gr.b2.gerund-infinitive",
+    "cefr": "B2",
+    "order": 5,
+    "titleEn": "Gerund or Infinitive",
+    "titlePt": "Verbo + -ing ou to + verbo",
+    "explanationPt": "Alguns verbos pedem -ing (enjoy, avoid, suggest) e outros pedem to + verbo (want, decide, plan). Não há regra única: vale memorizar os mais usados.",
+    "formula": [
+      {
+        "form": "ing",
+        "pattern": "enjoy / avoid / suggest + verbo-ing",
+        "labelPt": "Verbos que pedem -ing"
+      },
+      {
+        "form": "to",
+        "pattern": "want / decide / plan + to + verbo",
+        "labelPt": "Verbos que pedem to"
+      },
+      {
+        "form": "prep",
+        "pattern": "preposição + verbo-ing",
+        "labelPt": "Depois de preposição"
+      }
+    ],
+    "examples": [
+      {
+        "form": "ing",
+        "en": "I enjoy working with data.",
+        "pt": "Gosto de trabalhar com dados.",
+        "labelPt": "Com -ing"
+      },
+      {
+        "form": "to",
+        "en": "We decided to hire two analysts.",
+        "pt": "Decidimos contratar dois analistas.",
+        "labelPt": "Com to"
+      },
+      {
+        "form": "prep",
+        "en": "Thanks for helping me.",
+        "pt": "Obrigado por me ajudar.",
+        "labelPt": "Depois de preposição"
+      }
+    ],
+    "comparisonPt": "Em português dizemos \"sugiro fazer\". Em inglês, suggest pede -ing: I suggest starting now.",
+    "commonMistakes": [
+      {
+        "wrong": "I suggest to start now.",
+        "right": "I suggest starting now.",
+        "whyPt": "Suggest pede -ing."
+      },
+      {
+        "wrong": "I look forward to meet you.",
+        "right": "I look forward to meeting you.",
+        "whyPt": "Aqui to é preposição: vem -ing."
+      }
+    ],
+    "cheatSheetPt": [
+      "-ing: enjoy, avoid, finish, suggest, mind",
+      "to: want, decide, plan, need, agree",
+      "preposição + -ing"
+    ],
+    "exercises": [
+      {
+        "id": "gr.b2.gerund-infinitive.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "Would you mind ___ the door?",
+        "options": [
+          "closing",
+          "to close",
+          "close"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Mind pede -ing."
+      },
+      {
+        "id": "gr.b2.gerund-infinitive.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "We plan ___ the new office in May.",
+        "options": [
+          "to open",
+          "opening",
+          "open"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Plan pede to + verbo."
+      },
+      {
+        "id": "gr.b2.gerund-infinitive.q3",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "I look forward to ___ (hear) from you.",
+        "answers": [
+          "hearing"
+        ],
+        "hintPt": "ouvir (depois de to preposição)",
+        "feedbackPt": "Look forward to + -ing."
+      }
+    ]
+  },
+  {
+    "id": "gr.b2.would-rather-had-better",
+    "cefr": "B2",
+    "order": 6,
+    "titleEn": "Would rather / Had better",
+    "titlePt": "Preferências e conselhos fortes (I'd rather, you'd better)",
+    "explanationPt": "I'd rather + verbo = eu prefiro. You'd better + verbo = é melhor você… (conselho forte, com aviso). Os dois usam verbo sem to.",
+    "formula": [
+      {
+        "form": "rather",
+        "pattern": "I'd rather + verbo (than + verbo)",
+        "labelPt": "Preferência"
+      },
+      {
+        "form": "better",
+        "pattern": "You'd better (not) + verbo",
+        "labelPt": "Conselho forte"
+      }
+    ],
+    "examples": [
+      {
+        "form": "rather",
+        "en": "I'd rather stay in tonight.",
+        "pt": "Prefiro ficar em casa hoje à noite.",
+        "labelPt": "Preferência"
+      },
+      {
+        "form": "rather",
+        "en": "I'd rather call than send an email.",
+        "pt": "Prefiro ligar a mandar e-mail.",
+        "labelPt": "Preferência"
+      },
+      {
+        "form": "better",
+        "en": "You'd better leave now, or you'll miss the flight.",
+        "pt": "É melhor você sair agora, senão vai perder o voo.",
+        "labelPt": "Conselho"
+      }
+    ],
+    "comparisonPt": "\"Had better\" não fala do passado, apesar do \"had\": é um conselho para agora. Soa mais forte que \"should\".",
+    "commonMistakes": [
+      {
+        "wrong": "I'd rather to walk.",
+        "right": "I'd rather walk.",
+        "whyPt": "Sem to."
+      },
+      {
+        "wrong": "You had better to check.",
+        "right": "You'd better check.",
+        "whyPt": "Sem to."
+      }
+    ],
+    "cheatSheetPt": [
+      "I'd rather = eu prefiro",
+      "I'd rather not = prefiro não",
+      "You'd better = é melhor você",
+      "You'd better not = é melhor não",
+      "verbo sem to nos dois"
+    ],
+    "exercises": [
+      {
+        "id": "gr.b2.would-rather-had-better.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "I'd rather ___ by train.",
+        "options": [
+          "go",
+          "to go",
+          "going"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Rather + verbo base."
+      },
+      {
+        "id": "gr.b2.would-rather-had-better.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "You'd better ___ late again.",
+        "options": [
+          "not be",
+          "don't be",
+          "not to be"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Negativa: better not."
+      },
+      {
+        "id": "gr.b2.would-rather-had-better.q3",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "It's going to rain. You'd ___ take an umbrella.",
+        "answers": [
+          "better"
+        ],
+        "hintPt": "melhor",
+        "feedbackPt": "You'd better."
+      }
+    ]
+  },
+  {
+    "id": "gr.b2.relative-clauses",
+    "cefr": "B2",
+    "order": 7,
+    "titleEn": "Relative Clauses",
+    "titlePt": "Orações relativas (who, which, that, whose)",
+    "explanationPt": "Orações relativas dão mais informação sobre uma pessoa ou coisa. Who para pessoas, which para coisas, that para os dois (informal), whose para posse.",
+    "formula": [
+      {
+        "form": "defining",
+        "pattern": "substantivo + who/which/that + oração",
+        "labelPt": "Essencial (sem vírgula)"
+      },
+      {
+        "form": "non-defining",
+        "pattern": "substantivo, + who/which + oração, ...",
+        "labelPt": "Extra (com vírgulas)"
+      },
+      {
+        "form": "whose",
+        "pattern": "substantivo + whose + substantivo",
+        "labelPt": "Posse"
+      }
+    ],
+    "examples": [
+      {
+        "form": "defining",
+        "en": "The client who called this morning wants a refund.",
+        "pt": "O cliente que ligou hoje de manhã quer reembolso.",
+        "labelPt": "Essencial"
+      },
+      {
+        "form": "non-defining",
+        "en": "Our CEO, who joined last year, loves data.",
+        "pt": "O nosso CEO, que entrou ano passado, adora dados.",
+        "labelPt": "Extra"
+      },
+      {
+        "form": "whose",
+        "en": "That's the supplier whose prices went up.",
+        "pt": "Esse é o fornecedor cujos preços subiram.",
+        "labelPt": "Posse"
+      }
+    ],
+    "comparisonPt": "Em português \"que\" serve para tudo. Em inglês, com vírgulas (informação extra) não se usa that: \"Our CEO, who...\", nunca \"Our CEO, that...\".",
+    "commonMistakes": [
+      {
+        "wrong": "The report, that I sent, is wrong.",
+        "right": "The report, which I sent, is wrong.",
+        "whyPt": "Com vírgulas: which, não that."
+      },
+      {
+        "wrong": "The man which called is my boss.",
+        "right": "The man who called is my boss.",
+        "whyPt": "Pessoa: who."
+      }
+    ],
+    "cheatSheetPt": [
+      "who = pessoas",
+      "which = coisas",
+      "whose = cujo",
+      "sem vírgula pode usar that"
+    ],
+    "exercises": [
+      {
+        "id": "gr.b2.relative-clauses.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "The analyst ___ built this model is brilliant.",
+        "options": [
+          "who",
+          "which",
+          "whose"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Pessoa: who."
+      },
+      {
+        "id": "gr.b2.relative-clauses.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "This is the product ___ sales doubled.",
+        "options": [
+          "whose",
+          "which",
+          "who"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Posse (as vendas do produto): whose."
+      },
+      {
+        "id": "gr.b2.relative-clauses.q3",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "Our office in Austin, ___ opened in 2020, is growing fast.",
+        "answers": [
+          "which"
+        ],
+        "hintPt": "que (coisa, com vírgula)",
+        "feedbackPt": "Informação extra sobre coisa: which."
+      }
+    ]
+  },
+  {
+    "id": "gr.b2.passive-voice",
+    "cefr": "B2",
+    "order": 8,
+    "titleEn": "Passive Voice in Reports",
+    "titlePt": "Voz passiva em relatórios",
+    "explanationPt": "A voz passiva coloca o foco no resultado, não em quem fez. É muito usada em relatórios, e-mails formais e atas: \"The budget was approved\". Forma: to be no tempo certo + particípio.",
+    "formula": [
+      {
+        "form": "affirmative",
+        "pattern": "Objeto + to be + particípio (+ by quem fez)"
+      },
+      {
+        "form": "negative",
+        "pattern": "Objeto + to be + not + particípio"
+      },
+      {
+        "form": "interrogative",
+        "pattern": "To be + objeto + particípio?"
+      }
+    ],
+    "examples": [
+      {
+        "form": "affirmative",
+        "en": "The new budget was approved by the board.",
+        "pt": "O novo orçamento foi aprovado pela diretoria."
+      },
+      {
+        "form": "negative",
+        "en": "The invoices haven't been paid yet.",
+        "pt": "As notas ainda não foram pagas."
+      },
+      {
+        "form": "interrogative",
+        "en": "Will the results be shared with the whole team?",
+        "pt": "Os resultados serão compartilhados com toda a equipe?"
+      }
+    ],
+    "comparisonPt": "O português usa muito o \"se\" (\"aprovou-se o orçamento\") ou a terceira pessoa do plural (\"aprovaram o orçamento\"). Em inglês corporativo, a voz passiva cumpre esse papel.",
+    "commonMistakes": [
+      {
+        "wrong": "The report was send yesterday.",
+        "right": "The report was sent yesterday.",
+        "whyPt": "Na passiva, use o particípio (sent)."
+      },
+      {
+        "wrong": "Was approved the budget?",
+        "right": "Was the budget approved?",
+        "whyPt": "Na pergunta, o objeto vem logo depois de was/is."
+      }
+    ],
+    "cheatSheetPt": [
+      "to be + particípio",
+      "was/were (passado) · has been (até agora) · will be (futuro)",
+      "by + quem fez, só se importar"
+    ],
+    "exercises": [
+      {
+        "id": "gr.b2.pass.q1",
+        "type": "fillBlank",
+        "promptPt": "Complete na voz passiva",
+        "promptEn": "The contract ___ (sign) last Friday.",
+        "answers": [
+          "was signed"
+        ],
+        "hintPt": "foi assinado",
+        "feedbackPt": "Passado + passiva: was signed."
+      },
+      {
+        "id": "gr.b2.pass.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a frase correta",
+        "promptEn": "",
+        "options": [
+          "The samples have been tested.",
+          "The samples have been test.",
+          "The samples has tested."
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "have been + particípio (tested)."
+      },
+      {
+        "id": "gr.b2.pass.q3",
+        "type": "reorder",
+        "promptPt": "Monte a frase: \"Os resultados serão apresentados na segunda.\"",
+        "promptEn": "",
+        "answer": "The results will be presented on Monday.",
+        "feedbackPt": "will be + particípio."
+      }
+    ]
+  },
+  {
+    "id": "gr.b2.third-conditional",
+    "cefr": "B2",
+    "order": 9,
+    "titleEn": "Third Conditional",
+    "titlePt": "Condicional do passado (third conditional)",
+    "explanationPt": "O third conditional imagina um passado diferente e o resultado que teria acontecido. Ótimo para falar de lições aprendidas.",
+    "formula": [
+      {
+        "form": "affirmative",
+        "pattern": "If + had + particípio, would have + particípio"
+      },
+      {
+        "form": "negative",
+        "pattern": "If + hadn't + particípio, wouldn't have + particípio"
+      },
+      {
+        "form": "interrogative",
+        "pattern": "Would + sujeito + have + particípio + if...?"
+      }
+    ],
+    "examples": [
+      {
+        "form": "affirmative",
+        "en": "If we had tested it, we would have found the bug.",
+        "pt": "Se tivéssemos testado, teríamos achado o erro."
+      },
+      {
+        "form": "negative",
+        "en": "If she hadn't called, I wouldn't have known.",
+        "pt": "Se ela não tivesse ligado, eu não teria sabido."
+      },
+      {
+        "form": "interrogative",
+        "en": "Would you have accepted if they had offered more?",
+        "pt": "Você teria aceitado se eles tivessem oferecido mais?"
+      }
+    ],
+    "comparisonPt": "Equivale ao nosso \"se tivesse... teria...\". Na fala, would have vira \"would've\" (UD-ov).",
+    "commonMistakes": [
+      {
+        "wrong": "If I would have known, I would have helped.",
+        "right": "If I had known, I would have helped.",
+        "whyPt": "Depois de if: had + particípio, nunca would have."
+      },
+      {
+        "wrong": "If we had left earlier, we would arrive on time.",
+        "right": "If we had left earlier, we would have arrived on time.",
+        "whyPt": "O resultado no passado pede would have + particípio."
+      }
+    ],
+    "cheatSheetPt": [
+      "if + had + particípio",
+      "would have + particípio",
+      "would've (fala)"
+    ],
+    "exercises": [
+      {
+        "id": "gr.b2.third-conditional.q1",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "If I ___ (know) about the meeting, I would have joined.",
+        "answers": [
+          "had known",
+          "'d known"
+        ],
+        "hintPt": "tivesse sabido",
+        "feedbackPt": "Depois de if: had + particípio."
+      },
+      {
+        "id": "gr.b2.third-conditional.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "If they had asked, we ___ them.",
+        "options": [
+          "would have helped",
+          "would help",
+          "had helped"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Resultado no passado: would have + particípio."
+      },
+      {
+        "id": "gr.b2.third-conditional.q3",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a frase correta",
+        "promptEn": "",
+        "options": [
+          "If we hadn't rushed, we would have avoided the error.",
+          "If we wouldn't rush, we avoided the error.",
+          "If we didn't rush, we would avoid the error yesterday."
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Estrutura completa do third conditional."
+      }
+    ]
+  },
+  {
+    "id": "gr.b2.modal-perfects",
+    "cefr": "B2",
+    "order": 10,
+    "titleEn": "Should Have, Could Have, Would Have",
+    "titlePt": "Críticas e hipóteses do passado (should have...)",
+    "explanationPt": "Should have + particípio critica ou lamenta o passado (\"deveria ter\"). Could have mostra uma possibilidade que não aconteceu. Would have mostra o que teria acontecido.",
+    "formula": [
+      {
+        "form": "should",
+        "pattern": "should have + particípio",
+        "labelPt": "Deveria ter"
+      },
+      {
+        "form": "could",
+        "pattern": "could have + particípio",
+        "labelPt": "Poderia ter"
+      },
+      {
+        "form": "would",
+        "pattern": "would have + particípio",
+        "labelPt": "Teria"
+      }
+    ],
+    "examples": [
+      {
+        "form": "should",
+        "en": "We should have tested it earlier.",
+        "pt": "Deveríamos ter testado antes.",
+        "labelPt": "Should"
+      },
+      {
+        "form": "could",
+        "en": "You could have called me.",
+        "pt": "Você poderia ter me ligado.",
+        "labelPt": "Could"
+      },
+      {
+        "form": "would",
+        "en": "I would have helped, but nobody asked.",
+        "pt": "Eu teria ajudado, mas ninguém pediu.",
+        "labelPt": "Would"
+      }
+    ],
+    "comparisonPt": "Na fala americana: should've (CHÚ-dov), could've, would've. Nunca escreva \"should of\".",
+    "commonMistakes": [
+      {
+        "wrong": "We should tested it.",
+        "right": "We should have tested it.",
+        "whyPt": "Passado: should have + particípio."
+      },
+      {
+        "wrong": "You should of told me.",
+        "right": "You should have told me.",
+        "whyPt": "\"Should of\" é erro de escrita."
+      }
+    ],
+    "cheatSheetPt": [
+      "should have = deveria ter",
+      "could have = poderia ter",
+      "would have = teria"
+    ],
+    "exercises": [
+      {
+        "id": "gr.b2.modal-perfects.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "The report had errors. We ___ it more carefully.",
+        "options": [
+          "should have checked",
+          "should check",
+          "should checked"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Crítica do passado: should have + particípio."
+      },
+      {
+        "id": "gr.b2.modal-perfects.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "Why did you take a taxi? I ___ you a ride.",
+        "options": [
+          "could have given",
+          "could give",
+          "can have given"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Possibilidade não usada: could have."
+      },
+      {
+        "id": "gr.b2.modal-perfects.q3",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "I ___ (not / buy) it if I had known the price.",
+        "answers": [
+          "wouldn't have bought",
+          "would not have bought"
+        ],
+        "hintPt": "não teria comprado",
+        "feedbackPt": "Would have + particípio."
+      }
+    ]
+  },
+  {
+    "id": "gr.b2.wish",
+    "cefr": "B2",
+    "order": 11,
+    "titleEn": "Wish and If Only",
+    "titlePt": "Desejos e arrependimentos (wish, if only)",
+    "explanationPt": "Wish + passado fala de um desejo sobre o presente (\"queria que fosse diferente\"). Wish + had + particípio fala de arrependimento sobre o passado.",
+    "formula": [
+      {
+        "form": "present",
+        "pattern": "wish + passado simples",
+        "labelPt": "Desejo sobre o presente"
+      },
+      {
+        "form": "past",
+        "pattern": "wish + had + particípio",
+        "labelPt": "Arrependimento do passado"
+      },
+      {
+        "form": "would",
+        "pattern": "wish + someone + would + verbo",
+        "labelPt": "Irritação ou pedido"
+      }
+    ],
+    "examples": [
+      {
+        "form": "present",
+        "en": "I wish I had more time.",
+        "pt": "Queria ter mais tempo.",
+        "labelPt": "Presente"
+      },
+      {
+        "form": "past",
+        "en": "I wish I hadn't sent that email.",
+        "pt": "Queria não ter mandado aquele e-mail.",
+        "labelPt": "Passado"
+      },
+      {
+        "form": "would",
+        "en": "I wish he would reply faster.",
+        "pt": "Queria que ele respondesse mais rápido.",
+        "labelPt": "Would"
+      }
+    ],
+    "comparisonPt": "Em português usamos o subjuntivo (\"queria que fosse\"). Em inglês, o tempo \"volta\" um passo: presente vira passado; passado vira past perfect.",
+    "commonMistakes": [
+      {
+        "wrong": "I wish I have more time.",
+        "right": "I wish I had more time.",
+        "whyPt": "Desejo sobre o presente: verbo no passado."
+      },
+      {
+        "wrong": "I wish I didn't say that yesterday.",
+        "right": "I wish I hadn't said that yesterday.",
+        "whyPt": "Arrependimento do passado: had + particípio."
+      }
+    ],
+    "cheatSheetPt": [
+      "wish + passado = presente",
+      "wish + had + particípio = passado",
+      "If only = wish mais enfático"
+    ],
+    "exercises": [
+      {
+        "id": "gr.b2.wish.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "I wish I ___ Spanish too.",
+        "options": [
+          "spoke",
+          "speak",
+          "have spoken"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Desejo sobre o presente: passado simples."
+      },
+      {
+        "id": "gr.b2.wish.q2",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "If only we ___ (leave) earlier! We missed the flight.",
+        "answers": [
+          "had left",
+          "'d left"
+        ],
+        "hintPt": "tivéssemos saído",
+        "feedbackPt": "Arrependimento do passado: had + particípio."
+      },
+      {
+        "id": "gr.b2.wish.q3",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a frase correta",
+        "promptEn": "",
+        "options": [
+          "I wish I had known about it.",
+          "I wish I knew about it yesterday.",
+          "I wish I have known about it."
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Passado: wish + had + particípio."
+      }
+    ]
+  },
+  {
+    "id": "gr.b2.be-used-to",
+    "cefr": "B2",
+    "order": 12,
+    "titleEn": "Used To, Be Used To, Get Used To",
+    "titlePt": "Used to x be used to x get used to",
+    "explanationPt": "Used to + verbo = hábito do passado. Be used to + -ing = estar acostumado. Get used to + -ing = ir se acostumando.",
+    "formula": [
+      {
+        "form": "used",
+        "pattern": "used to + verbo",
+        "labelPt": "Hábito passado"
+      },
+      {
+        "form": "be",
+        "pattern": "be used to + verbo-ing / substantivo",
+        "labelPt": "Estar acostumado"
+      },
+      {
+        "form": "get",
+        "pattern": "get used to + verbo-ing / substantivo",
+        "labelPt": "Acostumar-se"
+      }
+    ],
+    "examples": [
+      {
+        "form": "used",
+        "en": "I used to live in Curitiba.",
+        "pt": "Eu morava em Curitiba.",
+        "labelPt": "Used to"
+      },
+      {
+        "form": "be",
+        "en": "I'm used to working with tight deadlines.",
+        "pt": "Estou acostumado a trabalhar com prazos apertados.",
+        "labelPt": "Be used to"
+      },
+      {
+        "form": "get",
+        "en": "You'll get used to the cold.",
+        "pt": "Você vai se acostumar com o frio.",
+        "labelPt": "Get used to"
+      }
+    ],
+    "comparisonPt": "O to de be/get used to é preposição: por isso vem -ing. \"I'm used to work\" está errado; o certo é \"I'm used to working\".",
+    "commonMistakes": [
+      {
+        "wrong": "I'm used to wake up early.",
+        "right": "I'm used to waking up early.",
+        "whyPt": "Be used to + -ing."
+      },
+      {
+        "wrong": "I used to working there.",
+        "right": "I used to work there.",
+        "whyPt": "Hábito passado: used to + verbo base."
+      }
+    ],
+    "cheatSheetPt": [
+      "used to + verbo (passado)",
+      "be used to + -ing (acostumado)",
+      "get used to + -ing (acostumar-se)"
+    ],
+    "exercises": [
+      {
+        "id": "gr.b2.be-used-to.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "She's used to ___ presentations in English.",
+        "options": [
+          "giving",
+          "give",
+          "gave"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Be used to + -ing."
+      },
+      {
+        "id": "gr.b2.be-used-to.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "It took me a month to get used to ___ on the right.",
+        "options": [
+          "driving",
+          "drive",
+          "drove"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Get used to + -ing."
+      },
+      {
+        "id": "gr.b2.be-used-to.q3",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "We ___ (use) paper forms, but now everything is digital.",
+        "answers": [
+          "used to use"
+        ],
+        "hintPt": "usávamos",
+        "feedbackPt": "Hábito passado: used to + verbo base."
+      }
+    ]
+  },
+  {
+    "id": "gr.b2.future-perfect",
+    "cefr": "B2",
+    "order": 13,
+    "titleEn": "Future Continuous and Future Perfect",
+    "titlePt": "Futuro contínuo e futuro perfeito",
+    "explanationPt": "Future continuous (will be + -ing) fala de algo em andamento num momento do futuro. Future perfect (will have + particípio) fala de algo que já estará concluído até um ponto do futuro.",
+    "formula": [
+      {
+        "form": "continuous",
+        "pattern": "will be + verbo-ing",
+        "labelPt": "Em andamento no futuro"
+      },
+      {
+        "form": "perfect",
+        "pattern": "will have + particípio",
+        "labelPt": "Concluído até um ponto"
+      },
+      {
+        "form": "by",
+        "pattern": "by + data/hora",
+        "labelPt": "Marcador comum"
+      }
+    ],
+    "examples": [
+      {
+        "form": "continuous",
+        "en": "This time tomorrow, I'll be flying to Miami.",
+        "pt": "Amanhã a esta hora, estarei voando para Miami.",
+        "labelPt": "Contínuo"
+      },
+      {
+        "form": "perfect",
+        "en": "By June, we'll have finished the project.",
+        "pt": "Até junho, teremos terminado o projeto.",
+        "labelPt": "Perfeito"
+      },
+      {
+        "form": "by",
+        "en": "She'll have left by the time you arrive.",
+        "pt": "Ela já terá saído quando você chegar.",
+        "labelPt": "By"
+      }
+    ],
+    "comparisonPt": "É o nosso \"estarei fazendo\" e \"terei feito\". Em reuniões: \"By Friday, we'll have delivered the first batch.\"",
+    "commonMistakes": [
+      {
+        "wrong": "By June, we will finish the project.",
+        "right": "By June, we'll have finished the project.",
+        "whyPt": "Concluído até um ponto: will have + particípio."
+      },
+      {
+        "wrong": "At ten, I will work.",
+        "right": "At ten, I'll be working.",
+        "whyPt": "Em andamento: will be + -ing."
+      }
+    ],
+    "cheatSheetPt": [
+      "will be + -ing = estarei fazendo",
+      "will have + particípio = terei feito",
+      "by = até"
+    ],
+    "exercises": [
+      {
+        "id": "gr.b2.future-perfect.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "By the end of the year, we ___ two new plants.",
+        "options": [
+          "will have opened",
+          "will open",
+          "are opening"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "By + concluído: will have + particípio."
+      },
+      {
+        "id": "gr.b2.future-perfect.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "Don't call at three. I ___ a presentation.",
+        "options": [
+          "'ll be giving",
+          "'ll have given",
+          "give"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Em andamento às três: will be + -ing."
+      },
+      {
+        "id": "gr.b2.future-perfect.q3",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "By Friday, I ___ (send) all the samples.",
+        "answers": [
+          "will have sent",
+          "'ll have sent"
+        ],
+        "hintPt": "terei enviado",
+        "feedbackPt": "Will have + particípio."
+      }
+    ]
+  },
+  {
+    "id": "gr.b2.causative",
+    "cefr": "B2",
+    "order": 14,
+    "titleEn": "Causative Have and Get",
+    "titlePt": "Mandar fazer (have / get something done)",
+    "explanationPt": "Usamos have/get + objeto + particípio quando outra pessoa faz o serviço para nós: \"Vou mandar revisar o carro\".",
+    "formula": [
+      {
+        "form": "have",
+        "pattern": "have + objeto + particípio",
+        "labelPt": "Have (mais formal)"
+      },
+      {
+        "form": "get",
+        "pattern": "get + objeto + particípio",
+        "labelPt": "Get (mais informal)"
+      },
+      {
+        "form": "person",
+        "pattern": "have + pessoa + verbo base",
+        "labelPt": "Pedir a alguém"
+      }
+    ],
+    "examples": [
+      {
+        "form": "have",
+        "en": "We had the machine repaired.",
+        "pt": "Mandamos consertar a máquina.",
+        "labelPt": "Have"
+      },
+      {
+        "form": "get",
+        "en": "I need to get my passport renewed.",
+        "pt": "Preciso renovar o meu passaporte.",
+        "labelPt": "Get"
+      },
+      {
+        "form": "person",
+        "en": "I'll have my assistant send you the file.",
+        "pt": "Vou pedir para a minha assistente te mandar o arquivo.",
+        "labelPt": "Pessoa"
+      }
+    ],
+    "comparisonPt": "Em português dizemos \"cortei o cabelo\" mesmo quando foi o cabeleireiro. Em inglês o natural é \"I had my hair cut\".",
+    "commonMistakes": [
+      {
+        "wrong": "I cut my hair yesterday. (no salão)",
+        "right": "I had my hair cut yesterday.",
+        "whyPt": "Outra pessoa fez: have + objeto + particípio."
+      },
+      {
+        "wrong": "We had the samples test.",
+        "right": "We had the samples tested.",
+        "whyPt": "Objeto + particípio."
+      }
+    ],
+    "cheatSheetPt": [
+      "have/get + objeto + particípio",
+      "have + pessoa + verbo base",
+      "had it done = mandou fazer"
+    ],
+    "exercises": [
+      {
+        "id": "gr.b2.causative.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "We need to ___ the equipment calibrated.",
+        "options": [
+          "have",
+          "make",
+          "do"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Have + objeto + particípio."
+      },
+      {
+        "id": "gr.b2.causative.q2",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "I got my car ___ (wash) this morning.",
+        "answers": [
+          "washed"
+        ],
+        "hintPt": "lavado (particípio)",
+        "feedbackPt": "Get + objeto + particípio."
+      },
+      {
+        "id": "gr.b2.causative.q3",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a frase correta",
+        "promptEn": "",
+        "options": [
+          "I'll have IT install the software.",
+          "I'll have IT to install the software.",
+          "I'll have IT installed the software."
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Have + pessoa + verbo base."
+      }
+    ]
+  },
+  {
+    "id": "gr.b2.contrast-linkers",
+    "cefr": "B2",
+    "order": 15,
+    "titleEn": "Although, Despite and However",
+    "titlePt": "Conectores de contraste (although, despite, however)",
+    "explanationPt": "Although e even though vêm antes de uma frase completa. Despite e in spite of vêm antes de substantivo ou -ing. However liga duas frases separadas.",
+    "formula": [
+      {
+        "form": "although",
+        "pattern": "although / even though + sujeito + verbo",
+        "labelPt": "Frase completa"
+      },
+      {
+        "form": "despite",
+        "pattern": "despite / in spite of + substantivo ou -ing",
+        "labelPt": "Substantivo"
+      },
+      {
+        "form": "however",
+        "pattern": "Frase. However, frase.",
+        "labelPt": "Entre frases"
+      }
+    ],
+    "examples": [
+      {
+        "form": "although",
+        "en": "Although the cost was high, we approved it.",
+        "pt": "Embora o custo fosse alto, aprovamos.",
+        "labelPt": "Although"
+      },
+      {
+        "form": "despite",
+        "en": "Despite the high cost, we approved it.",
+        "pt": "Apesar do custo alto, aprovamos.",
+        "labelPt": "Despite"
+      },
+      {
+        "form": "however",
+        "en": "The cost was high. However, we approved it.",
+        "pt": "O custo era alto. No entanto, aprovamos.",
+        "labelPt": "However"
+      }
+    ],
+    "comparisonPt": "Nunca diga \"despite of\": o certo é despite ou in spite of. E however não liga frases com vírgula só; use ponto ou ponto e vírgula antes.",
+    "commonMistakes": [
+      {
+        "wrong": "Despite of the delay, we finished.",
+        "right": "Despite the delay, we finished.",
+        "whyPt": "Despite sem of."
+      },
+      {
+        "wrong": "Although the delay, we finished.",
+        "right": "Although there was a delay, we finished.",
+        "whyPt": "Although pede frase completa."
+      }
+    ],
+    "cheatSheetPt": [
+      "although + frase",
+      "despite + substantivo / -ing",
+      "however entre frases"
+    ],
+    "exercises": [
+      {
+        "id": "gr.b2.contrast-linkers.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "___ the bad weather, the flight left on time.",
+        "options": [
+          "Despite",
+          "Although",
+          "However"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Antes de substantivo: despite."
+      },
+      {
+        "id": "gr.b2.contrast-linkers.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "___ it was late, she stayed to help.",
+        "options": [
+          "Although",
+          "Despite",
+          "In spite of"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Antes de frase completa: although."
+      },
+      {
+        "id": "gr.b2.contrast-linkers.q3",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "Sales were strong. ___, profits fell.",
+        "answers": [
+          "however"
+        ],
+        "hintPt": "no entanto",
+        "feedbackPt": "Entre duas frases: However."
+      }
+    ]
+  },
+  {
+    "id": "gr.b2.articles",
+    "cefr": "B2",
+    "order": 16,
+    "titleEn": "Articles: a, an, the or nothing",
+    "titlePt": "Artigos (a, an, the ou nenhum)",
+    "explanationPt": "A/an apresenta algo pela primeira vez ou indica profissão; the fala de algo específico ou já mencionado. Para generalizar no plural ou com incontáveis, não use artigo: \"People love coffee.\"",
+    "formula": [
+      {
+        "form": "a",
+        "pattern": "a/an + substantivo singular (algo novo ou qualquer um)",
+        "labelPt": "A / An"
+      },
+      {
+        "form": "the",
+        "pattern": "the + substantivo (algo específico)",
+        "labelPt": "The"
+      },
+      {
+        "form": "zero",
+        "pattern": "plural ou incontável em sentido geral, sem artigo",
+        "labelPt": "Sem artigo"
+      }
+    ],
+    "examples": [
+      {
+        "form": "a",
+        "en": "She's an engineer at a food company.",
+        "pt": "Ela é engenheira numa empresa de alimentos.",
+        "labelPt": "A / An"
+      },
+      {
+        "form": "the",
+        "en": "The report you sent was excellent.",
+        "pt": "O relatório que você mandou estava excelente.",
+        "labelPt": "The"
+      },
+      {
+        "form": "zero",
+        "en": "Customers expect quality.",
+        "pt": "Os clientes esperam qualidade.",
+        "labelPt": "Sem artigo"
+      }
+    ],
+    "comparisonPt": "O português usa artigo para generalizar (\"Os clientes esperam qualidade\"); o inglês, não (\"Customers expect quality\"). E profissões levam a/an: \"I am a manager\", não \"I am manager\".",
+    "commonMistakes": [
+      {
+        "wrong": "The life is short.",
+        "right": "Life is short.",
+        "whyPt": "Generalização: sem artigo."
+      },
+      {
+        "wrong": "He is engineer.",
+        "right": "He is an engineer.",
+        "whyPt": "Profissão: a/an."
+      }
+    ],
+    "cheatSheetPt": [
+      "a + som de consoante",
+      "an + som de vogal (an hour)",
+      "the = específico",
+      "generalizar = sem artigo",
+      "profissão = a/an"
+    ],
+    "exercises": [
+      {
+        "id": "gr.b2.articles.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "I'll be there in ___ hour.",
+        "options": [
+          "an",
+          "a",
+          "the"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Hour começa com som de vogal: an."
+      },
+      {
+        "id": "gr.b2.articles.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a frase correta",
+        "promptEn": "",
+        "options": [
+          "Technology changes fast.",
+          "The technology changes fast.",
+          "A technology changes fast."
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Generalização: sem artigo."
+      },
+      {
+        "id": "gr.b2.articles.q3",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "Could you close ___ door, please?",
+        "answers": [
+          "the"
+        ],
+        "hintPt": "a porta (esta)",
+        "feedbackPt": "Porta específica: the."
+      }
+    ]
+  },
+  {
+    "id": "gr.b2.reductions",
+    "cefr": "B2",
+    "titleEn": "Spoken contractions and reductions",
+    "titlePt": "Contrações e reduções da fala (gonna, wanna, gotta)",
+    "explanationPt": "Na fala americana, palavras curtas se juntam: going to vira gonna, want to vira wanna, have got to vira gotta, should have vira should've. Você precisa reconhecer isso ao ouvir. Ao falar, use com naturalidade em conversas; na escrita formal, use a forma completa.",
+    "formula": [
+      {
+        "form": "gonna",
+        "pattern": "gonna = going to + verbo (futuro)",
+        "labelPt": "Gonna"
+      },
+      {
+        "form": "wanna",
+        "pattern": "wanna = want to + verbo",
+        "labelPt": "Wanna"
+      },
+      {
+        "form": "gotta",
+        "pattern": "gotta = have got to + verbo (obrigação)",
+        "labelPt": "Gotta"
+      }
+    ],
+    "examples": [
+      {
+        "form": "gonna",
+        "en": "I'm gonna call you later.",
+        "pt": "Vou te ligar mais tarde.",
+        "labelPt": "Gonna"
+      },
+      {
+        "form": "wanna",
+        "en": "Do you wanna grab lunch?",
+        "pt": "Quer almoçar?",
+        "labelPt": "Wanna"
+      },
+      {
+        "form": "gotta",
+        "en": "I gotta go, my boss is calling.",
+        "pt": "Tenho que ir, meu chefe está ligando.",
+        "labelPt": "Gotta"
+      }
+    ],
+    "comparisonPt": "Gonna só substitui going to seguido de verbo. \"I'm going to the office\" (ir a um lugar) nunca vira \"gonna the office\".",
+    "commonMistakes": [
+      {
+        "wrong": "I'm gonna the gym.",
+        "right": "I'm going to the gym.",
+        "whyPt": "Com lugar, não há redução: going to the gym."
+      },
+      {
+        "wrong": "I should of called.",
+        "right": "I should've called.",
+        "whyPt": "Should've soa como \"should of\", mas é should have."
+      }
+    ],
+    "cheatSheetPt": [
+      "gonna = going to (+ verbo)",
+      "wanna = want to",
+      "gotta = have got to (tenho que)",
+      "should've / could've / would've = should / could / would have",
+      "kinda / sorta = kind of / sort of"
+    ],
+    "order": 17,
+    "exercises": [
+      {
+        "id": "gr.b2.reductions.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "I'm ___ the airport now.",
+        "options": [
+          "going to",
+          "gonna",
+          "wanna"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Lugar: going to, sem redução."
+      },
+      {
+        "id": "gr.b2.reductions.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha o significado",
+        "promptEn": "What does \"I gotta go\" mean?",
+        "options": [
+          "I have to go.",
+          "I went there.",
+          "I want to go."
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Gotta = have got to = tenho que."
+      },
+      {
+        "id": "gr.b2.reductions.q3",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "I ___ (should have) told you.",
+        "answers": [
+          "should've",
+          "should have"
+        ],
+        "hintPt": "devia ter",
+        "feedbackPt": "Should've = should have."
+      }
+    ]
+  },
+  {
+    "id": "gr.b2.softeners",
+    "cefr": "B2",
+    "titleEn": "Softening requests and opinions",
+    "titlePt": "Suavizar pedidos e opiniões (I was wondering if...)",
+    "explanationPt": "Em inglês americano, pedidos e negativas muito diretos soam rudes. Para suavizar, use o passado e os modais: I was wondering if you could... (será que você poderia), Would you mind + -ing? (você se importaria de) e I'm afraid... (infelizmente) antes de uma má notícia.",
+    "formula": [
+      {
+        "form": "wondering",
+        "pattern": "I was wondering if + you could + verbo",
+        "labelPt": "Pedido suave"
+      },
+      {
+        "form": "mind",
+        "pattern": "Would you mind + verbo com -ing?",
+        "labelPt": "Would you mind"
+      },
+      {
+        "form": "afraid",
+        "pattern": "I'm afraid + má notícia",
+        "labelPt": "I'm afraid"
+      }
+    ],
+    "examples": [
+      {
+        "form": "wondering",
+        "en": "I was wondering if you could send me the file.",
+        "pt": "Será que você poderia me mandar o arquivo?",
+        "labelPt": "Pedido suave"
+      },
+      {
+        "form": "mind",
+        "en": "Would you mind closing the door?",
+        "pt": "Você se importaria de fechar a porta?",
+        "labelPt": "Would you mind"
+      },
+      {
+        "form": "afraid",
+        "en": "I'm afraid we can't make it on Friday.",
+        "pt": "Infelizmente não vamos conseguir na sexta.",
+        "labelPt": "I'm afraid"
+      }
+    ],
+    "comparisonPt": "A resposta a \"Would you mind...?\" engana: para dizer que sim, que você faz, responda \"Not at all\" ou \"No problem\" (você não se importa).",
+    "commonMistakes": [
+      {
+        "wrong": "Would you mind to help me?",
+        "right": "Would you mind helping me?",
+        "whyPt": "Depois de mind, o verbo vai com -ing."
+      },
+      {
+        "wrong": "I wonder if you can help me.",
+        "right": "I was wondering if you could help me.",
+        "whyPt": "O passado soa mais educado e menos insistente."
+      }
+    ],
+    "cheatSheetPt": [
+      "I was wondering if you could... = será que você poderia...",
+      "Would you mind + -ing? = você se importaria de...?",
+      "Not at all = claro (resposta a would you mind)",
+      "I'm afraid... = infelizmente...",
+      "It might be better to... = talvez seja melhor..."
+    ],
+    "order": 18,
+    "exercises": [
+      {
+        "id": "gr.b2.softeners.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "Would you mind ___ the report?",
+        "options": [
+          "checking",
+          "to check",
+          "check"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Mind + -ing."
+      },
+      {
+        "id": "gr.b2.softeners.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a resposta",
+        "promptEn": "\"Would you mind waiting?\" Resposta para \"sim, eu espero\":",
+        "options": [
+          "Not at all.",
+          "Yes, I do.",
+          "Yes, I mind."
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Not at all = não me importo, claro."
+      },
+      {
+        "id": "gr.b2.softeners.q3",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "I was wondering if you ___ help me.",
+        "answers": [
+          "could"
+        ],
+        "hintPt": "poderia",
+        "feedbackPt": "I was wondering if you could..."
+      }
+    ]
+  },
+  {
+    "id": "gr.c1.discourse-markers",
+    "cefr": "C1",
+    "order": 1,
+    "titleEn": "Spoken Discourse Markers",
+    "titlePt": "Marcadores da fala (actually, anyway, I mean, mind you)",
+    "explanationPt": "Pequenas palavras que organizam a conversa: corrigir (actually), voltar ao assunto (anyway), explicar melhor (I mean), ressalvar (mind you). Fazem você soar fluente.",
+    "formula": [
+      {
+        "form": "correct",
+        "pattern": "actually = na verdade (corrige ou surpreende)",
+        "labelPt": "Corrigir"
+      },
+      {
+        "form": "topic",
+        "pattern": "anyway / by the way = enfim / aliás",
+        "labelPt": "Mudar de assunto"
+      },
+      {
+        "form": "clarify",
+        "pattern": "I mean / mind you = quer dizer / se bem que",
+        "labelPt": "Explicar"
+      }
+    ],
+    "examples": [
+      {
+        "form": "correct",
+        "en": "Actually, the meeting is at three, not two.",
+        "pt": "Na verdade, a reunião é às três, não às duas.",
+        "labelPt": "Corrigir"
+      },
+      {
+        "form": "topic",
+        "en": "Anyway, let's get back to the budget.",
+        "pt": "Enfim, vamos voltar ao orçamento.",
+        "labelPt": "Voltar ao assunto"
+      },
+      {
+        "form": "clarify",
+        "en": "It's expensive. Mind you, the quality is excellent.",
+        "pt": "É caro. Se bem que a qualidade é excelente.",
+        "labelPt": "Ressalva"
+      }
+    ],
+    "comparisonPt": "Falso amigo: actually NÃO é \"atualmente\" (currently). É \"na verdade\".",
+    "commonMistakes": [
+      {
+        "wrong": "Actually I work at MBRF. (= atualmente)",
+        "right": "Currently, I work at MBRF.",
+        "whyPt": "Atualmente = currently."
+      },
+      {
+        "wrong": "By the way, as I was saying… (voltando ao assunto)",
+        "right": "Anyway, as I was saying…",
+        "whyPt": "Voltar ao assunto: anyway."
+      }
+    ],
+    "cheatSheetPt": [
+      "actually = na verdade",
+      "anyway = enfim, voltando",
+      "by the way = aliás, a propósito",
+      "I mean = quer dizer",
+      "mind you = se bem que",
+      "to be honest = sinceramente"
+    ],
+    "exercises": [
+      {
+        "id": "gr.c1.discourse-markers.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "___, I've never been to Paris. (correção)",
+        "options": [
+          "Actually",
+          "Currently",
+          "Anyway"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Na verdade = actually."
+      },
+      {
+        "id": "gr.c1.discourse-markers.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "Sorry for the interruption. ___, where was I?",
+        "options": [
+          "Anyway",
+          "Actually",
+          "Mind you"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Voltar ao assunto: anyway."
+      },
+      {
+        "id": "gr.c1.discourse-markers.q3",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "By the ___, did you get my email?",
+        "answers": [
+          "way"
+        ],
+        "hintPt": "aliás",
+        "feedbackPt": "By the way = aliás."
+      }
+    ]
+  },
+  {
+    "id": "gr.c1.mixed-conditionals",
+    "cefr": "C1",
+    "order": 2,
+    "titleEn": "Mixed Conditionals",
+    "titlePt": "Condicionais mistas",
+    "explanationPt": "Misturam tempos: uma condição no passado com resultado no presente, ou uma característica do presente explicando algo do passado.",
+    "formula": [
+      {
+        "form": "past-present",
+        "pattern": "If + had + particípio, would + verbo (agora)",
+        "labelPt": "Passado → presente"
+      },
+      {
+        "form": "present-past",
+        "pattern": "If + passado, would have + particípio",
+        "labelPt": "Presente → passado"
+      },
+      {
+        "form": "tip",
+        "pattern": "Olhe o tempo de cada metade da frase",
+        "labelPt": "Dica"
+      }
+    ],
+    "examples": [
+      {
+        "form": "past-present",
+        "en": "If I had taken that job, I would live in Chicago now.",
+        "pt": "Se eu tivesse aceitado aquele emprego, moraria em Chicago hoje.",
+        "labelPt": "Passado → presente"
+      },
+      {
+        "form": "present-past",
+        "en": "If she weren't so organized, she would have missed the deadline.",
+        "pt": "Se ela não fosse tão organizada, teria perdido o prazo.",
+        "labelPt": "Presente → passado"
+      },
+      {
+        "form": "tip",
+        "en": "If we had hired him, we wouldn't be short-staffed today.",
+        "pt": "Se tivéssemos contratado ele, não estaríamos com falta de gente hoje.",
+        "labelPt": "Exemplo de negócio"
+      }
+    ],
+    "comparisonPt": "Em português misturamos naturalmente (\"se tivesse ido, estaria lá\"). Em inglês funciona igual, mas cada metade segue a sua estrutura.",
+    "commonMistakes": [
+      {
+        "wrong": "If I had studied medicine, I would have been a doctor now.",
+        "right": "If I had studied medicine, I would be a doctor now.",
+        "whyPt": "Resultado no presente (now): would + verbo."
+      },
+      {
+        "wrong": "If I wasn't afraid, I would apply yesterday.",
+        "right": "If I weren't afraid, I would have applied yesterday.",
+        "whyPt": "Resultado no passado: would have + particípio."
+      }
+    ],
+    "cheatSheetPt": [
+      "had + particípio → would + verbo (agora)",
+      "passado → would have + particípio",
+      "weren't (formal) / wasn't (fala)"
+    ],
+    "exercises": [
+      {
+        "id": "gr.c1.mixed-conditionals.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "If I had saved more, I ___ a house now.",
+        "options": [
+          "would own",
+          "would have owned",
+          "owned"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Resultado agora (now): would + verbo."
+      },
+      {
+        "id": "gr.c1.mixed-conditionals.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "If he spoke English, he ___ the promotion last year.",
+        "options": [
+          "would have gotten",
+          "would get",
+          "got"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Resultado no passado: would have + particípio."
+      },
+      {
+        "id": "gr.c1.mixed-conditionals.q3",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "If we ___ (not / lose) the client, we'd be fine now.",
+        "answers": [
+          "hadn't lost",
+          "had not lost"
+        ],
+        "hintPt": "não tivéssemos perdido",
+        "feedbackPt": "Condição no passado: had + particípio."
+      }
+    ]
+  },
+  {
+    "id": "gr.c1.cleft-sentences",
+    "cefr": "C1",
+    "order": 3,
+    "titleEn": "Cleft Sentences",
+    "titlePt": "Frases de ênfase (it is... that, what...)",
+    "explanationPt": "Cleft sentences dividem a frase para destacar uma parte: \"O que precisamos é de tempo\". Muito usadas em apresentações e reuniões.",
+    "formula": [
+      {
+        "form": "it",
+        "pattern": "It is/was + parte destacada + that/who + resto",
+        "labelPt": "Com it"
+      },
+      {
+        "form": "what",
+        "pattern": "What + sujeito + verbo + is/was + parte destacada",
+        "labelPt": "Com what"
+      },
+      {
+        "form": "all",
+        "pattern": "All + sujeito + verbo + is/was...",
+        "labelPt": "Com all"
+      }
+    ],
+    "examples": [
+      {
+        "form": "it",
+        "en": "It was the pricing that lost us the deal.",
+        "pt": "Foi o preço que nos fez perder o negócio.",
+        "labelPt": "It"
+      },
+      {
+        "form": "what",
+        "en": "What we need is a clear deadline.",
+        "pt": "O que precisamos é de um prazo claro.",
+        "labelPt": "What"
+      },
+      {
+        "form": "all",
+        "en": "All I'm asking is a little more time.",
+        "pt": "Só estou pedindo um pouco mais de tempo.",
+        "labelPt": "All"
+      }
+    ],
+    "comparisonPt": "É o nosso \"o que... é...\" e \"foi... que...\". Em inglês, depois de What... vem is/was, sem \"that\".",
+    "commonMistakes": [
+      {
+        "wrong": "What we need it is more data.",
+        "right": "What we need is more data.",
+        "whyPt": "Sem it depois de what."
+      },
+      {
+        "wrong": "Was the CEO who decided.",
+        "right": "It was the CEO who decided.",
+        "whyPt": "A estrutura começa com It."
+      }
+    ],
+    "cheatSheetPt": [
+      "It was X that...",
+      "What I need is...",
+      "All I want is..."
+    ],
+    "exercises": [
+      {
+        "id": "gr.c1.cleft-sentences.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "___ we really need is better communication.",
+        "options": [
+          "What",
+          "That",
+          "It"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "What + sujeito + verbo + is."
+      },
+      {
+        "id": "gr.c1.cleft-sentences.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "It was the delay ___ caused the problem.",
+        "options": [
+          "that",
+          "what",
+          "who"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "It was + parte destacada + that."
+      },
+      {
+        "id": "gr.c1.cleft-sentences.q3",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "___ I want is a clear answer.",
+        "answers": [
+          "all",
+          "what"
+        ],
+        "hintPt": "tudo o que / o que",
+        "feedbackPt": "All (ou what) + I want + is."
+      }
+    ]
+  },
+  {
+    "id": "gr.c1.emphatic-do",
+    "cefr": "C1",
+    "order": 4,
+    "titleEn": "Emphatic Do",
+    "titlePt": "Ênfase com do / does / did",
+    "explanationPt": "Em afirmativas, do/does/did antes do verbo dá ênfase ou contraste: \"I do understand your concern\" (eu entendo, sim).",
+    "formula": [
+      {
+        "form": "present",
+        "pattern": "do / does + verbo base",
+        "labelPt": "Presente"
+      },
+      {
+        "form": "past",
+        "pattern": "did + verbo base",
+        "labelPt": "Passado"
+      },
+      {
+        "form": "imperative",
+        "pattern": "Do + verbo (pedido caloroso)",
+        "labelPt": "Imperativo"
+      }
+    ],
+    "examples": [
+      {
+        "form": "present",
+        "en": "I do understand your concern.",
+        "pt": "Eu entendo, sim, a sua preocupação.",
+        "labelPt": "Presente"
+      },
+      {
+        "form": "past",
+        "en": "We did send the invoice last week.",
+        "pt": "Nós mandamos, sim, a fatura na semana passada.",
+        "labelPt": "Passado"
+      },
+      {
+        "form": "imperative",
+        "en": "Do let me know if you need anything.",
+        "pt": "Não deixe de me avisar se precisar de algo.",
+        "labelPt": "Imperativo"
+      }
+    ],
+    "comparisonPt": "Equivale ao nosso \"sim\" de ênfase (\"eu entendo, sim\"). Na fala, o do é pronunciado com mais força.",
+    "commonMistakes": [
+      {
+        "wrong": "She does likes the idea.",
+        "right": "She does like the idea.",
+        "whyPt": "Depois de does: verbo base."
+      },
+      {
+        "wrong": "We did sent it.",
+        "right": "We did send it.",
+        "whyPt": "Depois de did: verbo base."
+      }
+    ],
+    "cheatSheetPt": [
+      "do/does/did + verbo base",
+      "contraste ou ênfase",
+      "Do let me know (caloroso)"
+    ],
+    "exercises": [
+      {
+        "id": "gr.c1.emphatic-do.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "You think I forgot, but I ___ call him.",
+        "options": [
+          "did",
+          "do",
+          "does"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Passado com ênfase: did + verbo base."
+      },
+      {
+        "id": "gr.c1.emphatic-do.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "She ___ want to help; she is just busy.",
+        "options": [
+          "does",
+          "do",
+          "did"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "She + does + verbo base."
+      },
+      {
+        "id": "gr.c1.emphatic-do.q3",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "___ come and visit us in Austin!",
+        "answers": [
+          "do"
+        ],
+        "hintPt": "venha, sim",
+        "feedbackPt": "Imperativo enfático: Do + verbo."
+      }
+    ]
+  },
+  {
+    "id": "gr.c1.future-in-past",
+    "cefr": "C1",
+    "order": 5,
+    "titleEn": "Future in the Past",
+    "titlePt": "Futuro do passado (was going to, would)",
+    "explanationPt": "Fala de planos ou previsões feitos no passado, muitas vezes que não aconteceram: \"Eu ia te ligar, mas...\".",
+    "formula": [
+      {
+        "form": "going",
+        "pattern": "was/were going to + verbo",
+        "labelPt": "Plano no passado"
+      },
+      {
+        "form": "would",
+        "pattern": "would + verbo",
+        "labelPt": "Previsão no passado"
+      },
+      {
+        "form": "about",
+        "pattern": "was about to + verbo",
+        "labelPt": "Prestes a"
+      }
+    ],
+    "examples": [
+      {
+        "form": "going",
+        "en": "I was going to call you, but I got stuck in a meeting.",
+        "pt": "Eu ia te ligar, mas fiquei preso numa reunião.",
+        "labelPt": "Was going to"
+      },
+      {
+        "form": "would",
+        "en": "We knew the project would take longer.",
+        "pt": "Sabíamos que o projeto ia demorar mais.",
+        "labelPt": "Would"
+      },
+      {
+        "form": "about",
+        "en": "I was about to leave when she arrived.",
+        "pt": "Eu estava prestes a sair quando ela chegou.",
+        "labelPt": "About to"
+      }
+    ],
+    "comparisonPt": "\"Eu ia...\" em português vira \"I was going to...\" — perfeito para explicar mudanças de plano com naturalidade.",
+    "commonMistakes": [
+      {
+        "wrong": "I will call you yesterday, but...",
+        "right": "I was going to call you yesterday, but...",
+        "whyPt": "Plano no passado: was going to."
+      },
+      {
+        "wrong": "She said she will come.",
+        "right": "She said she would come.",
+        "whyPt": "Discurso indireto no passado: would."
+      }
+    ],
+    "cheatSheetPt": [
+      "was going to = ia",
+      "would = iria (previsão)",
+      "was about to = estava prestes a"
+    ],
+    "exercises": [
+      {
+        "id": "gr.c1.future-in-past.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "We ___ launch in May, but the trial failed.",
+        "options": [
+          "were going to",
+          "are going to",
+          "will"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Plano que não aconteceu: were going to."
+      },
+      {
+        "id": "gr.c1.future-in-past.q2",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "I was ___ to send it when the system crashed.",
+        "answers": [
+          "about"
+        ],
+        "hintPt": "prestes a",
+        "feedbackPt": "Was about to = estava prestes a."
+      },
+      {
+        "id": "gr.c1.future-in-past.q3",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a frase correta",
+        "promptEn": "",
+        "options": [
+          "They promised they would deliver on time.",
+          "They promised they will delivered on time.",
+          "They promised they deliver on time yesterday."
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Previsão/promessa no passado: would."
+      }
+    ]
+  },
+  {
+    "id": "gr.c1.vague-language",
+    "cefr": "C1",
+    "titleEn": "Vague language",
+    "titlePt": "Linguagem vaga (kind of, sort of, -ish, or so)",
+    "explanationPt": "Na fala, nativos raramente são exatos. Para aproximar números e horários, suavizar opiniões ou fechar uma lista, use: kind of / sort of (meio, tipo), -ish (lá pelas, meio), or so (mais ou menos), and stuff (e tal) e a bit (um pouco). Soa natural e simpático numa conversa.",
+    "formula": [
+      {
+        "form": "kind",
+        "pattern": "kind of / sort of + adjetivo ou verbo",
+        "labelPt": "Suavizar"
+      },
+      {
+        "form": "approx",
+        "pattern": "número ou hora + -ish / or so",
+        "labelPt": "Aproximar"
+      },
+      {
+        "form": "list",
+        "pattern": "lista + and stuff / and things like that",
+        "labelPt": "Fechar lista"
+      }
+    ],
+    "examples": [
+      {
+        "form": "kind",
+        "en": "I'm kind of tired today.",
+        "pt": "Estou meio cansado hoje.",
+        "labelPt": "Suavizar"
+      },
+      {
+        "form": "approx",
+        "en": "Let's meet at seven-ish.",
+        "pt": "Vamos nos encontrar lá pelas sete.",
+        "labelPt": "Aproximar"
+      },
+      {
+        "form": "approx",
+        "en": "It took an hour or so.",
+        "pt": "Levou uma hora, mais ou menos.",
+        "labelPt": "Aproximar"
+      }
+    ],
+    "comparisonPt": "Em e-mail formal, evite \"and stuff\" e \"-ish\". Numa reunião ou conversa, essas formas deixam a fala natural, sem parecer impreciso.",
+    "commonMistakes": [
+      {
+        "wrong": "I'm kind tired.",
+        "right": "I'm kind of tired.",
+        "whyPt": "A expressão é kind of, com of."
+      },
+      {
+        "wrong": "It costs fifty or so dollars.",
+        "right": "It costs fifty dollars or so.",
+        "whyPt": "Or so vem depois da quantidade completa."
+      }
+    ],
+    "cheatSheetPt": [
+      "kind of / sort of = meio, tipo",
+      "seven-ish = lá pelas sete",
+      "or so = mais ou menos",
+      "and stuff = e tal",
+      "a bit = um pouco",
+      "around / about = cerca de"
+    ],
+    "order": 6,
+    "exercises": [
+      {
+        "id": "gr.c1.vague-language.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "Let's meet at ___.",
+        "options": [
+          "eight-ish",
+          "ish eight",
+          "eight kind of"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "-ish vem depois: eight-ish."
+      },
+      {
+        "id": "gr.c1.vague-language.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha o significado",
+        "promptEn": "\"And stuff\" significa:",
+        "options": [
+          "e tal",
+          "coisas grandes",
+          "material"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "And stuff = e tal."
+      },
+      {
+        "id": "gr.c1.vague-language.q3",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "It's ___ of complicated.",
+        "answers": [
+          "kind",
+          "sort"
+        ],
+        "hintPt": "meio",
+        "feedbackPt": "Kind of / sort of = meio."
+      }
+    ]
+  },
+  {
+    "id": "gr.c2.hedging",
+    "cefr": "C2",
+    "order": 1,
+    "titleEn": "Hedging and Softening",
+    "titlePt": "Linguagem com ressalvas (hedging)",
+    "explanationPt": "Hedging é suavizar afirmações para soar preciso e diplomático: \"parece que\", \"tende a\", \"é provável que\". Essencial em relatórios, e-mails executivos e negociações.",
+    "formula": [
+      {
+        "form": "verbs",
+        "pattern": "seem / appear / tend / suggest + to + verbo",
+        "labelPt": "Verbos"
+      },
+      {
+        "form": "modals",
+        "pattern": "may / might / could + verbo",
+        "labelPt": "Modais"
+      },
+      {
+        "form": "phrases",
+        "pattern": "It is likely that... / To some extent... / Arguably...",
+        "labelPt": "Expressões"
+      }
+    ],
+    "examples": [
+      {
+        "form": "verbs",
+        "en": "The new process appears to reduce waste.",
+        "pt": "O processo novo parece reduzir o desperdício.",
+        "labelPt": "Verbo"
+      },
+      {
+        "form": "modals",
+        "en": "This could explain the drop in sales.",
+        "pt": "Isso pode explicar a queda nas vendas.",
+        "labelPt": "Modal"
+      },
+      {
+        "form": "phrases",
+        "en": "It is likely that prices will rise.",
+        "pt": "É provável que os preços subam.",
+        "labelPt": "Expressão"
+      }
+    ],
+    "comparisonPt": "Em inglês executivo, afirmações absolutas (\"This will fix everything\") soam ingênuas. Hedging mostra rigor, não insegurança.",
+    "commonMistakes": [
+      {
+        "wrong": "This proves that customers hate the change.",
+        "right": "This suggests that customers may dislike the change.",
+        "whyPt": "Dado isolado não \"prova\": use suggest."
+      },
+      {
+        "wrong": "It seems to be maybe possibly true.",
+        "right": "It seems to be true.",
+        "whyPt": "Uma ressalva basta; exagerar soa inseguro."
+      }
+    ],
+    "cheatSheetPt": [
+      "seem to / appear to / tend to",
+      "may / might / could",
+      "It is likely that... / arguably"
+    ],
+    "exercises": [
+      {
+        "id": "gr.c2.hedging.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "The data ___ that demand is slowing down.",
+        "options": [
+          "suggest",
+          "prove",
+          "are proving"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Hedging: suggest em vez de prove."
+      },
+      {
+        "id": "gr.c2.hedging.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "Customers ___ prefer shorter contracts.",
+        "options": [
+          "tend to",
+          "always",
+          "must"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Tend to = tendem a (generalização cuidadosa)."
+      },
+      {
+        "id": "gr.c2.hedging.q3",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "It is ___ that the merger will be approved.",
+        "answers": [
+          "likely"
+        ],
+        "hintPt": "provável",
+        "feedbackPt": "It is likely that... = é provável que..."
+      }
+    ]
+  },
+  {
+    "id": "gr.c2.ellipsis",
+    "cefr": "C2",
+    "order": 2,
+    "titleEn": "Ellipsis and Substitution",
+    "titlePt": "Omissão e substituição (so, do, one)",
+    "explanationPt": "Falantes nativos evitam repetir palavras: usam so, not, do, one e auxiliares para substituir o que já foi dito. É o que deixa a fala fluida.",
+    "formula": [
+      {
+        "form": "so-not",
+        "pattern": "I think so / I hope not / I'm afraid so",
+        "labelPt": "So e not"
+      },
+      {
+        "form": "aux",
+        "pattern": "Sujeito + auxiliar (I have, she did, we will)",
+        "labelPt": "Auxiliares"
+      },
+      {
+        "form": "one",
+        "pattern": "one / ones no lugar de um substantivo",
+        "labelPt": "One e ones"
+      }
+    ],
+    "examples": [
+      {
+        "form": "so-not",
+        "en": "\"Will the deal close this week?\" \"I hope so.\"",
+        "pt": "\"O negócio fecha esta semana?\" \"Espero que sim.\"",
+        "labelPt": "So"
+      },
+      {
+        "form": "aux",
+        "en": "\"Have you sent the report?\" \"I have.\"",
+        "pt": "\"Você mandou o relatório?\" \"Mandei.\"",
+        "labelPt": "Auxiliar"
+      },
+      {
+        "form": "one",
+        "en": "This laptop is slow. I need a faster one.",
+        "pt": "Este notebook é lento. Preciso de um mais rápido.",
+        "labelPt": "One"
+      }
+    ],
+    "comparisonPt": "Em português repetimos o verbo (\"Mandei\"). Em inglês, responder só \"Yes, I sent the report\" é correto, mas \"I have\" soa muito mais natural.",
+    "commonMistakes": [
+      {
+        "wrong": "\"Is it ready?\" \"I think yes.\"",
+        "right": "\"Is it ready?\" \"I think so.\"",
+        "whyPt": "Depois de think, hope, guess: so."
+      },
+      {
+        "wrong": "\"Is he coming?\" \"I hope no.\"",
+        "right": "\"Is he coming?\" \"I hope not.\"",
+        "whyPt": "Na negativa: not."
+      }
+    ],
+    "cheatSheetPt": [
+      "I think so / I don't think so",
+      "I hope so / I hope not",
+      "Repita só o auxiliar: I have, she did"
+    ],
+    "exercises": [
+      {
+        "id": "gr.c2.ellipsis.q1",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "\"Will it rain tomorrow?\" \"I'm afraid ___.\"",
+        "options": [
+          "so",
+          "yes",
+          "it"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "I'm afraid so = receio que sim."
+      },
+      {
+        "id": "gr.c2.ellipsis.q2",
+        "type": "multipleChoice",
+        "promptPt": "Escolha a forma correta",
+        "promptEn": "These shoes are too small. Do you have bigger ___?",
+        "options": [
+          "ones",
+          "one",
+          "them"
+        ],
+        "correctIndex": 0,
+        "feedbackPt": "Plural: ones."
+      },
+      {
+        "id": "gr.c2.ellipsis.q3",
+        "type": "fillBlank",
+        "promptPt": "Complete a frase",
+        "promptEn": "\"Did you call the client?\" \"Yes, I ___.\"",
+        "answers": [
+          "did"
+        ],
+        "hintPt": "liguei (auxiliar)",
+        "feedbackPt": "Resposta curta: repita o auxiliar."
+      }
+    ]
+  }
+]

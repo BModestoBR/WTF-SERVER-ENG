@@ -1,0 +1,1008 @@
+{
+  "grammar": [
+    {
+      "id": "pl.g.01",
+      "difficulty": 1,
+      "type": "multipleChoice",
+      "promptPt": "Escolha a opção correta",
+      "promptEn": "She ___ a doctor.",
+      "options": [
+        "is",
+        "are",
+        "am"
+      ],
+      "correctIndex": 0,
+      "topic": "gr.a1.verb-to-be"
+    },
+    {
+      "id": "pl.g.02",
+      "difficulty": 1,
+      "type": "multipleChoice",
+      "promptPt": "Escolha a opção correta",
+      "promptEn": "___ you like coffee?",
+      "options": [
+        "Do",
+        "Does",
+        "Are"
+      ],
+      "correctIndex": 0,
+      "topic": "gr.a1.present-simple"
+    },
+    {
+      "id": "pl.g.03",
+      "difficulty": 1,
+      "type": "multipleChoice",
+      "promptPt": "Escolha a opção correta",
+      "promptEn": "There ___ two meetings today.",
+      "options": [
+        "are",
+        "is",
+        "be"
+      ],
+      "correctIndex": 0,
+      "topic": "gr.a1.there-is-are"
+    },
+    {
+      "id": "pl.g.04",
+      "difficulty": 2,
+      "type": "multipleChoice",
+      "promptPt": "Escolha a opção correta",
+      "promptEn": "I ___ to the office yesterday.",
+      "options": [
+        "went",
+        "go",
+        "have gone"
+      ],
+      "correctIndex": 0,
+      "topic": "gr.a2.simple-past"
+    },
+    {
+      "id": "pl.g.05",
+      "difficulty": 2,
+      "type": "multipleChoice",
+      "promptPt": "Escolha a opção correta",
+      "promptEn": "Right now, they ___ the presentation.",
+      "options": [
+        "are preparing",
+        "prepare",
+        "prepared"
+      ],
+      "correctIndex": 0,
+      "topic": "gr.a2.present-continuous"
+    },
+    {
+      "id": "pl.g.06",
+      "difficulty": 2,
+      "type": "multipleChoice",
+      "promptPt": "Escolha a opção correta",
+      "promptEn": "This report is ___ than the last one.",
+      "options": [
+        "shorter",
+        "more short",
+        "shortest"
+      ],
+      "correctIndex": 0,
+      "topic": "gr.a2.comparatives"
+    },
+    {
+      "id": "pl.g.07",
+      "difficulty": 3,
+      "type": "multipleChoice",
+      "promptPt": "Escolha a opção correta",
+      "promptEn": "I ___ here since 2019.",
+      "options": [
+        "have worked",
+        "work",
+        "am working"
+      ],
+      "correctIndex": 0,
+      "topic": "gr.b1.present-perfect"
+    },
+    {
+      "id": "pl.g.08",
+      "difficulty": 3,
+      "type": "multipleChoice",
+      "promptPt": "Escolha a opção correta",
+      "promptEn": "By the time we arrived, the meeting ___.",
+      "options": [
+        "had already started",
+        "already started",
+        "has already started"
+      ],
+      "correctIndex": 0,
+      "topic": "gr.b1.past-perfect"
+    },
+    {
+      "id": "pl.g.09",
+      "difficulty": 3,
+      "type": "multipleChoice",
+      "promptPt": "Escolha a opção correta",
+      "promptEn": "If it rains tomorrow, we ___ the event.",
+      "options": [
+        "will cancel",
+        "would cancel",
+        "cancel"
+      ],
+      "correctIndex": 0,
+      "topic": "gr.b1.first-conditional"
+    },
+    {
+      "id": "pl.g.10",
+      "difficulty": 4,
+      "type": "multipleChoice",
+      "promptPt": "Escolha a opção correta",
+      "promptEn": "If I ___ more time, I would take the course.",
+      "options": [
+        "had",
+        "have",
+        "would have"
+      ],
+      "correctIndex": 0,
+      "topic": "gr.b2.second-conditional"
+    },
+    {
+      "id": "pl.g.11",
+      "difficulty": 4,
+      "type": "multipleChoice",
+      "promptPt": "Escolha a opção correta",
+      "promptEn": "The new policy ___ by the board last week.",
+      "options": [
+        "was approved",
+        "approved",
+        "has approved"
+      ],
+      "correctIndex": 0,
+      "topic": "gr.b2.passive-voice"
+    },
+    {
+      "id": "pl.g.12",
+      "difficulty": 4,
+      "type": "multipleChoice",
+      "promptPt": "Escolha a opção correta",
+      "promptEn": "She asked me where ___.",
+      "options": [
+        "I worked",
+        "did I work",
+        "do I work"
+      ],
+      "correctIndex": 0,
+      "topic": "gr.b2.reported-speech"
+    },
+    {
+      "id": "pl.g.13",
+      "difficulty": 5,
+      "type": "multipleChoice",
+      "promptPt": "Escolha a opção correta",
+      "promptEn": "If we had invested earlier, we ___ the market.",
+      "options": [
+        "would have led",
+        "would lead",
+        "had led"
+      ],
+      "correctIndex": 0,
+      "topic": "gr.b2.third-conditional"
+    },
+    {
+      "id": "pl.g.14",
+      "difficulty": 5,
+      "type": "multipleChoice",
+      "promptPt": "Escolha a opção correta",
+      "promptEn": "If I hadn't missed the flight, I ___ in Chicago now.",
+      "options": [
+        "would be",
+        "would have been",
+        "will be"
+      ],
+      "correctIndex": 0,
+      "topic": "gr.c1.mixed-conditionals"
+    },
+    {
+      "id": "pl.g.15",
+      "difficulty": 5,
+      "type": "multipleChoice",
+      "promptPt": "Escolha a opção correta",
+      "promptEn": "I'd rather you ___ the client before Friday.",
+      "options": [
+        "called",
+        "call",
+        "will call"
+      ],
+      "correctIndex": 0,
+      "topic": "gr.b2.would-rather-had-better"
+    },
+    {
+      "id": "pl.g.16",
+      "difficulty": 6,
+      "type": "multipleChoice",
+      "promptPt": "Escolha a opção correta",
+      "promptEn": "If I had known about the delay, I ___ the flight.",
+      "options": [
+        "would have rebooked",
+        "would rebook",
+        "had rebooked"
+      ],
+      "correctIndex": 0,
+      "topic": "gr.b2.third-conditional"
+    },
+    {
+      "id": "pl.g.17",
+      "difficulty": 6,
+      "type": "multipleChoice",
+      "promptPt": "Escolha a opção correta",
+      "promptEn": "___ I need right now is a quick answer.",
+      "options": [
+        "What",
+        "That",
+        "Which"
+      ],
+      "correctIndex": 0,
+      "topic": "gr.c1.cleft-sentences"
+    },
+    {
+      "id": "pl.g.18",
+      "difficulty": 6,
+      "type": "multipleChoice",
+      "promptPt": "Escolha a opção correta",
+      "promptEn": "I ___ call you, but my phone died.",
+      "options": [
+        "was going to",
+        "will",
+        "am going to"
+      ],
+      "correctIndex": 0,
+      "topic": "gr.c1.future-in-past"
+    },
+    {
+      "id": "pl.g.19",
+      "difficulty": 1,
+      "type": "multipleChoice",
+      "promptPt": "Escolha a opção correta",
+      "promptEn": "I ___ from Brazil.",
+      "options": [
+        "am",
+        "is",
+        "are"
+      ],
+      "correctIndex": 0,
+      "topic": "gr.a1.verb-to-be"
+    },
+    {
+      "id": "pl.g.20",
+      "difficulty": 1,
+      "type": "multipleChoice",
+      "promptPt": "Escolha a opção correta",
+      "promptEn": "___ is your name?",
+      "options": [
+        "What",
+        "Who",
+        "Where"
+      ],
+      "correctIndex": 0,
+      "topic": "gr.a1.wh-questions"
+    },
+    {
+      "id": "pl.g.21",
+      "difficulty": 1,
+      "type": "multipleChoice",
+      "promptPt": "Escolha a opção correta",
+      "promptEn": "They ___ live in Chicago.",
+      "options": [
+        "don't",
+        "doesn't",
+        "isn't"
+      ],
+      "correctIndex": 0,
+      "topic": "gr.a1.present-simple"
+    },
+    {
+      "id": "pl.g.22",
+      "difficulty": 1,
+      "type": "multipleChoice",
+      "promptPt": "Escolha a opção correta",
+      "promptEn": "He ___ coffee every morning.",
+      "options": [
+        "drinks",
+        "drink",
+        "drinking"
+      ],
+      "correctIndex": 0,
+      "topic": "gr.a1.present-simple"
+    },
+    {
+      "id": "pl.g.23",
+      "difficulty": 1,
+      "type": "multipleChoice",
+      "promptPt": "Escolha a opção correta",
+      "promptEn": "Can you ___ me, please?",
+      "options": [
+        "help",
+        "helps",
+        "helping"
+      ],
+      "correctIndex": 0,
+      "topic": "gr.a1.can"
+    },
+    {
+      "id": "pl.g.24",
+      "difficulty": 2,
+      "type": "multipleChoice",
+      "promptPt": "Escolha a opção correta",
+      "promptEn": "We ___ to Europe last year.",
+      "options": [
+        "went",
+        "go",
+        "have gone"
+      ],
+      "correctIndex": 0,
+      "topic": "gr.a2.simple-past"
+    },
+    {
+      "id": "pl.g.25",
+      "difficulty": 2,
+      "type": "multipleChoice",
+      "promptPt": "Escolha a opção correta",
+      "promptEn": "I'm ___ to call him tomorrow.",
+      "options": [
+        "going",
+        "go",
+        "will"
+      ],
+      "correctIndex": 0,
+      "topic": "gr.a2.going-to"
+    },
+    {
+      "id": "pl.g.26",
+      "difficulty": 2,
+      "type": "multipleChoice",
+      "promptPt": "Escolha a opção correta",
+      "promptEn": "How ___ water do you drink a day?",
+      "options": [
+        "much",
+        "many",
+        "more"
+      ],
+      "correctIndex": 0,
+      "topic": "gr.b1.quantifiers"
+    },
+    {
+      "id": "pl.g.27",
+      "difficulty": 2,
+      "type": "multipleChoice",
+      "promptPt": "Escolha a opção correta",
+      "promptEn": "She ___ English when she was a child.",
+      "options": [
+        "didn't speak",
+        "don't speak",
+        "not spoke"
+      ],
+      "correctIndex": 0,
+      "topic": "gr.a2.simple-past"
+    },
+    {
+      "id": "pl.g.28",
+      "difficulty": 2,
+      "type": "multipleChoice",
+      "promptPt": "Escolha a opção correta",
+      "promptEn": "This is the ___ hotel in the city.",
+      "options": [
+        "best",
+        "better",
+        "most good"
+      ],
+      "correctIndex": 0,
+      "topic": "gr.a2.superlatives"
+    },
+    {
+      "id": "pl.g.29",
+      "difficulty": 3,
+      "type": "multipleChoice",
+      "promptPt": "Escolha a opção correta",
+      "promptEn": "Have you ever ___ to New York?",
+      "options": [
+        "been",
+        "went",
+        "go"
+      ],
+      "correctIndex": 0,
+      "topic": "gr.b1.present-perfect"
+    },
+    {
+      "id": "pl.g.30",
+      "difficulty": 3,
+      "type": "multipleChoice",
+      "promptPt": "Escolha a opção correta",
+      "promptEn": "I used to ___ downtown.",
+      "options": [
+        "live",
+        "living",
+        "lived"
+      ],
+      "correctIndex": 0,
+      "topic": "gr.b1.used-to"
+    },
+    {
+      "id": "pl.g.31",
+      "difficulty": 3,
+      "type": "multipleChoice",
+      "promptPt": "Escolha a opção correta",
+      "promptEn": "You ___ wear a suit. It's a casual meeting.",
+      "options": [
+        "don't have to",
+        "mustn't",
+        "haven't to"
+      ],
+      "correctIndex": 0,
+      "topic": "gr.b1.modals-advice"
+    },
+    {
+      "id": "pl.g.32",
+      "difficulty": 3,
+      "type": "multipleChoice",
+      "promptPt": "Escolha a opção correta",
+      "promptEn": "She told me she ___ busy.",
+      "options": [
+        "was",
+        "is being",
+        "were"
+      ],
+      "correctIndex": 0,
+      "topic": "gr.b2.reported-speech"
+    },
+    {
+      "id": "pl.g.33",
+      "difficulty": 3,
+      "type": "multipleChoice",
+      "promptPt": "Escolha a opção correta",
+      "promptEn": "I'm looking forward to ___ you.",
+      "options": [
+        "meeting",
+        "meet",
+        "met"
+      ],
+      "correctIndex": 0,
+      "topic": "gr.b2.gerund-infinitive"
+    },
+    {
+      "id": "pl.g.34",
+      "difficulty": 4,
+      "type": "multipleChoice",
+      "promptPt": "Escolha a opção correta",
+      "promptEn": "I wish I ___ speak Spanish.",
+      "options": [
+        "could",
+        "can",
+        "will"
+      ],
+      "correctIndex": 0,
+      "topic": "gr.b2.wish"
+    },
+    {
+      "id": "pl.g.35",
+      "difficulty": 4,
+      "type": "multipleChoice",
+      "promptPt": "Escolha a opção correta",
+      "promptEn": "The project, ___ started in May, is almost done.",
+      "options": [
+        "which",
+        "that",
+        "what"
+      ],
+      "correctIndex": 0,
+      "topic": "gr.b2.relative-clauses"
+    },
+    {
+      "id": "pl.g.36",
+      "difficulty": 4,
+      "type": "multipleChoice",
+      "promptPt": "Escolha a opção correta",
+      "promptEn": "By next year, we ___ the new plant.",
+      "options": [
+        "will have opened",
+        "will open",
+        "are opening"
+      ],
+      "correctIndex": 0,
+      "topic": "gr.b2.future-perfect"
+    },
+    {
+      "id": "pl.g.37",
+      "difficulty": 4,
+      "type": "multipleChoice",
+      "promptPt": "Escolha a opção correta",
+      "promptEn": "He suggested ___ the meeting.",
+      "options": [
+        "postponing",
+        "to postpone",
+        "postpone"
+      ],
+      "correctIndex": 0,
+      "topic": "gr.b2.gerund-infinitive"
+    },
+    {
+      "id": "pl.g.38",
+      "difficulty": 4,
+      "type": "multipleChoice",
+      "promptPt": "Escolha a opção correta",
+      "promptEn": "You'd better ___ now, or you'll miss the train.",
+      "options": [
+        "leave",
+        "to leave",
+        "leaving"
+      ],
+      "correctIndex": 0,
+      "topic": "gr.b2.would-rather-had-better"
+    },
+    {
+      "id": "pl.g.39",
+      "difficulty": 5,
+      "type": "multipleChoice",
+      "promptPt": "Escolha a opção correta",
+      "promptEn": "I ___ appreciate your help, even if I don't always say it.",
+      "options": [
+        "do",
+        "am",
+        "does"
+      ],
+      "correctIndex": 0,
+      "topic": "gr.c1.emphatic-do"
+    },
+    {
+      "id": "pl.g.40",
+      "difficulty": 5,
+      "type": "multipleChoice",
+      "promptPt": "Escolha a opção correta",
+      "promptEn": "I'd have called you if I ___ your number.",
+      "options": [
+        "had had",
+        "had",
+        "would have"
+      ],
+      "correctIndex": 0,
+      "topic": "gr.b2.third-conditional"
+    },
+    {
+      "id": "pl.g.41",
+      "difficulty": 5,
+      "type": "multipleChoice",
+      "promptPt": "Escolha a opção correta",
+      "promptEn": "The proposal is worth ___.",
+      "options": [
+        "considering",
+        "to consider",
+        "consider"
+      ],
+      "correctIndex": 0,
+      "topic": "gr.b2.gerund-infinitive"
+    },
+    {
+      "id": "pl.g.42",
+      "difficulty": 5,
+      "type": "multipleChoice",
+      "promptPt": "Escolha a opção correta",
+      "promptEn": "She must ___ the email. She replied an hour ago.",
+      "options": [
+        "have read",
+        "read",
+        "had read"
+      ],
+      "correctIndex": 0,
+      "topic": "gr.b2.modal-perfects"
+    },
+    {
+      "id": "pl.g.43",
+      "difficulty": 5,
+      "type": "multipleChoice",
+      "promptPt": "Escolha a opção correta",
+      "promptEn": "It's high time we ___ a decision.",
+      "options": [
+        "made",
+        "make",
+        "will make"
+      ],
+      "correctIndex": 0,
+      "topic": "gr.b2.wish"
+    },
+    {
+      "id": "pl.g.44",
+      "difficulty": 6,
+      "type": "multipleChoice",
+      "promptPt": "Escolha a opção correta",
+      "promptEn": "It ___ that the client isn't fully convinced.",
+      "options": [
+        "would seem",
+        "would seems",
+        "is seem"
+      ],
+      "correctIndex": 0,
+      "topic": "gr.c2.hedging"
+    },
+    {
+      "id": "pl.g.45",
+      "difficulty": 6,
+      "type": "multipleChoice",
+      "promptPt": "Escolha a opção correta",
+      "promptEn": "Will the meeting be canceled? I hope ___.",
+      "options": [
+        "not",
+        "no",
+        "don't"
+      ],
+      "correctIndex": 0,
+      "topic": "gr.c2.ellipsis"
+    },
+    {
+      "id": "pl.g.46",
+      "difficulty": 6,
+      "type": "multipleChoice",
+      "promptPt": "Escolha a opção correta",
+      "promptEn": "The plan is solid. ___, we still need the budget approved.",
+      "options": [
+        "That said",
+        "So that",
+        "In order to"
+      ],
+      "correctIndex": 0,
+      "topic": "gr.c1.discourse-markers"
+    },
+    {
+      "id": "pl.g.47",
+      "difficulty": 6,
+      "type": "multipleChoice",
+      "promptPt": "Escolha a opção correta",
+      "promptEn": "There were about fifty people there, give or ___.",
+      "options": [
+        "take",
+        "took",
+        "taking"
+      ],
+      "correctIndex": 0,
+      "topic": "gr.c1.vague-language"
+    },
+    {
+      "id": "pl.g.48",
+      "difficulty": 6,
+      "type": "multipleChoice",
+      "promptPt": "Escolha a opção correta",
+      "promptEn": "If she were more organized, she ___ the deadline last week.",
+      "options": [
+        "wouldn't have missed",
+        "wouldn't miss",
+        "didn't miss"
+      ],
+      "correctIndex": 0,
+      "topic": "gr.c1.mixed-conditionals"
+    }
+  ],
+  "reading": [
+    {
+      "id": "pl.r.01",
+      "difficulty": 2,
+      "type": "multipleChoice",
+      "passage": "Hi Tom, the team lunch is on Friday at 12:30, not Thursday. We're going to the Italian place near the office. Please let me know by Wednesday if you can come. — Lisa",
+      "promptPt": "Leia e responda",
+      "promptEn": "When is the team lunch?",
+      "options": [
+        "Friday at 12:30",
+        "Thursday at 12:30",
+        "Wednesday"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "pl.r.02",
+      "difficulty": 2,
+      "type": "multipleChoice",
+      "passage": "Hi Tom, the team lunch is on Friday at 12:30, not Thursday. We're going to the Italian place near the office. Please let me know by Wednesday if you can come. — Lisa",
+      "promptPt": "Leia e responda",
+      "promptEn": "What does Lisa want Tom to do?",
+      "options": [
+        "Tell her by Wednesday if he can come",
+        "Book a table",
+        "Choose the restaurant"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "pl.r.03",
+      "difficulty": 3,
+      "type": "multipleChoice",
+      "passage": "Starting next month, employees can work from home two days a week. Each team will choose its office days, but everyone must be on site on Tuesdays for the weekly planning meeting.",
+      "promptPt": "Leia e responda",
+      "promptEn": "Which statement is true?",
+      "options": [
+        "Everyone must be in the office on Tuesdays.",
+        "Employees can choose any two office days.",
+        "The policy started last month."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "pl.r.04",
+      "difficulty": 3,
+      "type": "multipleChoice",
+      "passage": "Starting next month, employees can work from home two days a week. Each team will choose its office days, but everyone must be on site on Tuesdays for the weekly planning meeting.",
+      "promptPt": "Leia e responda",
+      "promptEn": "Who decides the office days?",
+      "options": [
+        "Each team",
+        "Each employee",
+        "The CEO"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "pl.r.05",
+      "difficulty": 4,
+      "type": "multipleChoice",
+      "passage": "Although the pilot reduced waste by 18%, the operations team cautioned against rolling it out immediately. Several plants lack the sensors the process depends on, and retrofitting them would push costs well beyond this year's budget.",
+      "promptPt": "Leia e responda",
+      "promptEn": "Why shouldn't the process be rolled out immediately?",
+      "options": [
+        "Many plants lack the necessary sensors.",
+        "The pilot failed to reduce waste.",
+        "The operations team was not consulted."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "pl.r.06",
+      "difficulty": 5,
+      "type": "multipleChoice",
+      "passage": "The board's decision, while ostensibly a cost-cutting measure, is better understood as a hedge: by delaying the expansion rather than cancelling it, the company preserves the option to move quickly should demand recover.",
+      "promptPt": "Leia e responda",
+      "promptEn": "According to the text, the board's decision is mainly…",
+      "options": [
+        "a way to keep future options open",
+        "a final cancellation of the expansion",
+        "a reaction to falling quality"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "pl.r.07",
+      "difficulty": 1,
+      "type": "multipleChoice",
+      "passage": "My name is Ana. I am a nurse. I work at a hospital in Austin. I have two children.",
+      "promptPt": "Leia e responda",
+      "promptEn": "What is Ana's job?",
+      "options": [
+        "She is a nurse",
+        "She is a teacher",
+        "She is a doctor"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "pl.r.08",
+      "difficulty": 1,
+      "type": "multipleChoice",
+      "passage": "The store opens at 9 a.m. and closes at 6 p.m. It is closed on Sundays.",
+      "promptPt": "Leia e responda",
+      "promptEn": "When is the store closed?",
+      "options": [
+        "On Sundays",
+        "On Saturdays",
+        "At 9 a.m."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "pl.r.09",
+      "difficulty": 4,
+      "type": "multipleChoice",
+      "passage": "Although remote work has improved employee satisfaction, managers report that onboarding new hires has become harder. Many companies now ask new employees to spend their first month in the office.",
+      "promptPt": "Leia e responda",
+      "promptEn": "Why do companies ask new hires to work in the office?",
+      "options": [
+        "To make onboarding easier",
+        "To reduce costs",
+        "Because new hires prefer it"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "pl.r.10",
+      "difficulty": 5,
+      "type": "multipleChoice",
+      "passage": "The pilot program exceeded expectations in terms of yield, yet the cost per unit remained stubbornly high. Unless suppliers agree to lower prices, scaling up would erode margins rather than expand them.",
+      "promptPt": "Leia e responda",
+      "promptEn": "What would happen if they scaled up now?",
+      "options": [
+        "Margins would shrink",
+        "Yield would fall",
+        "Suppliers would lower prices"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "pl.r.11",
+      "difficulty": 6,
+      "type": "multipleChoice",
+      "passage": "Critics contend that the merger, ostensibly aimed at efficiency, was driven chiefly by the desire to neutralize a rival. The company's insistence on its synergy narrative has done little to dispel that suspicion.",
+      "promptPt": "Leia e responda",
+      "promptEn": "What do critics believe?",
+      "options": [
+        "The real goal was to eliminate a competitor",
+        "The merger was mainly about efficiency",
+        "The company has proved its synergy claims"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "pl.r.12",
+      "difficulty": 6,
+      "type": "multipleChoice",
+      "passage": "Far from being a cure-all, automation tends to shift errors upstream: fewer mistakes occur on the line, but flawed specifications now spread at scale, often undetected until a recall.",
+      "promptPt": "Leia e responda",
+      "promptEn": "According to the text, automation…",
+      "options": [
+        "can spread specification errors widely",
+        "eliminates errors completely",
+        "causes more mistakes on the line"
+      ],
+      "correctIndex": 0
+    }
+  ],
+  "listening": [
+    {
+      "id": "pl.l.01",
+      "difficulty": 1,
+      "type": "multipleChoice",
+      "listen": true,
+      "audioText": "My name is Sarah, and I'm from Boston.",
+      "promptPt": "Ouça e responda",
+      "promptEn": "Where is Sarah from?",
+      "options": [
+        "Boston",
+        "Austin",
+        "Houston"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "pl.l.02",
+      "difficulty": 2,
+      "type": "multipleChoice",
+      "listen": true,
+      "audioText": "The train to the airport leaves every fifteen minutes from platform two.",
+      "promptPt": "Ouça e responda",
+      "promptEn": "How often does the train leave?",
+      "options": [
+        "Every fifteen minutes",
+        "Every fifty minutes",
+        "Every two hours"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "pl.l.03",
+      "difficulty": 2,
+      "type": "dictation",
+      "audioText": "Can we meet on Thursday morning?",
+      "answers": [
+        "Can we meet on Thursday morning?"
+      ],
+      "promptPt": "Ouça e escreva"
+    },
+    {
+      "id": "pl.l.04",
+      "difficulty": 3,
+      "type": "multipleChoice",
+      "listen": true,
+      "audioText": "I'm afraid the shipment won't arrive until next Wednesday, so we'll need to push the launch back a few days.",
+      "promptPt": "Ouça e responda",
+      "promptEn": "What will happen to the launch?",
+      "options": [
+        "It will be delayed a few days.",
+        "It will happen on Wednesday.",
+        "It will be cancelled."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "pl.l.05",
+      "difficulty": 3,
+      "type": "dictation",
+      "audioText": "We need to approve the budget by Friday.",
+      "answers": [
+        "We need to approve the budget by Friday."
+      ],
+      "promptPt": "Ouça e escreva"
+    },
+    {
+      "id": "pl.l.06",
+      "difficulty": 4,
+      "type": "multipleChoice",
+      "listen": true,
+      "audioText": "Overall, the numbers look solid, but I'd be careful about the forecast for the second half. A lot depends on whether the new client signs before the end of the quarter.",
+      "promptPt": "Ouça e responda",
+      "promptEn": "What is the speaker worried about?",
+      "options": [
+        "The second-half forecast",
+        "This quarter's costs",
+        "The current client's complaints"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "pl.l.07",
+      "difficulty": 4,
+      "type": "dictation",
+      "audioText": "The results will be shared with the whole team.",
+      "answers": [
+        "The results will be shared with the whole team."
+      ],
+      "promptPt": "Ouça e escreva"
+    },
+    {
+      "id": "pl.l.08",
+      "difficulty": 5,
+      "type": "multipleChoice",
+      "listen": true,
+      "audioText": "Had we flagged the issue earlier, we probably could have avoided the recall altogether. Going forward, any deviation over two percent needs to be escalated within twenty-four hours.",
+      "promptPt": "Ouça e responda",
+      "promptEn": "What is the new rule?",
+      "options": [
+        "Deviations over 2% must be escalated within 24 hours.",
+        "All products will be recalled.",
+        "Issues must be flagged once a week."
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "pl.l.09",
+      "difficulty": 1,
+      "type": "multipleChoice",
+      "listen": true,
+      "audioText": "I have two brothers and one sister.",
+      "promptPt": "Ouça e responda",
+      "promptEn": "How many sisters does the speaker have?",
+      "options": [
+        "One",
+        "Two",
+        "Three"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "pl.l.10",
+      "difficulty": 5,
+      "type": "dictation",
+      "audioText": "Despite the delay, the launch remains on track.",
+      "answers": [
+        "Despite the delay, the launch remains on track."
+      ],
+      "promptPt": "Ouça e escreva"
+    },
+    {
+      "id": "pl.l.11",
+      "difficulty": 6,
+      "type": "multipleChoice",
+      "listen": true,
+      "audioText": "Were it not for the last-minute concession on pricing, the talks would almost certainly have collapsed.",
+      "promptPt": "Ouça e responda",
+      "promptEn": "Why didn't the talks collapse?",
+      "options": [
+        "A late concession on price",
+        "The deadline was extended",
+        "The talks were postponed"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "pl.l.12",
+      "difficulty": 6,
+      "type": "multipleChoice",
+      "listen": true,
+      "audioText": "Frankly, the data is too thin to warrant a decision of this size, so I'd hold off until we have the second-quarter figures.",
+      "promptPt": "Ouça e responda",
+      "promptEn": "What does the speaker recommend?",
+      "options": [
+        "Waiting for more data",
+        "Deciding immediately",
+        "Ignoring the data"
+      ],
+      "correctIndex": 0
+    }
+  ]
+}

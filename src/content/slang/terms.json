@@ -1,0 +1,2062 @@
+{
+  "categories": [
+    {
+      "id": "slang",
+      "title": "Gírias",
+      "icon": "chat",
+      "color": "#B8402A",
+      "intro": "Palavras informais do dia a dia. Use com amigos e colegas próximos, não em e-mails formais."
+    },
+    {
+      "id": "idiom",
+      "title": "Expressões idiomáticas",
+      "icon": "grammar",
+      "color": "#6B3FC4",
+      "intro": "Frases cujo sentido não é a soma das palavras. Muito comuns em reuniões e conversas."
+    },
+    {
+      "id": "culture",
+      "title": "Cultura americana",
+      "icon": "map",
+      "color": "#2348D8",
+      "intro": "Referências que aparecem em conversas e que nenhum dicionário explica direito."
+    },
+    {
+      "id": "abbr",
+      "title": "Abreviações e siglas",
+      "icon": "text",
+      "color": "#137A52",
+      "intro": "Usadas em mensagens, e-mails e reuniões. A nota diz se é soletrada ou lida como palavra."
+    },
+    {
+      "id": "pop",
+      "title": "Cultura pop",
+      "icon": "star",
+      "color": "#8A5A00",
+      "intro": "Falas e termos de filmes, séries e livros clássicos que viraram expressões do dia a dia."
+    }
+  ],
+  "items": [
+    {
+      "id": "sl.slang.01",
+      "category": "slang",
+      "term": "awesome",
+      "ipa": "/ˈɔsəm/",
+      "simplifiedPt": "Ó-sam",
+      "meaningPt": "incrível; ótimo",
+      "example": {
+        "en": "The new office is awesome.",
+        "pt": "O escritório novo é incrível."
+      },
+      "notePt": "Muito comum e neutro. Funciona até com clientes próximos."
+    },
+    {
+      "id": "sl.slang.31",
+      "category": "slang",
+      "term": "ballpark figure",
+      "ipa": "/ˈbɔlˌpɑrk ˈfɪɡjər/",
+      "simplifiedPt": "BÓL-park FÍ-guiur",
+      "meaningPt": "número aproximado",
+      "example": {
+        "en": "Can you give me a ballpark figure?",
+        "pt": "Pode me dar um valor aproximado?"
+      },
+      "notePt": "Pede uma estimativa, não um número exato."
+    },
+    {
+      "id": "sl.slang.25",
+      "category": "slang",
+      "term": "binge-watch",
+      "ipa": "/ˈbɪndʒ ˌwɑtʃ/",
+      "simplifiedPt": "BÍNDJ-uotch",
+      "meaningPt": "maratonar (séries)",
+      "example": {
+        "en": "We binge-watched the whole season.",
+        "pt": "Maratonamos a temporada inteira."
+      },
+      "notePt": "Também só 'binge'."
+    },
+    {
+      "id": "sl.slang.26",
+      "category": "slang",
+      "term": "buck",
+      "ipa": "/bʌk/",
+      "simplifiedPt": "BÂK",
+      "meaningPt": "dólar (informal)",
+      "example": {
+        "en": "It only costs five bucks.",
+        "pt": "Custa só cinco dólares."
+      },
+      "notePt": "Muito comum no dia a dia."
+    },
+    {
+      "id": "sl.slang.02",
+      "category": "slang",
+      "term": "bummer",
+      "ipa": "/ˈbʌmər/",
+      "simplifiedPt": "BÂ-mer",
+      "meaningPt": "que pena; que chato",
+      "example": {
+        "en": "You can't come? That's a bummer.",
+        "pt": "Você não pode vir? Que pena."
+      },
+      "notePt": "Informal. Reação leve a uma notícia ruim."
+    },
+    {
+      "id": "sl.slang.03",
+      "category": "slang",
+      "term": "chill",
+      "ipa": "/tʃɪl/",
+      "simplifiedPt": "TCHÍL",
+      "meaningPt": "tranquilo; relaxar",
+      "example": {
+        "en": "Let's just chill at home tonight.",
+        "pt": "Vamos só relaxar em casa hoje."
+      },
+      "notePt": "Como adjetivo: 'He's very chill' = ele é bem tranquilo."
+    },
+    {
+      "id": "sl.slang.04",
+      "category": "slang",
+      "term": "cool",
+      "ipa": "/kul/",
+      "simplifiedPt": "KÚL",
+      "meaningPt": "legal; tudo bem",
+      "example": {
+        "en": "Is it cool if I leave early?",
+        "pt": "Tudo bem se eu sair mais cedo?"
+      },
+      "notePt": "Coringa: aprovação, concordância ou 'tudo certo'."
+    },
+    {
+      "id": "sl.slang.05",
+      "category": "slang",
+      "term": "dude",
+      "ipa": "/dud/",
+      "simplifiedPt": "DÚD",
+      "meaningPt": "cara; mano",
+      "example": {
+        "en": "Dude, you have to see this.",
+        "pt": "Cara, você precisa ver isso."
+      },
+      "notePt": "Bem informal, entre amigos. Evite no trabalho."
+    },
+    {
+      "id": "sl.slang.18",
+      "category": "slang",
+      "term": "for real",
+      "ipa": "/fɔr ril/",
+      "simplifiedPt": "for RÍL",
+      "meaningPt": "sério?; de verdade",
+      "example": {
+        "en": "You got the job? For real?",
+        "pt": "Você conseguiu a vaga? Sério?"
+      },
+      "notePt": "Surpresa ou ênfase."
+    },
+    {
+      "id": "sl.slang.23",
+      "category": "slang",
+      "term": "ghost",
+      "ipa": "/ɡoʊst/",
+      "simplifiedPt": "GÔUST",
+      "meaningPt": "sumir sem dar satisfação",
+      "example": {
+        "en": "The candidate ghosted us after the interview.",
+        "pt": "O candidato sumiu depois da entrevista."
+      },
+      "notePt": "Muito usado também em recrutamento."
+    },
+    {
+      "id": "sl.slang.06",
+      "category": "slang",
+      "term": "gonna",
+      "ipa": "/ˈɡɑnə/",
+      "simplifiedPt": "GÓ-na",
+      "meaningPt": "vou; vai (going to)",
+      "example": {
+        "en": "I'm gonna call you later.",
+        "pt": "Vou te ligar mais tarde."
+      },
+      "notePt": "É assim que se fala 'going to'. Na escrita formal, use 'going to'."
+    },
+    {
+      "id": "sl.slang.08",
+      "category": "slang",
+      "term": "gotta",
+      "ipa": "/ˈɡɑtə/",
+      "simplifiedPt": "GÓ-ra",
+      "meaningPt": "tenho que (have got to)",
+      "example": {
+        "en": "I gotta go, see you tomorrow.",
+        "pt": "Tenho que ir, até amanhã."
+      },
+      "notePt": "Muito comum para encerrar conversas."
+    },
+    {
+      "id": "sl.slang.12",
+      "category": "slang",
+      "term": "grab",
+      "ipa": "/ɡræb/",
+      "simplifiedPt": "GRÉB",
+      "meaningPt": "pegar; comer ou beber algo rápido",
+      "example": {
+        "en": "Let's grab a coffee after the meeting.",
+        "pt": "Vamos tomar um café depois da reunião."
+      },
+      "notePt": "Muito natural para convites rápidos."
+    },
+    {
+      "id": "sl.slang.27",
+      "category": "slang",
+      "term": "grand",
+      "ipa": "/ɡrænd/",
+      "simplifiedPt": "GRÉND",
+      "meaningPt": "mil dólares (informal)",
+      "example": {
+        "en": "The repair cost two grand.",
+        "pt": "O conserto custou dois mil dólares."
+      },
+      "notePt": "Sempre no singular: 'two grand'."
+    },
+    {
+      "id": "sl.slang.13",
+      "category": "slang",
+      "term": "hang out",
+      "ipa": "/hæŋ aʊt/",
+      "simplifiedPt": "RÉNG ÁUT",
+      "meaningPt": "sair; passar o tempo junto",
+      "example": {
+        "en": "We hung out all weekend.",
+        "pt": "Ficamos juntos o fim de semana todo."
+      },
+      "notePt": "Sair sem programa definido."
+    },
+    {
+      "id": "sl.slang.32",
+      "category": "slang",
+      "term": "heads-up",
+      "ipa": "/ˈhɛdz ˌʌp/",
+      "simplifiedPt": "RÉDZ-âp",
+      "meaningPt": "aviso prévio",
+      "example": {
+        "en": "Just a heads-up: the meeting moved to 3.",
+        "pt": "Só um aviso: a reunião passou para as 3."
+      },
+      "notePt": "Muito usado em e-mail e chat de trabalho."
+    },
+    {
+      "id": "sl.slang.14",
+      "category": "slang",
+      "term": "hit me up",
+      "ipa": "/hɪt mi ʌp/",
+      "simplifiedPt": "RÍT mi ÂP",
+      "meaningPt": "me chama; me procura",
+      "example": {
+        "en": "Hit me up when you're in town.",
+        "pt": "Me chama quando estiver na cidade."
+      },
+      "notePt": "Informal, entre amigos."
+    },
+    {
+      "id": "sl.slang.09",
+      "category": "slang",
+      "term": "kinda",
+      "ipa": "/ˈkaɪndə/",
+      "simplifiedPt": "KÁIN-da",
+      "meaningPt": "meio; mais ou menos (kind of)",
+      "example": {
+        "en": "I'm kinda tired today.",
+        "pt": "Estou meio cansado hoje."
+      },
+      "notePt": "Suaviza o que você diz. Informal."
+    },
+    {
+      "id": "sl.slang.19",
+      "category": "slang",
+      "term": "legit",
+      "ipa": "/ləˈdʒɪt/",
+      "simplifiedPt": "le-DJÍT",
+      "meaningPt": "de verdade; muito bom; confiável",
+      "example": {
+        "en": "This place is legit the best pizza in town.",
+        "pt": "Este lugar tem, de verdade, a melhor pizza da cidade."
+      },
+      "notePt": "Vem de 'legitimate'. Informal."
+    },
+    {
+      "id": "sl.slang.21",
+      "category": "slang",
+      "term": "lit",
+      "ipa": "/lɪt/",
+      "simplifiedPt": "LÍT",
+      "meaningPt": "animado; muito bom (festa)",
+      "example": {
+        "en": "The party last night was lit.",
+        "pt": "A festa ontem estava animada demais."
+      },
+      "notePt": "Gíria jovem. Soa estranho no trabalho."
+    },
+    {
+      "id": "sl.slang.15",
+      "category": "slang",
+      "term": "my bad",
+      "ipa": "/maɪ bæd/",
+      "simplifiedPt": "mai BÉD",
+      "meaningPt": "foi mal; erro meu",
+      "example": {
+        "en": "Oh, my bad, I sent the wrong file.",
+        "pt": "Ah, foi mal, mandei o arquivo errado."
+      },
+      "notePt": "Desculpa leve. Em situação séria, use 'I apologize'."
+    },
+    {
+      "id": "sl.slang.17",
+      "category": "slang",
+      "term": "no big deal",
+      "ipa": "/noʊ bɪɡ dil/",
+      "simplifiedPt": "nou BÍG DÍL",
+      "meaningPt": "nada demais",
+      "example": {
+        "en": "It's no big deal, we'll fix it.",
+        "pt": "Não é nada demais, a gente resolve."
+      },
+      "notePt": "Tira o peso de um problema pequeno."
+    },
+    {
+      "id": "sl.slang.16",
+      "category": "slang",
+      "term": "no worries",
+      "ipa": "/noʊ ˈwɝiz/",
+      "simplifiedPt": "nou UÂ-riz",
+      "meaningPt": "sem problema; tranquilo",
+      "example": {
+        "en": "No worries, take your time.",
+        "pt": "Sem problema, sem pressa."
+      },
+      "notePt": "Resposta educada a um pedido de desculpas ou agradecimento."
+    },
+    {
+      "id": "sl.slang.33",
+      "category": "slang",
+      "term": "on it",
+      "ipa": "/ɑn ɪt/",
+      "simplifiedPt": "ÓN it",
+      "meaningPt": "já estou cuidando disso",
+      "example": {
+        "en": "\"Can you fix the report?\" \"On it!\"",
+        "pt": "\"Pode corrigir o relatório?\" \"Já estou nisso!\""
+      },
+      "notePt": "Resposta curta e proativa no trabalho."
+    },
+    {
+      "id": "sl.slang.28",
+      "category": "slang",
+      "term": "rain check",
+      "ipa": "/ˈreɪn ˌtʃɛk/",
+      "simplifiedPt": "RÊIN-tchek",
+      "meaningPt": "deixar para outra vez",
+      "example": {
+        "en": "Can I take a rain check on dinner?",
+        "pt": "Posso deixar o jantar para outro dia?"
+      },
+      "notePt": "Recusa educada de convite, sinalizando interesse em remarcar."
+    },
+    {
+      "id": "sl.slang.22",
+      "category": "slang",
+      "term": "salty",
+      "ipa": "/ˈsɔlti/",
+      "simplifiedPt": "SÓL-ti",
+      "meaningPt": "ressentido; irritado",
+      "example": {
+        "en": "He's still salty about losing the game.",
+        "pt": "Ele ainda está irritado por perder o jogo."
+      },
+      "notePt": "Informal e meio brincalhão."
+    },
+    {
+      "id": "sl.slang.20",
+      "category": "slang",
+      "term": "sketchy",
+      "ipa": "/ˈskɛtʃi/",
+      "simplifiedPt": "SKÉ-tchi",
+      "meaningPt": "suspeito; duvidoso",
+      "example": {
+        "en": "That website looks a little sketchy.",
+        "pt": "Esse site parece meio suspeito."
+      },
+      "notePt": "Para lugares, pessoas ou situações de que você desconfia."
+    },
+    {
+      "id": "sl.slang.34",
+      "category": "slang",
+      "term": "sounds good",
+      "ipa": "/saʊndz ɡʊd/",
+      "simplifiedPt": "SÁUNDZ GÚD",
+      "meaningPt": "combinado; ótimo",
+      "example": {
+        "en": "\"Let's meet at noon.\" \"Sounds good.\"",
+        "pt": "\"Vamos nos encontrar ao meio-dia.\" \"Combinado.\""
+      },
+      "notePt": "Confirmação mais comum nos EUA."
+    },
+    {
+      "id": "sl.slang.29",
+      "category": "slang",
+      "term": "swamped",
+      "ipa": "/swɑmpt/",
+      "simplifiedPt": "SUÓMPT",
+      "meaningPt": "atolado (de trabalho)",
+      "example": {
+        "en": "I'm swamped this week.",
+        "pt": "Estou atolado esta semana."
+      },
+      "notePt": "Ótimo para explicar por que não pode."
+    },
+    {
+      "id": "sl.slang.35",
+      "category": "slang",
+      "term": "totally",
+      "ipa": "/ˈtoʊtəli/",
+      "simplifiedPt": "TÔU-ra-li",
+      "meaningPt": "com certeza; totalmente",
+      "example": {
+        "en": "\"Was it worth it?\" \"Totally.\"",
+        "pt": "\"Valeu a pena?\" \"Com certeza.\""
+      },
+      "notePt": "Concordância enfática e informal."
+    },
+    {
+      "id": "sl.slang.30",
+      "category": "slang",
+      "term": "touch base",
+      "ipa": "/tʌtʃ beɪs/",
+      "simplifiedPt": "TÂTCH BÊIS",
+      "meaningPt": "conversar rapidamente; alinhar",
+      "example": {
+        "en": "Let's touch base on Friday.",
+        "pt": "Vamos nos falar rapidinho na sexta."
+      },
+      "notePt": "Jargão corporativo muito comum."
+    },
+    {
+      "id": "sl.slang.24",
+      "category": "slang",
+      "term": "vibe",
+      "ipa": "/vaɪb/",
+      "simplifiedPt": "VÁIB",
+      "meaningPt": "clima; energia",
+      "example": {
+        "en": "I love the vibe of this café.",
+        "pt": "Adoro o clima deste café."
+      },
+      "notePt": "'Good vibes' = energia boa."
+    },
+    {
+      "id": "sl.slang.07",
+      "category": "slang",
+      "term": "wanna",
+      "ipa": "/ˈwɑnə/",
+      "simplifiedPt": "UÓ-na",
+      "meaningPt": "quer; quero (want to)",
+      "example": {
+        "en": "Do you wanna grab lunch?",
+        "pt": "Quer almoçar?"
+      },
+      "notePt": "Forma falada de 'want to'. Não escreva em e-mail formal."
+    },
+    {
+      "id": "sl.slang.10",
+      "category": "slang",
+      "term": "y'all",
+      "ipa": "/jɔl/",
+      "simplifiedPt": "IÓL",
+      "meaningPt": "vocês (sul dos EUA)",
+      "example": {
+        "en": "Are y'all coming to the party?",
+        "pt": "Vocês vêm para a festa?"
+      },
+      "notePt": "Típico do sul, como no Texas. Em outras regiões: 'you guys'."
+    },
+    {
+      "id": "sl.slang.11",
+      "category": "slang",
+      "term": "you guys",
+      "ipa": "/ju ɡaɪz/",
+      "simplifiedPt": "iu GÁIZ",
+      "meaningPt": "vocês; pessoal",
+      "example": {
+        "en": "Thanks, you guys, great work.",
+        "pt": "Valeu, pessoal, ótimo trabalho."
+      },
+      "notePt": "Usado para grupos de qualquer gênero. Informal, mas aceito no trabalho."
+    },
+    {
+      "id": "sl.idiom.31",
+      "category": "idiom",
+      "term": "at the end of the day",
+      "ipa": "/æt ði ɛnd əv ðə deɪ/",
+      "simplifiedPt": "et dhi ÉND ov dhe DÊI",
+      "meaningPt": "no fim das contas",
+      "example": {
+        "en": "At the end of the day, the client decides.",
+        "pt": "No fim das contas, quem decide é o cliente."
+      },
+      "notePt": "Muito usado para resumir o que realmente importa."
+    },
+    {
+      "id": "sl.idiom.08",
+      "category": "idiom",
+      "term": "back to square one",
+      "ipa": "/bæk tə skwɛr wʌn/",
+      "simplifiedPt": "BÉK tu SKUÉR UÂN",
+      "meaningPt": "voltar à estaca zero",
+      "example": {
+        "en": "The test failed, so we're back to square one.",
+        "pt": "O teste falhou, então voltamos à estaca zero."
+      },
+      "notePt": "Recomeçar do zero."
+    },
+    {
+      "id": "sl.idiom.05",
+      "category": "idiom",
+      "term": "the ball is in your court",
+      "ipa": "/ðə bɔl ɪz ɪn jɔr kɔrt/",
+      "simplifiedPt": "dhe BÓL iz in ior KÓRT",
+      "meaningPt": "agora é com você",
+      "example": {
+        "en": "I sent the proposal; the ball is in their court.",
+        "pt": "Mandei a proposta; agora é com eles."
+      },
+      "notePt": "Vem do tênis: a próxima jogada é do outro."
+    },
+    {
+      "id": "sl.idiom.20",
+      "category": "idiom",
+      "term": "beat around the bush",
+      "ipa": "/bit əˈraʊnd ðə bʊʃ/",
+      "simplifiedPt": "BÍT a-RÁUND dhe BÚSH",
+      "meaningPt": "enrolar; fazer rodeios",
+      "example": {
+        "en": "Don't beat around the bush. What happened?",
+        "pt": "Não enrola. O que aconteceu?"
+      },
+      "notePt": "Falar sem chegar ao ponto."
+    },
+    {
+      "id": "sl.idiom.25",
+      "category": "idiom",
+      "term": "better late than never",
+      "ipa": "/ˈbɛtər leɪt ðæn ˈnɛvər/",
+      "simplifiedPt": "BÉ-rer LÊIT dhen NÉ-ver",
+      "meaningPt": "antes tarde do que nunca",
+      "example": {
+        "en": "You finally called! Better late than never.",
+        "pt": "Você finalmente ligou! Antes tarde do que nunca."
+      },
+      "notePt": "Igual ao português."
+    },
+    {
+      "id": "sl.idiom.17",
+      "category": "idiom",
+      "term": "bite the bullet",
+      "ipa": "/baɪt ðə ˈbʊlɪt/",
+      "simplifiedPt": "BÁIT dhe BÚ-lit",
+      "meaningPt": "encarar algo difícil de uma vez",
+      "example": {
+        "en": "We had to bite the bullet and raise prices.",
+        "pt": "Tivemos que encarar e subir os preços."
+      },
+      "notePt": "Aceitar uma decisão desagradável e necessária."
+    },
+    {
+      "id": "sl.idiom.41",
+      "category": "idiom",
+      "term": "the bottom line",
+      "ipa": "/ðə ˈbɑtəm laɪn/",
+      "simplifiedPt": "dhe BÁ-rem LÁIN",
+      "meaningPt": "o essencial; o resultado final",
+      "example": {
+        "en": "The bottom line is that we need more time.",
+        "pt": "O essencial é que precisamos de mais tempo."
+      },
+      "notePt": "Vem da contabilidade (a última linha do balanço). Muito comum em reuniões."
+    },
+    {
+      "id": "sl.idiom.01",
+      "category": "idiom",
+      "term": "break the ice",
+      "ipa": "/breɪk ði aɪs/",
+      "simplifiedPt": "BRÊIK dhi ÁIS",
+      "meaningPt": "quebrar o gelo",
+      "example": {
+        "en": "A quick joke can break the ice.",
+        "pt": "Uma piada rápida pode quebrar o gelo."
+      },
+      "notePt": "Para começar uma conversa com desconhecidos."
+    },
+    {
+      "id": "sl.idiom.09",
+      "category": "idiom",
+      "term": "call it a day",
+      "ipa": "/kɔl ɪt ə deɪ/",
+      "simplifiedPt": "KÓL it a DÊI",
+      "meaningPt": "encerrar por hoje",
+      "example": {
+        "en": "It's late. Let's call it a day.",
+        "pt": "Está tarde. Vamos encerrar por hoje."
+      },
+      "notePt": "Muito comum no fim do expediente."
+    },
+    {
+      "id": "sl.idiom.13",
+      "category": "idiom",
+      "term": "costs an arm and a leg",
+      "ipa": "/kɔsts ən ɑrm ənd ə lɛɡ/",
+      "simplifiedPt": "KÓSTS an ÁRM and a LÉG",
+      "meaningPt": "custa os olhos da cara",
+      "example": {
+        "en": "Rent in New York costs an arm and a leg.",
+        "pt": "O aluguel em Nova York custa os olhos da cara."
+      },
+      "notePt": "Algo muito caro."
+    },
+    {
+      "id": "sl.idiom.06",
+      "category": "idiom",
+      "term": "cut corners",
+      "ipa": "/kʌt ˈkɔrnərz/",
+      "simplifiedPt": "KÂT KÓR-nerz",
+      "meaningPt": "fazer nas coxas; economizar no lugar errado",
+      "example": {
+        "en": "We can't cut corners on food safety.",
+        "pt": "Não podemos economizar na segurança dos alimentos."
+      },
+      "notePt": "Sempre negativo: atalho que compromete a qualidade."
+    },
+    {
+      "id": "sl.idiom.36",
+      "category": "idiom",
+      "term": "cut someone some slack",
+      "ipa": "/kʌt ˈsʌmˌwʌn səm slæk/",
+      "simplifiedPt": "KÂT SÂM-uan sam SLÉK",
+      "meaningPt": "pegar leve com alguém",
+      "example": {
+        "en": "Cut him some slack, it's his first week.",
+        "pt": "Pega leve com ele, é a primeira semana dele."
+      },
+      "notePt": "Pedir paciência ou tolerância com alguém."
+    },
+    {
+      "id": "sl.idiom.19",
+      "category": "idiom",
+      "term": "the elephant in the room",
+      "ipa": "/ði ˈɛləfənt ɪn ðə rum/",
+      "simplifiedPt": "dhi É-le-fant in dhe RÚM",
+      "meaningPt": "o assunto que todos evitam",
+      "example": {
+        "en": "Let's address the elephant in the room: the budget.",
+        "pt": "Vamos falar do assunto que todos evitam: o orçamento."
+      },
+      "notePt": "Um problema óbvio que ninguém comenta."
+    },
+    {
+      "id": "sl.idiom.26",
+      "category": "idiom",
+      "term": "get out of hand",
+      "ipa": "/ɡɛt aʊt əv hænd/",
+      "simplifiedPt": "GUÉT áut ov RÉND",
+      "meaningPt": "sair do controle",
+      "example": {
+        "en": "The discussion got out of hand.",
+        "pt": "A discussão saiu do controle."
+      },
+      "notePt": "Situação que escapou do controle."
+    },
+    {
+      "id": "sl.idiom.07",
+      "category": "idiom",
+      "term": "get the ball rolling",
+      "ipa": "/ɡɛt ðə bɔl ˈroʊlɪŋ/",
+      "simplifiedPt": "GUÉT dhe BÓL RÔU-lin",
+      "meaningPt": "dar o pontapé inicial",
+      "example": {
+        "en": "Let's get the ball rolling on the new project.",
+        "pt": "Vamos dar o pontapé inicial no novo projeto."
+      },
+      "notePt": "Começar algo."
+    },
+    {
+      "id": "sl.idiom.34",
+      "category": "idiom",
+      "term": "get the hang of it",
+      "ipa": "/ɡɛt ðə hæŋ əv ɪt/",
+      "simplifiedPt": "GUÉT dhe RÉN ov it",
+      "meaningPt": "pegar o jeito",
+      "example": {
+        "en": "Don't worry, you'll get the hang of it.",
+        "pt": "Não se preocupe, você vai pegar o jeito."
+      },
+      "notePt": "Muito usado para encorajar quem está aprendendo."
+    },
+    {
+      "id": "sl.idiom.18",
+      "category": "idiom",
+      "term": "go the extra mile",
+      "ipa": "/ɡoʊ ði ˈɛkstrə maɪl/",
+      "simplifiedPt": "GÔU dhi ÉKS-tra MÁIL",
+      "meaningPt": "fazer mais do que o esperado",
+      "example": {
+        "en": "She always goes the extra mile for clients.",
+        "pt": "Ela sempre faz mais do que o esperado pelos clientes."
+      },
+      "notePt": "Elogio comum em avaliações de desempenho."
+    },
+    {
+      "id": "sl.idiom.16",
+      "category": "idiom",
+      "term": "hang in there",
+      "ipa": "/hæŋ ɪn ðɛr/",
+      "simplifiedPt": "RÉNG in DHÉR",
+      "meaningPt": "aguenta firme",
+      "example": {
+        "en": "Hang in there, the week is almost over.",
+        "pt": "Aguenta firme, a semana está quase acabando."
+      },
+      "notePt": "Encorajamento."
+    },
+    {
+      "id": "sl.idiom.03",
+      "category": "idiom",
+      "term": "hit the ground running",
+      "ipa": "/hɪt ðə ɡraʊnd ˈrʌnɪŋ/",
+      "simplifiedPt": "RÍT dhe GRÁUND RÂ-nin",
+      "meaningPt": "começar com tudo",
+      "example": {
+        "en": "The new manager hit the ground running.",
+        "pt": "O novo gerente começou com tudo."
+      },
+      "notePt": "Muito usado sobre pessoas novas na empresa."
+    },
+    {
+      "id": "sl.idiom.40",
+      "category": "idiom",
+      "term": "hit the nail on the head",
+      "ipa": "/hɪt ðə neɪl ɑn ðə hɛd/",
+      "simplifiedPt": "RÍT dhe NÊIL on dhe RÉD",
+      "meaningPt": "acertar em cheio",
+      "example": {
+        "en": "You hit the nail on the head with that idea.",
+        "pt": "Você acertou em cheio com essa ideia."
+      },
+      "notePt": "Elogio para quem identificou exatamente o ponto certo."
+    },
+    {
+      "id": "sl.idiom.10",
+      "category": "idiom",
+      "term": "in the loop",
+      "ipa": "/ɪn ðə lup/",
+      "simplifiedPt": "in dhe LÚP",
+      "meaningPt": "informado; por dentro",
+      "example": {
+        "en": "Keep me in the loop, please.",
+        "pt": "Me mantenha informado, por favor."
+      },
+      "notePt": "'Out of the loop' = por fora."
+    },
+    {
+      "id": "sl.idiom.35",
+      "category": "idiom",
+      "term": "keep an eye on",
+      "ipa": "/kip ən aɪ ɑn/",
+      "simplifiedPt": "KÍP an ÁI on",
+      "meaningPt": "ficar de olho em",
+      "example": {
+        "en": "Can you keep an eye on my bag?",
+        "pt": "Você pode ficar de olho na minha bolsa?"
+      },
+      "notePt": "Vigiar ou acompanhar algo. No trabalho: 'keep an eye on the numbers'."
+    },
+    {
+      "id": "sl.idiom.27",
+      "category": "idiom",
+      "term": "keep your fingers crossed",
+      "ipa": "/kip jɔr ˈfɪŋɡərz krɔst/",
+      "simplifiedPt": "KÍP ior FÍN-guerz KRÓST",
+      "meaningPt": "torcer (dedos cruzados)",
+      "example": {
+        "en": "Keep your fingers crossed for the interview!",
+        "pt": "Torce por mim na entrevista!"
+      },
+      "notePt": "Desejar sorte."
+    },
+    {
+      "id": "sl.idiom.22",
+      "category": "idiom",
+      "term": "low-hanging fruit",
+      "ipa": "/ˌloʊˈhæŋɪŋ frut/",
+      "simplifiedPt": "lou-RÉN-gin FRÚT",
+      "meaningPt": "ganho fácil; resultado rápido",
+      "example": {
+        "en": "Let's start with the low-hanging fruit.",
+        "pt": "Vamos começar pelos ganhos fáceis."
+      },
+      "notePt": "Jargão de negócios para ações fáceis e de retorno rápido."
+    },
+    {
+      "id": "sl.idiom.38",
+      "category": "idiom",
+      "term": "a no-brainer",
+      "ipa": "/ə ˌnoʊˈbreɪnər/",
+      "simplifiedPt": "a nou-BRÊI-ner",
+      "meaningPt": "decisão óbvia",
+      "example": {
+        "en": "Free coffee at work? That's a no-brainer.",
+        "pt": "Café grátis no trabalho? Nem precisa pensar."
+      },
+      "notePt": "Algo tão claro que não exige reflexão."
+    },
+    {
+      "id": "sl.idiom.37",
+      "category": "idiom",
+      "term": "on the fence",
+      "ipa": "/ɑn ðə fɛns/",
+      "simplifiedPt": "on dhe FÉNS",
+      "meaningPt": "indeciso; em cima do muro",
+      "example": {
+        "en": "I'm still on the fence about the job offer.",
+        "pt": "Ainda estou indeciso sobre a proposta de emprego."
+      },
+      "notePt": "Diferente do português, não soa negativo: é só estar indeciso."
+    },
+    {
+      "id": "sl.idiom.04",
+      "category": "idiom",
+      "term": "on the same page",
+      "ipa": "/ɑn ðə seɪm peɪdʒ/",
+      "simplifiedPt": "on dhe SÊIM PÊIDJ",
+      "meaningPt": "alinhados; em sintonia",
+      "example": {
+        "en": "Let's make sure we're on the same page.",
+        "pt": "Vamos garantir que estamos alinhados."
+      },
+      "notePt": "Clássico de reuniões."
+    },
+    {
+      "id": "sl.idiom.14",
+      "category": "idiom",
+      "term": "once in a blue moon",
+      "ipa": "/wʌns ɪn ə blu mun/",
+      "simplifiedPt": "UÂNS in a BLÚ MÚN",
+      "meaningPt": "muito raramente",
+      "example": {
+        "en": "We eat out once in a blue moon.",
+        "pt": "Comemos fora muito raramente."
+      },
+      "notePt": "Algo que quase nunca acontece."
+    },
+    {
+      "id": "sl.idiom.32",
+      "category": "idiom",
+      "term": "out of the blue",
+      "ipa": "/aʊt əv ðə blu/",
+      "simplifiedPt": "ÁUT ov dhe BLÚ",
+      "meaningPt": "do nada; de repente",
+      "example": {
+        "en": "He called me out of the blue.",
+        "pt": "Ele me ligou do nada."
+      },
+      "notePt": "Algo inesperado, sem aviso."
+    },
+    {
+      "id": "sl.idiom.02",
+      "category": "idiom",
+      "term": "a piece of cake",
+      "ipa": "/ə pis əv keɪk/",
+      "simplifiedPt": "a PÍS ov KÊIK",
+      "meaningPt": "moleza",
+      "example": {
+        "en": "The exam was a piece of cake.",
+        "pt": "A prova foi moleza."
+      },
+      "notePt": "Algo muito fácil."
+    },
+    {
+      "id": "sl.idiom.28",
+      "category": "idiom",
+      "term": "play it by ear",
+      "ipa": "/pleɪ ɪt baɪ ɪr/",
+      "simplifiedPt": "PLÊI it bai ÍR",
+      "meaningPt": "decidir na hora",
+      "example": {
+        "en": "We don't have a plan yet. Let's play it by ear.",
+        "pt": "Ainda não temos plano. Vamos decidir na hora."
+      },
+      "notePt": "Improvisar conforme a situação."
+    },
+    {
+      "id": "sl.idiom.33",
+      "category": "idiom",
+      "term": "ring a bell",
+      "ipa": "/rɪŋ ə bɛl/",
+      "simplifiedPt": "RÍN a BÉL",
+      "meaningPt": "soar familiar",
+      "example": {
+        "en": "Does the name Smith ring a bell?",
+        "pt": "O nome Smith te soa familiar?"
+      },
+      "notePt": "Para quando você quase lembra de algo."
+    },
+    {
+      "id": "sl.idiom.29",
+      "category": "idiom",
+      "term": "sleep on it",
+      "ipa": "/slip ɑn ɪt/",
+      "simplifiedPt": "SLÍP on it",
+      "meaningPt": "pensar até amanhã",
+      "example": {
+        "en": "Let me sleep on it before I decide.",
+        "pt": "Deixa eu pensar até amanhã antes de decidir."
+      },
+      "notePt": "Pedir tempo para uma decisão."
+    },
+    {
+      "id": "sl.idiom.15",
+      "category": "idiom",
+      "term": "spill the beans",
+      "ipa": "/spɪl ðə binz/",
+      "simplifiedPt": "SPÍL dhe BÍNZ",
+      "meaningPt": "contar o segredo; dar com a língua nos dentes",
+      "example": {
+        "en": "Come on, spill the beans!",
+        "pt": "Vai, conta logo!"
+      },
+      "notePt": "Revelar algo que era segredo."
+    },
+    {
+      "id": "sl.idiom.39",
+      "category": "idiom",
+      "term": "take it easy",
+      "ipa": "/teɪk ɪt ˈizi/",
+      "simplifiedPt": "TÊIK it Í-zi",
+      "meaningPt": "vai com calma; até mais",
+      "example": {
+        "en": "Take it easy, we have plenty of time.",
+        "pt": "Vai com calma, temos bastante tempo."
+      },
+      "notePt": "Também é uma despedida informal: 'See you, take it easy!'"
+    },
+    {
+      "id": "sl.idiom.11",
+      "category": "idiom",
+      "term": "think outside the box",
+      "ipa": "/θɪŋk ˌaʊtˈsaɪd ðə bɑks/",
+      "simplifiedPt": "THÍNK aut-SÁID dhe BÓKS",
+      "meaningPt": "pensar fora da caixa",
+      "example": {
+        "en": "We need to think outside the box here.",
+        "pt": "Precisamos pensar fora da caixa aqui."
+      },
+      "notePt": "Um pouco desgastada no mundo corporativo, mas todos entendem."
+    },
+    {
+      "id": "sl.idiom.12",
+      "category": "idiom",
+      "term": "under the weather",
+      "ipa": "/ˈʌndər ðə ˈwɛðər/",
+      "simplifiedPt": "ÂN-der dhe UÉ-dher",
+      "meaningPt": "indisposto; meio doente",
+      "example": {
+        "en": "I'm feeling a bit under the weather.",
+        "pt": "Estou meio indisposto."
+      },
+      "notePt": "Jeito educado de dizer que está doente."
+    },
+    {
+      "id": "sl.idiom.30",
+      "category": "idiom",
+      "term": "up in the air",
+      "ipa": "/ʌp ɪn ði ɛr/",
+      "simplifiedPt": "ÂP in dhi ÉR",
+      "meaningPt": "indefinido; em aberto",
+      "example": {
+        "en": "Our travel plans are still up in the air.",
+        "pt": "Nossos planos de viagem ainda estão indefinidos."
+      },
+      "notePt": "Ainda sem decisão."
+    },
+    {
+      "id": "sl.culture.24",
+      "category": "culture",
+      "term": "the American Dream",
+      "ipa": "/ði əˈmɛrɪkən drim/",
+      "simplifiedPt": "dhi a-MÉ-ri-kan DRÍM",
+      "meaningPt": "o sonho americano",
+      "example": {
+        "en": "He came here chasing the American Dream.",
+        "pt": "Ele veio para cá atrás do sonho americano."
+      },
+      "notePt": "A ideia de que esforço leva à prosperidade."
+    },
+    {
+      "id": "sl.culture.07",
+      "category": "culture",
+      "term": "baby shower",
+      "ipa": "/ˈbeɪbi ˈʃaʊər/",
+      "simplifiedPt": "BÊI-bi SHÁU-er",
+      "meaningPt": "chá de bebê",
+      "example": {
+        "en": "We're throwing a baby shower for Sarah.",
+        "pt": "Vamos fazer um chá de bebê para a Sarah."
+      },
+      "notePt": "Também existe o 'bridal shower' (chá de panela)."
+    },
+    {
+      "id": "sl.culture.02",
+      "category": "culture",
+      "term": "Black Friday",
+      "ipa": "/blæk ˈfraɪˌdeɪ/",
+      "simplifiedPt": "BLÉK FRÁI-dei",
+      "meaningPt": "Black Friday (dia de liquidações)",
+      "example": {
+        "en": "The stores open at 6 a.m. on Black Friday.",
+        "pt": "As lojas abrem às 6h na Black Friday."
+      },
+      "notePt": "O dia depois do Thanksgiving. Começa a temporada de compras de fim de ano."
+    },
+    {
+      "id": "sl.culture.18",
+      "category": "culture",
+      "term": "brunch",
+      "ipa": "/brʌntʃ/",
+      "simplifiedPt": "BRÂNTCH",
+      "meaningPt": "café da manhã reforçado de fim de semana",
+      "example": {
+        "en": "Let's meet for brunch on Sunday.",
+        "pt": "Vamos nos encontrar para um brunch no domingo."
+      },
+      "notePt": "Breakfast + lunch, geralmente das 10h às 14h."
+    },
+    {
+      "id": "sl.culture.36",
+      "category": "culture",
+      "term": "carpool",
+      "ipa": "/ˈkɑrˌpul/",
+      "simplifiedPt": "KÁR-pul",
+      "meaningPt": "rodízio de carona",
+      "example": {
+        "en": "We carpool to work to save gas.",
+        "pt": "A gente reveza a carona para o trabalho para economizar gasolina."
+      },
+      "notePt": "Muitas rodovias têm faixa exclusiva ('carpool lane') para carros com duas ou mais pessoas."
+    },
+    {
+      "id": "sl.culture.30",
+      "category": "culture",
+      "term": "the check",
+      "ipa": "/ðə tʃɛk/",
+      "simplifiedPt": "dhe TCHÉK",
+      "meaningPt": "a conta (do restaurante)",
+      "example": {
+        "en": "Could we get the check, please?",
+        "pt": "Pode trazer a conta, por favor?"
+      },
+      "notePt": "Nos EUA, 'check' é o mais comum no restaurante. A gorjeta não vem incluída."
+    },
+    {
+      "id": "sl.culture.17",
+      "category": "culture",
+      "term": "diner",
+      "ipa": "/ˈdaɪnər/",
+      "simplifiedPt": "DÁI-ner",
+      "meaningPt": "lanchonete clássica americana",
+      "example": {
+        "en": "We had pancakes at an old diner.",
+        "pt": "Comemos panquecas numa lanchonete antiga."
+      },
+      "notePt": "Café da manhã o dia todo, café com refil."
+    },
+    {
+      "id": "sl.culture.13",
+      "category": "culture",
+      "term": "DMV",
+      "ipa": "/ˌdiɛmˈvi/",
+      "simplifiedPt": "di-em-VÍ",
+      "meaningPt": "Detran americano",
+      "example": {
+        "en": "I spent three hours at the DMV.",
+        "pt": "Passei três horas no Detran."
+      },
+      "notePt": "Department of Motor Vehicles. Famoso pelas filas."
+    },
+    {
+      "id": "sl.culture.35",
+      "category": "culture",
+      "term": "drive-thru",
+      "ipa": "/ˈdraɪvˌθru/",
+      "simplifiedPt": "DRÁIV-thru",
+      "meaningPt": "drive-thru",
+      "example": {
+        "en": "Let's just get coffee at the drive-thru.",
+        "pt": "Vamos só pegar um café no drive-thru."
+      },
+      "notePt": "Grafia americana de 'drive-through'. Existe para comida, farmácia e até banco."
+    },
+    {
+      "id": "sl.culture.37",
+      "category": "culture",
+      "term": "Fahrenheit",
+      "ipa": "/ˈfɛrənˌhaɪt/",
+      "simplifiedPt": "FÉ-ren-rait",
+      "meaningPt": "graus Fahrenheit",
+      "example": {
+        "en": "It's 90 degrees today.",
+        "pt": "Está fazendo 32 graus hoje."
+      },
+      "notePt": "Os EUA medem temperatura em Fahrenheit: 32 °F = 0 °C, 70 °F ≈ 21 °C, 90 °F ≈ 32 °C."
+    },
+    {
+      "id": "sl.culture.28",
+      "category": "culture",
+      "term": "for here or to go?",
+      "ipa": "/fər hɪr ər tə ɡoʊ/",
+      "simplifiedPt": "fâr RÍR or tu GÔU",
+      "meaningPt": "para comer aqui ou para viagem?",
+      "example": {
+        "en": "Is that for here or to go?",
+        "pt": "É para comer aqui ou para viagem?"
+      },
+      "notePt": "Pergunta padrão em lanchonetes e cafés. Responda 'For here' ou 'To go'. 'Take away' é britânico."
+    },
+    {
+      "id": "sl.culture.03",
+      "category": "culture",
+      "term": "Fourth of July",
+      "ipa": "/fɔrθ əv dʒʊˈlaɪ/",
+      "simplifiedPt": "FÓRTH ov dju-LÁI",
+      "meaningPt": "4 de Julho (Independência)",
+      "example": {
+        "en": "We watched the fireworks on the Fourth of July.",
+        "pt": "Vimos os fogos no 4 de Julho."
+      },
+      "notePt": "Dia da Independência: churrasco, desfiles e fogos."
+    },
+    {
+      "id": "sl.culture.19",
+      "category": "culture",
+      "term": "Halloween",
+      "ipa": "/ˌhæloʊˈin/",
+      "simplifiedPt": "ré-lou-ÍN",
+      "meaningPt": "Halloween (Dia das Bruxas)",
+      "example": {
+        "en": "The kids went trick-or-treating on Halloween.",
+        "pt": "As crianças saíram pedindo doces no Halloween."
+      },
+      "notePt": "31 de outubro. 'Trick or treat' = 'doces ou travessuras'."
+    },
+    {
+      "id": "sl.culture.34",
+      "category": "culture",
+      "term": "Happy holidays",
+      "ipa": "/ˈhæpi ˈhɑləˌdeɪz/",
+      "simplifiedPt": "RÉ-pi RÁ-li-deiz",
+      "meaningPt": "boas festas",
+      "example": {
+        "en": "Happy holidays to you and your family!",
+        "pt": "Boas festas para você e sua família!"
+      },
+      "notePt": "Saudação neutra de fim de ano, que cobre Natal, Hanukkah e Ano-Novo. Muito usada no trabalho."
+    },
+    {
+      "id": "sl.culture.09",
+      "category": "culture",
+      "term": "happy hour",
+      "ipa": "/ˈhæpi ˈaʊər/",
+      "simplifiedPt": "RÉ-pi ÁU-er",
+      "meaningPt": "happy hour",
+      "example": {
+        "en": "Want to join us for happy hour?",
+        "pt": "Quer ir com a gente ao happy hour?"
+      },
+      "notePt": "Fim da tarde, bebidas mais baratas. Ótimo para networking."
+    },
+    {
+      "id": "sl.culture.21",
+      "category": "culture",
+      "term": "Ivy League",
+      "ipa": "/ˈaɪvi liɡ/",
+      "simplifiedPt": "ÁI-vi LÍG",
+      "meaningPt": "grupo das universidades de elite",
+      "example": {
+        "en": "She went to an Ivy League school.",
+        "pt": "Ela estudou numa universidade de elite."
+      },
+      "notePt": "Harvard, Yale, Princeton e outras cinco."
+    },
+    {
+      "id": "sl.culture.32",
+      "category": "culture",
+      "term": "Labor Day",
+      "ipa": "/ˈleɪbər deɪ/",
+      "simplifiedPt": "LÊI-ber DÊI",
+      "meaningPt": "Dia do Trabalho",
+      "example": {
+        "en": "We're going to the lake for Labor Day weekend.",
+        "pt": "Vamos para o lago no feriado do Dia do Trabalho."
+      },
+      "notePt": "Primeira segunda-feira de setembro. Marca o fim informal do verão."
+    },
+    {
+      "id": "sl.culture.33",
+      "category": "culture",
+      "term": "Memorial Day",
+      "ipa": "/məˈmɔriəl deɪ/",
+      "simplifiedPt": "me-MÓ-ri-al DÊI",
+      "meaningPt": "Dia em memória dos militares mortos",
+      "example": {
+        "en": "The pool opens on Memorial Day.",
+        "pt": "A piscina abre no Memorial Day."
+      },
+      "notePt": "Última segunda-feira de maio. Homenageia militares mortos em serviço e marca o início informal do verão."
+    },
+    {
+      "id": "sl.culture.06",
+      "category": "culture",
+      "term": "potluck",
+      "ipa": "/ˈpɑtˌlʌk/",
+      "simplifiedPt": "PÓT-lâk",
+      "meaningPt": "festa em que cada um leva um prato",
+      "example": {
+        "en": "Our team is having a potluck on Friday.",
+        "pt": "Nossa equipe vai fazer uma festa em que cada um leva um prato na sexta."
+      },
+      "notePt": "Comum em escritórios e igrejas. Pergunte: 'What should I bring?'"
+    },
+    {
+      "id": "sl.culture.08",
+      "category": "culture",
+      "term": "prom",
+      "ipa": "/prɑm/",
+      "simplifiedPt": "PRÓM",
+      "meaningPt": "baile de formatura do ensino médio",
+      "example": {
+        "en": "She wore a beautiful dress to prom.",
+        "pt": "Ela usou um vestido lindo no baile de formatura."
+      },
+      "notePt": "Muito presente em filmes e séries americanas."
+    },
+    {
+      "id": "sl.culture.31",
+      "category": "culture",
+      "term": "refill",
+      "ipa": "/ˈriˌfɪl/",
+      "simplifiedPt": "RÍ-fil",
+      "meaningPt": "refil (repor a bebida)",
+      "example": {
+        "en": "Can I get a refill?",
+        "pt": "Pode encher de novo?"
+      },
+      "notePt": "Muitos restaurantes têm refil grátis de refrigerante e café ('free refills')."
+    },
+    {
+      "id": "sl.culture.29",
+      "category": "culture",
+      "term": "restroom",
+      "ipa": "/ˈrɛstˌrum/",
+      "simplifiedPt": "RÉST-rum",
+      "meaningPt": "banheiro (em lugar público)",
+      "example": {
+        "en": "Excuse me, where's the restroom?",
+        "pt": "Com licença, onde fica o banheiro?"
+      },
+      "notePt": "Em lugares públicos, diga 'restroom'; em casa, 'bathroom'. 'Toilet' soa como o próprio vaso."
+    },
+    {
+      "id": "sl.culture.16",
+      "category": "culture",
+      "term": "road trip",
+      "ipa": "/roʊd trɪp/",
+      "simplifiedPt": "RÔUD TRÍP",
+      "meaningPt": "viagem de carro",
+      "example": {
+        "en": "We took a road trip along the West Coast.",
+        "pt": "Fizemos uma viagem de carro pela costa oeste."
+      },
+      "notePt": "Parte da cultura americana: estrada, motel e lanchonete."
+    },
+    {
+      "id": "sl.culture.12",
+      "category": "culture",
+      "term": "sales tax",
+      "ipa": "/seɪlz tæks/",
+      "simplifiedPt": "SÊILZ TÉKS",
+      "meaningPt": "imposto sobre vendas (somado no caixa)",
+      "example": {
+        "en": "The price on the shelf doesn't include sales tax.",
+        "pt": "O preço da prateleira não inclui o imposto."
+      },
+      "notePt": "Varia por estado. Por isso o valor no caixa é maior que o da etiqueta."
+    },
+    {
+      "id": "sl.culture.10",
+      "category": "culture",
+      "term": "small talk",
+      "ipa": "/smɔl tɔk/",
+      "simplifiedPt": "SMÓL TÓK",
+      "meaningPt": "conversa rápida e leve",
+      "example": {
+        "en": "Americans usually start meetings with small talk.",
+        "pt": "Os americanos costumam começar reuniões com uma conversa leve."
+      },
+      "notePt": "Clima, fim de semana, esportes. Evite política e dinheiro."
+    },
+    {
+      "id": "sl.culture.15",
+      "category": "culture",
+      "term": "Social Security number",
+      "ipa": "/ˈsoʊʃəl sɪˈkjʊrəti ˈnʌmbər/",
+      "simplifiedPt": "SÔU-shal si-KIÚ-ri-ti NÂM-ber",
+      "meaningPt": "número de seguro social (tipo CPF)",
+      "example": {
+        "en": "You need a Social Security number to work in the U.S.",
+        "pt": "Você precisa de um número de seguro social para trabalhar nos EUA."
+      },
+      "notePt": "Equivale, de certa forma, ao CPF. Nunca compartilhe à toa."
+    },
+    {
+      "id": "sl.culture.20",
+      "category": "culture",
+      "term": "spring break",
+      "ipa": "/sprɪŋ breɪk/",
+      "simplifiedPt": "SPRÍNG BRÊIK",
+      "meaningPt": "recesso de primavera",
+      "example": {
+        "en": "Many students go to Florida for spring break.",
+        "pt": "Muitos estudantes vão para a Flórida no recesso de primavera."
+      },
+      "notePt": "Uma semana de folga escolar em março."
+    },
+    {
+      "id": "sl.culture.04",
+      "category": "culture",
+      "term": "Super Bowl",
+      "ipa": "/ˈsupər boʊl/",
+      "simplifiedPt": "SÚ-per BÔUL",
+      "meaningPt": "Super Bowl (final do futebol americano)",
+      "example": {
+        "en": "Are you watching the Super Bowl on Sunday?",
+        "pt": "Você vai assistir ao Super Bowl no domingo?"
+      },
+      "notePt": "A final da NFL, em fevereiro. Os comerciais são um evento à parte."
+    },
+    {
+      "id": "sl.culture.05",
+      "category": "culture",
+      "term": "tailgate",
+      "ipa": "/ˈteɪlˌɡeɪt/",
+      "simplifiedPt": "TÊIL-gueit",
+      "meaningPt": "churrasco no estacionamento antes do jogo",
+      "example": {
+        "en": "We tailgated before the game.",
+        "pt": "Fizemos churrasco no estacionamento antes do jogo."
+      },
+      "notePt": "Tradição de abrir a traseira do carro e fazer festa antes dos jogos."
+    },
+    {
+      "id": "sl.culture.01",
+      "category": "culture",
+      "term": "Thanksgiving",
+      "ipa": "/ˌθæŋksˈɡɪvɪŋ/",
+      "simplifiedPt": "thenks-GUÍ-vin",
+      "meaningPt": "Dia de Ação de Graças",
+      "example": {
+        "en": "We're having turkey for Thanksgiving.",
+        "pt": "Vamos comer peru no Dia de Ação de Graças."
+      },
+      "notePt": "Quarta quinta-feira de novembro. Um dos feriados mais importantes dos EUA, de reunir a família."
+    },
+    {
+      "id": "sl.culture.11",
+      "category": "culture",
+      "term": "tipping",
+      "ipa": "/ˈtɪpɪŋ/",
+      "simplifiedPt": "TÍ-pin",
+      "meaningPt": "dar gorjeta",
+      "example": {
+        "en": "Tipping 18 to 20 percent is normal in restaurants.",
+        "pt": "Dar de 18 a 20 por cento de gorjeta é normal em restaurantes."
+      },
+      "notePt": "Nos EUA a gorjeta faz parte da renda do garçom. Não deixar é visto como reclamação."
+    },
+    {
+      "id": "sl.culture.26",
+      "category": "culture",
+      "term": "Venmo me",
+      "ipa": "/ˈvɛnmoʊ mi/",
+      "simplifiedPt": "VÉN-mou mi",
+      "meaningPt": "me paga pelo Venmo (tipo Pix)",
+      "example": {
+        "en": "I'll pay for dinner. Just Venmo me later.",
+        "pt": "Eu pago o jantar. Depois me manda pelo Venmo."
+      },
+      "notePt": "Venmo é um app de pagamentos muito usado entre amigos, parecido com o Pix."
+    },
+    {
+      "id": "sl.culture.23",
+      "category": "culture",
+      "term": "Wall Street",
+      "ipa": "/wɔl strit/",
+      "simplifiedPt": "UÓL STRÍT",
+      "meaningPt": "mercado financeiro americano",
+      "example": {
+        "en": "Wall Street reacted well to the news.",
+        "pt": "O mercado financeiro reagiu bem à notícia."
+      },
+      "notePt": "Rua de Nova York que virou sinônimo do mercado."
+    },
+    {
+      "id": "sl.culture.14",
+      "category": "culture",
+      "term": "zip code",
+      "ipa": "/ˈzɪp ˌkoʊd/",
+      "simplifiedPt": "ZÍP-koud",
+      "meaningPt": "CEP",
+      "example": {
+        "en": "What's your zip code?",
+        "pt": "Qual é o seu CEP?"
+      },
+      "notePt": "Pedido em compras com cartão, até em postos de gasolina."
+    },
+    {
+      "id": "sl.abbr.23",
+      "category": "abbr",
+      "term": "a.m. / p.m.",
+      "ipa": "/ˌeɪˈɛm ˌpiˈɛm/",
+      "simplifiedPt": "ei-ÉM, pi-ÉM",
+      "meaningPt": "da manhã / da tarde ou noite",
+      "example": {
+        "en": "The meeting is at 10 a.m.",
+        "pt": "A reunião é às 10 da manhã."
+      },
+      "notePt": "Nos EUA, o relógio de 24h é pouco usado fora do meio militar.",
+      "say": "[ˌAˈɛm, pˌiˈɛm]"
+    },
+    {
+      "id": "sl.abbr.19",
+      "category": "abbr",
+      "term": "AKA",
+      "ipa": "/ˌeɪkeɪˈeɪ/",
+      "simplifiedPt": "ei-kei-ÊI",
+      "meaningPt": "também conhecido como",
+      "example": {
+        "en": "Robert, aka Bob, is our new manager.",
+        "pt": "Robert, também conhecido como Bob, é o nosso novo gerente."
+      },
+      "notePt": "Also Known As. Soletrado."
+    },
+    {
+      "id": "sl.abbr.01",
+      "category": "abbr",
+      "term": "ASAP",
+      "ipa": "/ˈeɪsæp/",
+      "simplifiedPt": "ÊI-sap",
+      "meaningPt": "o mais rápido possível",
+      "example": {
+        "en": "Please send me the report ASAP.",
+        "pt": "Por favor, me mande o relatório o quanto antes."
+      },
+      "notePt": "Lido como palavra ('ei-sap') ou soletrado. Pode soar ríspido: prefira 'when you get a chance' com clientes."
+    },
+    {
+      "id": "sl.abbr.28",
+      "category": "abbr",
+      "term": "ATM",
+      "ipa": "/ˌeɪtiˈɛm/",
+      "simplifiedPt": "ei-ti-ÉM",
+      "meaningPt": "caixa eletrônico",
+      "example": {
+        "en": "Is there an ATM near here?",
+        "pt": "Tem um caixa eletrônico aqui perto?"
+      },
+      "notePt": "Automated Teller Machine."
+    },
+    {
+      "id": "sl.abbr.16",
+      "category": "abbr",
+      "term": "BRB",
+      "ipa": "/ˌbiɑrˈbi/",
+      "simplifiedPt": "bi-ar-BÍ",
+      "meaningPt": "já volto",
+      "example": {
+        "en": "BRB, grabbing a coffee.",
+        "pt": "Já volto, vou pegar um café."
+      },
+      "notePt": "Be Right Back. Chat informal."
+    },
+    {
+      "id": "sl.abbr.13",
+      "category": "abbr",
+      "term": "BTW",
+      "ipa": "/ˌbaɪ ðə ˈweɪ/",
+      "simplifiedPt": "bai dhe UÊI",
+      "meaningPt": "aliás; a propósito",
+      "example": {
+        "en": "BTW, are you coming tonight?",
+        "pt": "Aliás, você vem hoje à noite?"
+      },
+      "notePt": "By the way. Só na escrita informal; falando, diga a frase inteira.",
+      "say": "by the way"
+    },
+    {
+      "id": "sl.abbr.24",
+      "category": "abbr",
+      "term": "CEO",
+      "ipa": "/ˌsiiˈoʊ/",
+      "simplifiedPt": "si-i-ÔU",
+      "meaningPt": "presidente executivo",
+      "example": {
+        "en": "The CEO will speak at the event.",
+        "pt": "O CEO vai falar no evento."
+      },
+      "notePt": "Chief Executive Officer. Também CFO (finanças) e COO (operações)."
+    },
+    {
+      "id": "sl.abbr.18",
+      "category": "abbr",
+      "term": "DM",
+      "ipa": "/ˌdiˈɛm/",
+      "simplifiedPt": "di-ÉM",
+      "meaningPt": "mensagem direta; mandar mensagem privada",
+      "example": {
+        "en": "Send me a DM with the details.",
+        "pt": "Me manda uma mensagem privada com os detalhes."
+      },
+      "notePt": "Direct Message. Também verbo: 'DM me'."
+    },
+    {
+      "id": "sl.abbr.20",
+      "category": "abbr",
+      "term": "e.g.",
+      "ipa": "/ˌiˈdʒi/",
+      "simplifiedPt": "i-DJÍ",
+      "meaningPt": "por exemplo",
+      "example": {
+        "en": "Bring something to drink, e.g., juice or soda.",
+        "pt": "Traga algo para beber, por exemplo, suco ou refrigerante."
+      },
+      "notePt": "Do latim. Na fala, diga 'for example'.",
+      "say": "for example"
+    },
+    {
+      "id": "sl.abbr.04",
+      "category": "abbr",
+      "term": "EOD",
+      "ipa": "/ˌioʊˈdi/",
+      "simplifiedPt": "i-ou-DÍ",
+      "meaningPt": "até o fim do dia",
+      "example": {
+        "en": "I'll send it by EOD.",
+        "pt": "Mando até o fim do dia."
+      },
+      "notePt": "Soletrado. End of Day. Também 'COB' (close of business)."
+    },
+    {
+      "id": "sl.abbr.03",
+      "category": "abbr",
+      "term": "ETA",
+      "ipa": "/ˌiˌtiˈeɪ/",
+      "simplifiedPt": "i-ti-ÊI",
+      "meaningPt": "previsão de chegada",
+      "example": {
+        "en": "What's your ETA?",
+        "pt": "Qual é a sua previsão de chegada?"
+      },
+      "notePt": "Soletrado. Estimated Time of Arrival. Também para entregas de projeto."
+    },
+    {
+      "id": "sl.abbr.22",
+      "category": "abbr",
+      "term": "etc.",
+      "ipa": "/ɛtˈsɛtərə/",
+      "simplifiedPt": "et-SÉ-te-ra",
+      "meaningPt": "etc.",
+      "example": {
+        "en": "Bring your laptop, charger, etc.",
+        "pt": "Traga notebook, carregador etc."
+      },
+      "notePt": "Pronunciado 'et cetera'.",
+      "say": "et cetera"
+    },
+    {
+      "id": "sl.abbr.11",
+      "category": "abbr",
+      "term": "FAQ",
+      "ipa": "/ˌɛfeɪˈkju/",
+      "simplifiedPt": "ef-ei-KIÚ",
+      "meaningPt": "perguntas frequentes",
+      "example": {
+        "en": "Check the FAQ on our website.",
+        "pt": "Confira as perguntas frequentes no nosso site."
+      },
+      "notePt": "Soletrado (às vezes 'fék')."
+    },
+    {
+      "id": "sl.abbr.30",
+      "category": "abbr",
+      "term": "FOMO",
+      "ipa": "/ˈfoʊmoʊ/",
+      "simplifiedPt": "FÔU-mou",
+      "meaningPt": "medo de ficar de fora",
+      "example": {
+        "en": "I went to the party because of FOMO.",
+        "pt": "Fui à festa por medo de ficar de fora."
+      },
+      "notePt": "Fear Of Missing Out. Lido como palavra."
+    },
+    {
+      "id": "sl.abbr.02",
+      "category": "abbr",
+      "term": "FYI",
+      "ipa": "/ˌɛfwaɪˈaɪ/",
+      "simplifiedPt": "ef-uai-ÁI",
+      "meaningPt": "para sua informação",
+      "example": {
+        "en": "FYI, the office will be closed on Monday.",
+        "pt": "Para sua informação, o escritório estará fechado na segunda."
+      },
+      "notePt": "Soletrado. Comum no início de e-mails e mensagens."
+    },
+    {
+      "id": "sl.abbr.25",
+      "category": "abbr",
+      "term": "HR",
+      "ipa": "/ˌeɪtʃˈɑr/",
+      "simplifiedPt": "eitch-ÁR",
+      "meaningPt": "RH (recursos humanos)",
+      "example": {
+        "en": "Talk to HR about your vacation.",
+        "pt": "Fale com o RH sobre as suas férias."
+      },
+      "notePt": "Human Resources. Soletrado."
+    },
+    {
+      "id": "sl.abbr.21",
+      "category": "abbr",
+      "term": "i.e.",
+      "ipa": "/ˌaɪˈi/",
+      "simplifiedPt": "ai-Í",
+      "meaningPt": "isto é; ou seja",
+      "example": {
+        "en": "Send it by EOD, i.e., before 6 p.m.",
+        "pt": "Mande até o fim do dia, ou seja, antes das 18h."
+      },
+      "notePt": "Do latim. Não confunda com 'e.g.'. Na fala, diga 'that is'.",
+      "say": "that is"
+    },
+    {
+      "id": "sl.abbr.27",
+      "category": "abbr",
+      "term": "ID",
+      "ipa": "/ˌaɪˈdi/",
+      "simplifiedPt": "ai-DÍ",
+      "meaningPt": "documento de identidade",
+      "example": {
+        "en": "Can I see your ID, please?",
+        "pt": "Posso ver o seu documento, por favor?"
+      },
+      "notePt": "Pedido em bares, aeroportos e hotéis."
+    },
+    {
+      "id": "sl.abbr.14",
+      "category": "abbr",
+      "term": "IMO",
+      "ipa": "/ɪn maɪ əˈpɪnjən/",
+      "simplifiedPt": "in mai o-PÍ-nian",
+      "meaningPt": "na minha opinião",
+      "example": {
+        "en": "IMO, the second option is better.",
+        "pt": "Na minha opinião, a segunda opção é melhor."
+      },
+      "notePt": "In My Opinion. Só em mensagens informais.",
+      "say": "in my opinion"
+    },
+    {
+      "id": "sl.abbr.08",
+      "category": "abbr",
+      "term": "KPI",
+      "ipa": "/ˌkeɪpiˈaɪ/",
+      "simplifiedPt": "kei-pi-ÁI",
+      "meaningPt": "indicador-chave de desempenho",
+      "example": {
+        "en": "Our main KPI is on-time delivery.",
+        "pt": "Nosso principal indicador é a entrega no prazo."
+      },
+      "notePt": "Key Performance Indicator. Plural: KPIs."
+    },
+    {
+      "id": "sl.abbr.15",
+      "category": "abbr",
+      "term": "LOL",
+      "ipa": "/ˌɛloʊˈɛl/",
+      "simplifiedPt": "el-ou-ÉL",
+      "meaningPt": "rindo muito; kkk",
+      "example": {
+        "en": "That meme was so funny, LOL.",
+        "pt": "Esse meme foi muito engraçado, kkk."
+      },
+      "notePt": "Laughing Out Loud. Hoje é só um sinal de leveza na mensagem."
+    },
+    {
+      "id": "sl.abbr.06",
+      "category": "abbr",
+      "term": "OOO",
+      "ipa": "/ˌoʊoʊˈoʊ/",
+      "simplifiedPt": "ou-ou-ÔU",
+      "meaningPt": "fora do escritório",
+      "example": {
+        "en": "I'll be OOO next week.",
+        "pt": "Estarei fora do escritório semana que vem."
+      },
+      "notePt": "Out of Office. Comum em respostas automáticas de e-mail."
+    },
+    {
+      "id": "sl.abbr.07",
+      "category": "abbr",
+      "term": "PTO",
+      "ipa": "/ˌpitiˈoʊ/",
+      "simplifiedPt": "pi-ti-ÔU",
+      "meaningPt": "folga remunerada; férias",
+      "example": {
+        "en": "I'm taking PTO on Friday.",
+        "pt": "Vou tirar folga na sexta."
+      },
+      "notePt": "Paid Time Off. Soletrado."
+    },
+    {
+      "id": "sl.abbr.10",
+      "category": "abbr",
+      "term": "Q&A",
+      "ipa": "/ˌkjuənˈeɪ/",
+      "simplifiedPt": "kiu-en-ÊI",
+      "meaningPt": "perguntas e respostas",
+      "example": {
+        "en": "We'll have a Q&A at the end.",
+        "pt": "Teremos perguntas e respostas no final."
+      },
+      "notePt": "Lido 'Q and A'."
+    },
+    {
+      "id": "sl.abbr.26",
+      "category": "abbr",
+      "term": "R&D",
+      "ipa": "/ˌɑrənˈdi/",
+      "simplifiedPt": "ar-en-DÍ",
+      "meaningPt": "P&D (pesquisa e desenvolvimento)",
+      "example": {
+        "en": "I work in R&D at a food company.",
+        "pt": "Trabalho em P&D numa empresa de alimentos."
+      },
+      "notePt": "Lido 'R and D'."
+    },
+    {
+      "id": "sl.abbr.09",
+      "category": "abbr",
+      "term": "ROI",
+      "ipa": "/ˌɑroʊˈaɪ/",
+      "simplifiedPt": "ar-ou-ÁI",
+      "meaningPt": "retorno sobre o investimento",
+      "example": {
+        "en": "What's the ROI on this project?",
+        "pt": "Qual é o retorno deste projeto?"
+      },
+      "notePt": "Return on Investment. Soletrado."
+    },
+    {
+      "id": "sl.abbr.12",
+      "category": "abbr",
+      "term": "RSVP",
+      "ipa": "/ˌɑrɛsviˈpi/",
+      "simplifiedPt": "ar-es-vi-PÍ",
+      "meaningPt": "confirme presença",
+      "example": {
+        "en": "Please RSVP by Friday.",
+        "pt": "Por favor, confirme presença até sexta."
+      },
+      "notePt": "Do francês 'répondez s'il vous plaît'. Usado como verbo."
+    },
+    {
+      "id": "sl.abbr.05",
+      "category": "abbr",
+      "term": "TBD",
+      "ipa": "/ˌtibiˈdi/",
+      "simplifiedPt": "ti-bi-DÍ",
+      "meaningPt": "a definir",
+      "example": {
+        "en": "The launch date is TBD.",
+        "pt": "A data de lançamento está a definir."
+      },
+      "notePt": "Soletrado. To Be Determined."
+    },
+    {
+      "id": "sl.abbr.17",
+      "category": "abbr",
+      "term": "TBH",
+      "ipa": "/ˌtibiˈeɪtʃ/",
+      "simplifiedPt": "ti-bi-ÊITCH",
+      "meaningPt": "para ser sincero",
+      "example": {
+        "en": "TBH, I didn't like the movie.",
+        "pt": "Para ser sincero, não gostei do filme."
+      },
+      "notePt": "To Be Honest. Mensagens informais."
+    },
+    {
+      "id": "sl.abbr.29",
+      "category": "abbr",
+      "term": "TGIF",
+      "ipa": "/ˌtidʒiaɪˈɛf/",
+      "simplifiedPt": "ti-dji-ai-ÉF",
+      "meaningPt": "graças a Deus é sexta",
+      "example": {
+        "en": "TGIF! Any plans for the weekend?",
+        "pt": "Graças a Deus é sexta! Planos para o fim de semana?"
+      },
+      "notePt": "Thank God It's Friday. Informal."
+    },
+    {
+      "id": "sl.pop.13",
+      "category": "pop",
+      "term": "Bazinga!",
+      "ipa": "/bəˈzɪŋɡə/",
+      "simplifiedPt": "ba-ZÍN-ga",
+      "meaningPt": "te peguei! (depois de uma pegadinha)",
+      "example": {
+        "en": "I'm quitting my job. Bazinga!",
+        "pt": "Vou pedir demissão. Brincadeirinha!"
+      },
+      "notePt": "De The Big Bang Theory. Só entre amigos e fãs."
+    },
+    {
+      "id": "sl.pop.09",
+      "category": "pop",
+      "term": "Big Brother",
+      "ipa": "/bɪɡ ˈbrʌðər/",
+      "simplifiedPt": "BÍG BRÂ-dher",
+      "meaningPt": "vigilância constante; o olho que tudo vê",
+      "example": {
+        "en": "Every click is tracked. Big Brother is watching.",
+        "pt": "Cada clique é rastreado. O Grande Irmão está de olho."
+      },
+      "notePt": "Do livro 1984, de George Orwell. Usado para falar de controle e privacidade."
+    },
+    {
+      "id": "sl.pop.10",
+      "category": "pop",
+      "term": "a Catch-22",
+      "ipa": "/ə ˌkætʃ ˌtwɛntiˈtu/",
+      "simplifiedPt": "a KÉTCH tuen-ti-TÚ",
+      "meaningPt": "uma situação sem saída",
+      "example": {
+        "en": "You need experience to get a job, but a job to get experience. It's a Catch-22.",
+        "pt": "Precisa de experiência para ter emprego e de emprego para ter experiência. Não tem saída."
+      },
+      "notePt": "Do romance Ardil-22 (1961). Muito comum em conversas sobre burocracia."
+    },
+    {
+      "id": "sl.pop.14",
+      "category": "pop",
+      "term": "Don't panic",
+      "ipa": "/doʊnt ˈpænɪk/",
+      "simplifiedPt": "DÔUNT PÉ-nik",
+      "meaningPt": "não entre em pânico",
+      "example": {
+        "en": "Don't panic, we still have a backup.",
+        "pt": "Não entre em pânico, ainda temos um backup."
+      },
+      "notePt": "Lema de O Guia do Mochileiro das Galáxias, mas também uma frase comum do dia a dia."
+    },
+    {
+      "id": "sl.pop.05",
+      "category": "pop",
+      "term": "Elementary, my dear Watson",
+      "ipa": "/ˌɛləˈmɛntri maɪ dɪr ˈwɑtsən/",
+      "simplifiedPt": "e-le-MÉN-tri, mai DÍR UÁT-son",
+      "meaningPt": "elementar, meu caro Watson",
+      "example": {
+        "en": "How did I know? Elementary, my dear Watson.",
+        "pt": "Como eu sabia? Elementar, meu caro Watson."
+      },
+      "notePt": "Associada a Sherlock Holmes nos filmes. Para quando a resposta é óbvia."
+    },
+    {
+      "id": "sl.pop.08",
+      "category": "pop",
+      "term": "Groundhog Day",
+      "ipa": "/ˈɡraʊndˌhɔɡ deɪ/",
+      "simplifiedPt": "GRÁUND-rog DÊI",
+      "meaningPt": "a mesma coisa todo dia",
+      "example": {
+        "en": "Same meeting, same problems. It's like Groundhog Day.",
+        "pt": "Mesma reunião, mesmos problemas. Parece Feitiço do Tempo."
+      },
+      "notePt": "Do filme Feitiço do Tempo (1993), em que o dia se repete. Também é um feriado real, em 2 de fevereiro."
+    },
+    {
+      "id": "sl.pop.18",
+      "category": "pop",
+      "term": "Here's looking at you, kid",
+      "ipa": "/hɪrz ˈlʊkɪŋ æt ju kɪd/",
+      "simplifiedPt": "RÍRZ LÚ-kin et iu KÍD",
+      "meaningPt": "um brinde a você",
+      "example": {
+        "en": "To our team. Here's looking at you, kid.",
+        "pt": "Ao nosso time. Um brinde a vocês."
+      },
+      "notePt": "De Casablanca (1942). Brinde carinhoso, com ar de cinema antigo."
+    },
+    {
+      "id": "sl.pop.01",
+      "category": "pop",
+      "term": "Houston, we have a problem",
+      "ipa": "/ˈhjustən wi hæv ə ˈprɑbləm/",
+      "simplifiedPt": "RIÚS-ton, ui RÉV a PRÁ-blem",
+      "meaningPt": "temos um problema",
+      "example": {
+        "en": "Houston, we have a problem: the server is down.",
+        "pt": "Houston, temos um problema: o servidor caiu."
+      },
+      "notePt": "Do filme Apollo 13 (1995). Usado com humor quando algo dá errado."
+    },
+    {
+      "id": "sl.pop.03",
+      "category": "pop",
+      "term": "I'll be back",
+      "ipa": "/aɪl bi bæk/",
+      "simplifiedPt": "ÁIL bi BÉK",
+      "meaningPt": "eu volto",
+      "example": {
+        "en": "I'm going to grab lunch. I'll be back!",
+        "pt": "Vou pegar o almoço. Eu volto!"
+      },
+      "notePt": "De O Exterminador do Futuro (1984). Costuma ser dito imitando o sotaque do ator."
+    },
+    {
+      "id": "sl.pop.17",
+      "category": "pop",
+      "term": "Inconceivable!",
+      "ipa": "/ˌɪnkənˈsivəbəl/",
+      "simplifiedPt": "in-kon-SÍ-va-bol",
+      "meaningPt": "inconcebível!",
+      "example": {
+        "en": "We won the contract? Inconceivable!",
+        "pt": "Ganhamos o contrato? Inacreditável!"
+      },
+      "notePt": "De A Princesa Prometida (1987), em que o personagem usa a palavra errado. Dito com exagero."
+    },
+    {
+      "id": "sl.pop.11",
+      "category": "pop",
+      "term": "kryptonite",
+      "ipa": "/ˈkrɪptəˌnaɪt/",
+      "simplifiedPt": "KRÍP-to-nait",
+      "meaningPt": "o ponto fraco de alguém",
+      "example": {
+        "en": "Chocolate is my kryptonite.",
+        "pt": "Chocolate é o meu ponto fraco."
+      },
+      "notePt": "A pedra que enfraquece o Superman. Dito com humor."
+    },
+    {
+      "id": "sl.pop.04",
+      "category": "pop",
+      "term": "Live long and prosper",
+      "ipa": "/lɪv lɔŋ ənd ˈprɑspər/",
+      "simplifiedPt": "LÍV LÓN end PRÁS-per",
+      "meaningPt": "vida longa e próspera",
+      "example": {
+        "en": "Happy retirement! Live long and prosper.",
+        "pt": "Feliz aposentadoria! Vida longa e próspera."
+      },
+      "notePt": "De Jornada nas Estrelas. Vem com a saudação da mão em V."
+    },
+    {
+      "id": "sl.pop.02",
+      "category": "pop",
+      "term": "May the Force be with you",
+      "ipa": "/meɪ ðə fɔrs bi wɪð ju/",
+      "simplifiedPt": "MÊI dhe FÓRS bi uidh IÚ",
+      "meaningPt": "que a Força esteja com você; boa sorte",
+      "example": {
+        "en": "Big presentation today? May the Force be with you.",
+        "pt": "Apresentação importante hoje? Que a Força esteja com você."
+      },
+      "notePt": "De Star Wars. Um 'boa sorte' nerd; em 4 de maio vira trocadilho: 'May the Fourth be with you'."
+    },
+    {
+      "id": "sl.pop.12",
+      "category": "pop",
+      "term": "muggle",
+      "ipa": "/ˈmʌɡəl/",
+      "simplifiedPt": "MÂ-gol",
+      "meaningPt": "leigo; quem não é do meio",
+      "example": {
+        "en": "Explain it for the muggles in the room.",
+        "pt": "Explique para os leigos da sala."
+      },
+      "notePt": "De Harry Potter: quem não tem magia. Usado para quem não entende do assunto."
+    },
+    {
+      "id": "sl.pop.16",
+      "category": "pop",
+      "term": "phone home",
+      "ipa": "/foʊn hoʊm/",
+      "simplifiedPt": "FÔUN RÔUM",
+      "meaningPt": "ligar para casa",
+      "example": {
+        "en": "I should phone home before my flight.",
+        "pt": "Eu devia ligar para casa antes do voo."
+      },
+      "notePt": "De E.T. (1982). Brincadeira comum em viagens."
+    },
+    {
+      "id": "sl.pop.07",
+      "category": "pop",
+      "term": "take the red pill",
+      "ipa": "/teɪk ðə rɛd pɪl/",
+      "simplifiedPt": "TÊIK dhe RÉD PÍL",
+      "meaningPt": "encarar a verdade, por mais dura que seja",
+      "example": {
+        "en": "I took the red pill and checked our real numbers.",
+        "pt": "Encarei a verdade e olhei nossos números reais."
+      },
+      "notePt": "De Matrix (1999): a pílula vermelha revela a realidade; a azul mantém a ilusão."
+    },
+    {
+      "id": "sl.pop.15",
+      "category": "pop",
+      "term": "We're gonna need a bigger boat",
+      "ipa": "/wɪr ˈɡʌnə nid ə ˈbɪɡər boʊt/",
+      "simplifiedPt": "uir GÂ-na NÍD a BÍ-guer BÔUT",
+      "meaningPt": "o problema é maior do que pensávamos",
+      "example": {
+        "en": "Two hundred new tickets? We're gonna need a bigger boat.",
+        "pt": "Duzentos chamados novos? Vamos precisar de mais recursos."
+      },
+      "notePt": "De Tubarão (1975). Dito quando o desafio supera o que se planejou."
+    },
+    {
+      "id": "sl.pop.06",
+      "category": "pop",
+      "term": "Winter is coming",
+      "ipa": "/ˈwɪntər ɪz ˈkʌmɪŋ/",
+      "simplifiedPt": "UÍN-ter iz KÂ-min",
+      "meaningPt": "o inverno está chegando; vem coisa difícil por aí",
+      "example": {
+        "en": "Budget cuts next quarter. Winter is coming.",
+        "pt": "Cortes no orçamento no próximo trimestre. Vem tempo difícil."
+      },
+      "notePt": "De Game of Thrones. Aviso, meio dramático, de que algo ruim se aproxima."
+    }
+  ]
+}
