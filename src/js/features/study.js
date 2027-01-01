@@ -5,9 +5,8 @@
 //  repete dentro dele (o aluno reconhece o módulo pela cor).
 // =============================================================
 
-import { db, getProfile, CONTENT_KIND } from '../core/db.js';
-import { getWords, loadJSON } from '../core/content.js';
-import { pickStudyWords, talkUrl } from '../core/talk-link.js';
+import { db, CONTENT_KIND } from '../core/db.js';
+import { loadJSON } from '../core/content.js';
 import { esc, icon, mount, num } from '../ui.js';
 
 /** Cores de cada módulo (fundo suave + tinta). Também usadas nas telas internas. */
@@ -23,9 +22,9 @@ export const MODULES = {
 const pct = (k, n) => (n ? Math.round((k / n) * 100) : 0);
 
 export async function renderStudyHub(root) {
-  const [themes, topics, texts, slang, progress, placements, profile, cards, words] = await Promise.all([
+  const [themes, topics, texts, slang, progress, placements] = await Promise.all([
     loadJSON('content/phrases/themes.json'), loadJSON('content/grammar/topics.json'), loadJSON('content/reading/texts.json'),
-    loadJSON('content/slang/terms.json'), db.getAll('contentProgress'), db.getAll('placementResults'), getProfile(), db.getAll('flashcards'), getWords(),
+    loadJSON('content/slang/terms.json'), db.getAll('contentProgress'), db.getAll('placementResults'),
   ]);
   const done = (kind) => progress.filter((p) => p.kind === kind && p.completed).length;
   const phraseTotal = themes.reduce((s, t) => s + t.phrases.length, 0);
@@ -61,9 +60,9 @@ export async function renderStudyHub(root) {
         <span class="ea-mod-icon">${icon('mic', 24)}</span>
         <span class="ea-mod-text"><span class="ea-mod-title">Falar</span><span class="ea-mod-meta">${spoken ? `${num(spoken)} ${spoken === 1 ? 'frase treinada' : 'frases treinadas'} em voz alta` : 'Ouça, grave a sua voz e compare'}</span></span>
       </a>
-      <a class="ea-mod ea-mod-wide" href="${esc(talkUrl(profile.startingLevel, pickStudyWords(cards, words)))}" target="_blank" rel="noopener" style="--mod-bg:${MODULES.conversa.bg};--mod-ink:${MODULES.conversa.ink}" data-module="conversa">
+      <a class="ea-mod ea-mod-wide" href="#/conversa" style="--mod-bg:${MODULES.conversa.bg};--mod-ink:${MODULES.conversa.ink}" data-module="conversa">
         <span class="ea-mod-icon">${icon('chat', 24)}</span>
-        <span class="ea-mod-text"><span class="ea-mod-title">${MODULES.conversa.title}</span><span class="ea-mod-meta">Converse em inglês e receba correções · abre no Claude</span></span>
+        <span class="ea-mod-text"><span class="ea-mod-title">${MODULES.conversa.title}</span><span class="ea-mod-meta">Fale em inglês, ele responde e corrige você</span></span>
       </a>
       ${tile('frases', '#/frases', `${num(phraseTotal)} frases`, pct(phraseKnown, phraseTotal))}
       ${tile('gramatica', '#/gramatica', `${topics.length} tópicos`, pct(grammarDone, topics.length))}
