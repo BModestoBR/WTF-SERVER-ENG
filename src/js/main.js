@@ -20,7 +20,6 @@ import { renderStudyHub } from './features/study.js';
 import { renderCardsHome, renderReview, renderPractice, renderDeck } from './features/flashcards.js';
 import { renderProfile } from './features/profile.js';
 import { renderSpeakHome, renderSpeakSession } from './features/speak.js';
-import { renderTalk } from './features/talk.js';
 import { offerVoices } from './features/voices.js';
 
 const view = document.getElementById('view');
@@ -44,7 +43,7 @@ const ROUTES = [
   { pattern: /^#\/nivel\/teste\/(\d+)$/, tab: 'nivel', render: renderPlacementReview }, // v1.22: gabarito do teste
   { pattern: /^#\/falar$/, tab: 'estudar', render: renderSpeakHome }, // v1.25
   { pattern: /^#\/falar\/([\w.-]+)$/, tab: 'estudar', render: renderSpeakSession, full: true },
-  { pattern: /^#\/conversa$/, tab: 'estudar', render: renderTalk }, // v1.26
+  { pattern: /^#\/conversa$/, tab: 'estudar', render: renderStudyHub }, // v1.28: a conversa abre direto de Estudar
   { pattern: /^#\/girias$/, tab: 'estudar', render: renderSlangHome },
   { pattern: /^#\/dicionario(\/[\w.-]+)?$/, tab: 'estudar', render: renderStudyHub }, // v1.21: Dicionário removido; endereço antigo abre Estudar
   { pattern: /^#\/flashcards$/, tab: 'flashcards', render: renderCardsHome },

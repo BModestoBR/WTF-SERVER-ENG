@@ -11,7 +11,7 @@ import { esc, icon, mount, toast, num, openSheet } from '../ui.js';
 import { offerVoices } from './voices.js';
 import { skillSummary, weakAreas } from '../core/weakness.js';
 
-const APP_VERSION = '1.27.0';
+const APP_VERSION = '1.28.0';
 
 /** 07/12/2026 (ou 07/12/2026 às 15:30). */
 function fmtDate(iso, withTime = false) {
