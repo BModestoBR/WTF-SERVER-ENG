@@ -6,15 +6,15 @@
 //  baixar os arquivos novos na próxima abertura com internet.
 // =============================================================
 
-const VERSION = 'ea-v1.25.0';
+const VERSION = 'ea-v1.26.0';
 
 const ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './brasao-180.png',
-  './brasao-192.png',
-  './brasao-512.png',
+  './icone-180.png',
+  './icone-192.png',
+  './icone-512.png',
 ];
 
 // Instalação: baixa tudo de uma vez. Se algum arquivo falhar, a versão não é instalada pela metade.

@@ -15,6 +15,7 @@ export const MODULES = {
   gramatica: { title: 'Gramática', icon: 'grammar', bg: '#EEF1FD', ink: '#2348D8' },
   leitura: { title: 'Leitura', icon: 'book', bg: '#FFF3D6', ink: '#8A5A00' },
   falar: { title: 'Falar', icon: 'mic', bg: '#E2F5EC', ink: '#137A52' },
+  conversa: { title: 'Conversa com a Mia', icon: 'chat', bg: '#EEF1FD', ink: '#2348D8' },
   girias: { title: 'Gírias', icon: 'slang', bg: '#F1E8FF', ink: '#6B3FC4' },
 };
 
@@ -58,6 +59,10 @@ export async function renderStudyHub(root) {
       <a class="ea-mod ea-mod-wide" href="#/falar" style="--mod-bg:${MODULES.falar.bg};--mod-ink:${MODULES.falar.ink}" data-module="falar">
         <span class="ea-mod-icon">${icon('mic', 24)}</span>
         <span class="ea-mod-text"><span class="ea-mod-title">Falar</span><span class="ea-mod-meta">${spoken ? `${num(spoken)} ${spoken === 1 ? 'frase treinada' : 'frases treinadas'} em voz alta` : 'Ouça, grave a sua voz e compare'}</span></span>
+      </a>
+      <a class="ea-mod ea-mod-wide" href="#/conversa" style="--mod-bg:${MODULES.conversa.bg};--mod-ink:${MODULES.conversa.ink}" data-module="conversa">
+        <span class="ea-mod-icon">${icon('chat', 24)}</span>
+        <span class="ea-mod-text"><span class="ea-mod-title">${MODULES.conversa.title}</span><span class="ea-mod-meta">Diálogo livre ou situações reais · com internet</span></span>
       </a>
       ${tile('frases', '#/frases', `${num(phraseTotal)} frases`, pct(phraseKnown, phraseTotal))}
       ${tile('gramatica', '#/gramatica', `${topics.length} tópicos`, pct(grammarDone, topics.length))}

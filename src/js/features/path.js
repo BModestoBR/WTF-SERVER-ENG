@@ -273,7 +273,7 @@ export async function renderPath(root) {
           <span class="ea-hud">${greet}, Player 1</span>
           <h1 class="ea-large-title">${firstVisit ? 'Bem-vindo!' : 'Vamos praticar?'}</h1>
         </div>
-        <button class="ea-crest" data-action="egg" style="background-image:url(brasao-192.png)" aria-label="Brasão English Accelerator"></button>
+        <button class="ea-crest" data-action="egg" style="background-image:url(icone-192.png)" aria-label="English Accelerator"></button>
       </div>
     </div>
     <div class="ea-dash-stats">
