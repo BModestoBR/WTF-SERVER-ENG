@@ -8,31 +8,25 @@ test('leva primeiro as palavras mais esquecidas, sem repetir', () => {
   const card = (contentId, lapses, state = 'review') => ({ contentId, lapses, state, lastReview: 1 });
   assert.deepEqual(pickStudyWords([card('a', 0), card('b', 3), card('b', 1), card('c', 9, 'new'), card('d', 7), card('zz', 5)], words), ['schedule', 'deadline']);
 });
-// Cada passo: [volume, duração]; a voz alterna sílabas fortes e vales, como na fala real
+// Cada passo: [volume, duração]; a voz alterna sílabas fortes e vales, como na fala real. Devolve [primeira, última] voz em ms
 const feed = (steps, noise = 0.003) => {
-  const d = speechDetector(); const seen = []; let t = 0;
+  const d = speechDetector(); let t = 0, first = null, last = null;
   for (const [level, ms] of steps) for (let i = 0; i < ms; i += 50) {
     t += 50;
-    const r = d(Math.max(noise, i % 400 < 300 ? level : level * 0.2), 50);
-    if (r) seen.push([r, t]);
-    if (r === 'fim' || r === 'nada') return seen;
+    if (d(Math.max(noise, i % 400 < 300 ? level : level * 0.2), 50)) { first ??= t; last = t; }
   }
-  return seen;
+  return [first, last];
 };
-const names = (seen) => seen.map(([n]) => n);
-test('adianta na pausa, volta atrás se o aluno continua e termina no silêncio', () => {
-  const seen = feed([[0, 1000], [0.1, 2000], [0, 1200], [0.1, 1000], [0, 5000]]);
-  assert.deepEqual(names(seen), ['pausa', 'voltou', 'pausa', 'fim']);
-  assert.ok(seen.at(-1)[1] <= 7200, `terminou em ${seen.at(-1)[1]}`);
-  assert.deepEqual(feed([[0, 20000]]), [['nada', 12000]]);
+test('acha onde a fala começa e termina, mesmo com uma pausa longa no meio', () => {
+  const [first, last] = feed([[0, 1000], [0.1, 2000], [0, 4000], [0.1, 1000], [0, 2000]]);
+  assert.ok(first > 1000 && first <= 1300 && last > 7500 && last <= 8100, `${first} a ${last}`);
+  assert.deepEqual(feed([[0, 20000]]), [null, null]);
 });
-test('voz baixa é ouvida, e barulho constante não prende a gravação', () => {
-  assert.deepEqual(names(feed([[0, 500], [0.015, 2000], [0, 3000]])), ['pausa', 'fim']);
-  const noisy = feed([[0, 800], [0.2, 3000], [0, 4000]], 0.03);
-  assert.equal(noisy.at(-1)[0], 'fim');
-  assert.ok(noisy.at(-1)[1] < 6000, `terminou em ${noisy.at(-1)[1]}`);
-  assert.equal(feed([[0, 300], [0.1, 60000]]).at(-1)[1], 45000);
-  assert.deepEqual(names(feed([[0.1, 1500], [0, 3000]])), ['pausa', 'fim']); // começou a falar na hora
+test('ouve voz baixa e separa a voz do barulho do lugar', () => {
+  const [low] = feed([[0, 500], [0.015, 2000]]);
+  assert.ok(low > 500 && low <= 800);
+  const [, last] = feed([[0, 800], [0.2, 3000], [0, 4000]], 0.03);
+  assert.ok(last > 3400 && last <= 3900, `terminou em ${last}`);
 });
 test('lê a resposta enquanto ela chega', () => {
   assert.equal(partial('{"heard":"I have', 'heard'), 'I have');

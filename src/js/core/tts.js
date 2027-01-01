@@ -132,6 +132,14 @@ export function speakLive() {
   };
 }
 
+/** Chamar dentro de um toque: o iPhone só deixa a voz sair sozinha depois que ela já foi usada num gesto. */
+export function unlockVoice() {
+  if (!('speechSynthesis' in window) || speechSynthesis.speaking) return;
+  const silent = new SpeechSynthesisUtterance(' ');
+  silent.volume = 0;
+  speechSynthesis.speak(silent);
+}
+
 export function stop() {
   if ('speechSynthesis' in window) speechSynthesis.cancel();
 }
