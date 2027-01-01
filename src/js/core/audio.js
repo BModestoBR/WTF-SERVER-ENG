@@ -63,6 +63,7 @@ document.addEventListener('touchstart', unlock, { once: true, passive: true });
 document.addEventListener('click', unlock, { once: true });
 
 let currentUrl = null;
+let turn = 0; // muda a cada play/stop: descarta áudio que terminou de carregar tarde demais
 let fallbackWarned = false;
 
 /** Avisa uma vez por sessão que está tocando a voz do iPhone (provisória). */
@@ -75,6 +76,7 @@ function warnFallback() {
 /** Toca um texto em inglês. Devolve true se algo vai tocar. */
 export function play(text, { onEnd } = {}) {
   stop();
+  const mine = turn;
   const key = audioKey(text);
   if (!installed.has(key) || !player) {
     warnFallback();
@@ -82,6 +84,7 @@ export function play(text, { onEnd } = {}) {
   }
 
   db.get('audio', key).then((record) => {
+    if (mine !== turn) return; // parou ou trocou de áudio enquanto este carregava
     if (!record?.blob) {
       ttsSpeak(audioText(text), { onEnd });
       return;
@@ -95,12 +98,13 @@ export function play(text, { onEnd } = {}) {
       currentUrl = null;
       onEnd?.();
     };
-    player.play().catch(() => ttsSpeak(audioText(text), { onEnd }));
-  }).catch(() => ttsSpeak(audioText(text), { onEnd }));
+    player.play().catch(() => { if (mine === turn) ttsSpeak(audioText(text), { onEnd }); });
+  }).catch(() => { if (mine === turn) ttsSpeak(audioText(text), { onEnd }); });
   return true;
 }
 
 export function stop() {
+  turn += 1;
   ttsStop();
   if (player && !player.paused) player.pause();
 }

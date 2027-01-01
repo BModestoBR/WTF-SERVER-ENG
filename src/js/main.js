@@ -84,6 +84,7 @@ async function route() {
     else tab.removeAttribute('aria-current');
   }
 
+  view.dispatchEvent(new Event('ea:leave')); // a tela anterior encerra o que estava tocando
   stop();
   hideToast(); // o aviso da tela anterior não acompanha a navegação
   view.onkeydown = null;

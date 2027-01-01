@@ -7,6 +7,7 @@
 // =============================================================
 
 import { checkTyped, checkOrder } from '../core/answers.js';
+import { loadIsWord } from '../core/vocabulary.js';
 import { play, stop } from '../core/audio.js';
 import { setRate, getRate } from '../core/tts.js';
 import { esc, icon, mount, openSheet, shuffle } from '../ui.js';
@@ -41,6 +42,9 @@ export function prepareQuestion(q) {
 export function runQuiz(root, { questions = null, pick = null, total = null, exitHref = '#/trilha', showFeedbackText = true, finishLabel = 'Ver resultado', context = null }) {
   return new Promise((resolve) => {
     const results = [];
+    // Lista de palavras para a correção; sem ela, o quiz funciona igual, só menos rigoroso
+    let isWord = () => false;
+    loadIsWord().then((fn) => { isWord = fn; }).catch(() => {});
     const fixed = questions ? questions.map(prepareQuestion) : null;
     const count = () => total ?? fixed.length;
     const nextQuestion = () => {
@@ -190,7 +194,7 @@ export function runQuiz(root, { questions = null, pick = null, total = null, exi
           const input = root.querySelector('#answer');
           if (input) s.typed = input.value;
           if (!s.typed.trim()) return;
-          s.check = checkTyped(s.typed, q.answers);
+          s.check = checkTyped(s.typed, q.answers, isWord);
         }
         s.answered = true;
         const given = q.type === 'multipleChoice' ? q.options[s.chosen] : q.type === 'reorder' ? s.picked.map((i) => q.tokens[i]).join(' ') : s.typed.trim();

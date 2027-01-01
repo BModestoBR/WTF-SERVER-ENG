@@ -8,7 +8,7 @@
 import { db, newFavorite, newContentProgress, CONTENT_KIND, CEFR } from '../core/db.js';
 import { loadJSON } from '../core/content.js';
 import { play, stop } from '../core/audio.js';
-import { esc, icon, mount, audioButton, cefrBadge, toast, openSheet } from '../ui.js';
+import { esc, icon, mount, audioButton, cefrBadge, toast, openSheet, onLeave } from '../ui.js';
 
 let blockFilter = 'all'; // v1.18: filtro por bloco na tela inicial das Frases
 
@@ -113,7 +113,12 @@ export async function renderPhraseTheme(root, { params, navigate }) {
   // Temas do mesmo bloco, para navegar sem voltar à lista
   const siblings = isFavs ? [] : themes.filter((t) => (t.block ?? 'daily') === (theme.block ?? 'daily')).sort((a, b) => a.titlePt.localeCompare(b.titlePt, 'pt-BR'));
   const themeBlock = isFavs ? null : BLOCKS.find((b) => b.id === (theme.block ?? 'daily'));
-  let playing = false;
+  let playing = null; // sequência em andamento; cada uma tem a sua, para uma antiga nunca continuar
+  const endLoop = () => {
+    clearTimeout(playing?.timer);
+    playing = null;
+  };
+  onLeave(root, endLoop);
 
   const visible = () => source.filter((p) => (filter === 'all' ? true : filter === 'fav' ? maps.favs.has(p.id) : p.cefr === filter));
 
@@ -182,18 +187,20 @@ export async function renderPhraseTheme(root, { params, navigate }) {
     },
     loop: () => {
       if (playing) {
-        playing = false;
+        endLoop();
         stop();
         draw();
         return;
       }
-      playing = true;
+      const run = { timer: null };
+      playing = run;
       draw();
       const list = visible();
       let i = 0;
       const step = () => {
-        if (!playing || i >= list.length) {
-          playing = false;
+        if (playing !== run) return;
+        if (i >= list.length) {
+          playing = null;
           draw();
           return;
         }
@@ -201,7 +208,11 @@ export async function renderPhraseTheme(root, { params, navigate }) {
         const card = root.querySelector(`#ph-${i}`);
         card?.classList.add('is-playing');
         card?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        play(list[i].en, { onEnd: () => { i += 1; setTimeout(step, REPEAT_PAUSE); } });
+        play(list[i].en, { onEnd: () => {
+          if (playing !== run) return;
+          i += 1;
+          run.timer = setTimeout(step, REPEAT_PAUSE);
+        } });
       };
       step();
     },

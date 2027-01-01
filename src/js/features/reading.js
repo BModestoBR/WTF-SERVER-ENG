@@ -9,7 +9,7 @@ import { db, newContentProgress, newFlashcard, CONTENT_KIND, CARD_MODE } from '.
 import { loadJSON, getWords } from '../core/content.js';
 import { play, stop } from '../core/audio.js';
 import { normalize } from '../core/answers.js';
-import { esc, icon, mount, cefrBadge, toast } from '../ui.js';
+import { esc, icon, mount, cefrBadge, toast, onLeave } from '../ui.js';
 import { runQuiz, mistakesHtml } from './quiz.js';
 import { ensureWordCard } from './dictionary.js';
 import { saveMistakes } from '../core/mistakes.js';
@@ -73,6 +73,12 @@ export async function renderReadingText(root, { params, navigate }) {
   const words = await getWords();
   const glossary = new Map(t.glossary.map((g) => [normalize(g.term), g]));
   const state = { translation: false, playing: false, current: -1, popup: null };
+  let timer = null; // pausa entre as frases
+  const endPlayback = () => {
+    state.playing = false;
+    clearTimeout(timer);
+  };
+  onLeave(root, endPlayback);
 
   // Cada palavra vira um botão tocável; frases são blocos destacáveis
   const sentenceHtml = (s, i) => {
@@ -148,14 +154,14 @@ export async function renderReadingText(root, { params, navigate }) {
     }
     state.current = i;
     highlight();
-    play(t.sentences[i].en, { onEnd: () => setTimeout(() => playFrom(i + 1), 250) });
+    play(t.sentences[i].en, { onEnd: () => { if (state.playing) timer = setTimeout(() => playFrom(i + 1), 250); } });
   };
 
   const handlers = {
     translate: () => { state.translation = !state.translation; draw(); },
     toggle: () => {
       if (state.playing) {
-        state.playing = false;
+        endPlayback();
         stop();
         draw();
         return;
@@ -184,7 +190,7 @@ export async function renderReadingText(root, { params, navigate }) {
       draw();
     },
     questions: async () => {
-      state.playing = false;
+      endPlayback();
       stop();
       const results = await runQuiz(root, { questions: t.questions, exitHref: `#/leitura/${t.id}`, context: { source: 'reading', ref: `#/leitura/${t.id}` } });
       const correct = results.filter((r) => r.correct).length;

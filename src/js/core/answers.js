@@ -1,21 +1,40 @@
 // =============================================================
 //  answers.js — Corrige respostas digitadas (lacunas e ditados)
 //  Ignora maiúsculas, acentos e pontuação, entende contrações
-//  ("I'm" = "I am") e tolera 1 erro de digitação em palavras longas.
+//  ("I'm" = "I am") e tolera 1 erro de digitação, desde que não
+//  vire outra palavra nem mude a gramática ("work" por "works").
 // =============================================================
 
+// Contrações com uma única leitura
 const CONTRACTIONS = {
-  "i'm": 'i am', "you're": 'you are', "we're": 'we are', "they're": 'they are',
-  "he's": 'he is', "she's": 'she is', "it's": 'it is', "that's": 'that is',
-  "there's": 'there is', "what's": 'what is', "let's": 'let us',
-  "don't": 'do not', "doesn't": 'does not', "didn't": 'did not',
-  "can't": 'cannot', "couldn't": 'could not', "won't": 'will not', "wouldn't": 'would not',
-  "isn't": 'is not', "aren't": 'are not', "wasn't": 'was not', "weren't": 'were not',
-  "haven't": 'have not', "hasn't": 'has not', "hadn't": 'had not',
-  "i'll": 'i will', "you'll": 'you will', "we'll": 'we will', "they'll": 'they will',
-  "i've": 'i have', "you've": 'you have', "we've": 'we have', "they've": 'they have',
-  "i'd": 'i would', "we'd": 'we would',
+  "i'm": 'i am', "let's": 'let us', "can't": 'cannot', "won't": 'will not', "shan't": 'shall not',
 };
+// Palavras em que 's, 'll, 'd... são contração (em "Ana's" é posse, então não expande)
+const HOSTS = new Set(['i', 'you', 'he', 'she', 'it', 'we', 'they', 'that', 'there', 'here', 'this', 'who', 'what', 'where', 'when', 'how', 'why']);
+const MODALS = new Set(['should', 'could', 'would', 'might', 'must']);
+// Palavras que podem ficar entre o auxiliar e o verbo: "he's already been"
+const SKIP = new Set(['not', 'never', 'already', 'just', 'always', 'also', 'only', 'ever', 'probably', 'really', 'recently']);
+// Depois destas, 's só pode ser "has" e 'd só pode ser "had"
+const PERFECT = new Set(['been', 'had', 'got', 'gotten', 'become']);
+const PARTICIPLES = new Set(['begun', 'bought', 'broken', 'brought', 'built', 'chosen', 'done', 'driven', 'eaten', 'fallen', 'forgotten', 'found', 'given', 'gone', 'grown', 'heard', 'held', 'kept', 'known', 'left', 'lost', 'made', 'met', 'paid', 'said', 'seen', 'sent', 'sold', 'spent', 'spoken', 'taken', 'taught', 'thought', 'told', 'understood', 'won', 'written']);
+const isParticiple = (word) => PARTICIPLES.has(word) || /[^e]ed$/.test(word);
+
+/** Leituras possíveis de uma palavra, olhando a próxima: "he's" + "been" → só "he has". */
+function expand(word, next) {
+  if (CONTRACTIONS[word]) return [CONTRACTIONS[word]];
+  const m = word.match(/^([a-z]+)('s|'re|'ll|'ve|'d|n't)$/);
+  if (!m) return [word];
+  const [, host, ending] = m;
+  if (ending === "n't") return host === 'ai' ? [word] : [`${host} not`];
+  if (ending === "'ve" && MODALS.has(host)) return [`${host} have`];
+  if (!HOSTS.has(host)) return [word];
+  if (ending === "'re") return [`${host} are`];
+  if (ending === "'ll") return [`${host} will`];
+  if (ending === "'ve") return [`${host} have`];
+  if (ending === "'d") return PERFECT.has(next) || next === 'better' || isParticiple(next) ? [`${host} had`] : [`${host} would`];
+  if (PERFECT.has(next)) return [`${host} has`];
+  return isParticiple(next) ? [`${host} is`, `${host} has`] : [`${host} is`];
+}
 
 /** Minúsculas, sem acentos, sem pontuação, espaços simples. */
 export function normalize(text) {
@@ -29,14 +48,21 @@ export function normalize(text) {
     .trim();
 }
 
-/** Forma canônica: normalizada e com contrações expandidas. */
+/** Todas as formas canônicas: normalizadas e com contrações expandidas (quase sempre uma só). */
+function variants(text) {
+  const words = normalize(text).split(' ');
+  let forms = [''];
+  words.forEach((word, i) => {
+    const next = words.slice(i + 1).find((w) => !SKIP.has(w)) ?? '';
+    const options = expand(word, next);
+    forms = forms.flatMap((form) => options.map((option) => `${form} ${option}`));
+  });
+  return forms.map((form) => form.trim().replace(/\bcan not\b/g, 'cannot').replace(/'/g, ''));
+}
+
+/** Forma canônica principal. */
 export function canonical(text) {
-  return normalize(text)
-    .split(' ')
-    .map((word) => CONTRACTIONS[word] ?? word)
-    .join(' ')
-    .replace(/\bcan not\b/g, 'cannot')
-    .replace(/'/g, '');
+  return variants(text)[0];
 }
 
 /** Distância de Levenshtein (quantas letras trocar, incluir ou apagar). */
@@ -56,26 +82,49 @@ export function levenshtein(a, b) {
   return previous[b.length];
 }
 
+// Terminações que mudam a gramática: work/works, watch/watches, use/used, approve/approved
+const ENDINGS = ['s', 'es', 'd', 'ed'];
+const sameStem = (a, b) => ENDINGS.some((end) => a + end === b || b + end === a);
+
+/**
+ * Diz se a diferença é só um deslize de digitação.
+ * Uma letra trocada que forma OUTRA palavra (job/jab, make/made) ou que muda a
+ * terminação (work/works) é erro de inglês, não de digitação.
+ */
+function isTypo(given, expected, isWord) {
+  const a = given.split(' ');
+  const b = expected.split(' ');
+  if (a.length !== b.length) return a.join('') === b.join('') && expected.length >= 6; // espaço a mais ou a menos
+  const wrong = b.map((word, i) => [a[i], word]).filter(([x, y]) => x !== y);
+  if (wrong.length !== 1) return false;
+  const [[typed, right]] = wrong;
+  return right.length >= 4 && levenshtein(typed, right) === 1 && !sameStem(typed, right) && !isWord(typed);
+}
+
 /**
  * Confere uma resposta digitada.
+ * `isWord(palavra)`: diz se a palavra existe em inglês (ver vocabulary.js).
  * Devolve { correct, typo, expected }:
  * - correct: resposta aceita
  * - typo: aceita, mas com 1 erro de digitação (o app avisa a grafia certa)
  * - expected: a forma certa para mostrar no feedback
  */
-export function checkTyped(input, answers) {
-  const given = canonical(input);
-  if (!given) return { correct: false, typo: false, expected: answers[0] };
+export function checkTyped(input, answers, isWord = () => false) {
+  const given = variants(input);
+  if (!given[0]) return { correct: false, typo: false, expected: answers[0] };
   for (const answer of answers) {
-    if (given === canonical(answer)) return { correct: true, typo: false, expected: answer };
+    if (variants(answer).some((form) => given.includes(form))) return { correct: true, typo: false, expected: answer };
   }
+  for (const answer of answers) {
+    if (variants(answer).some((form) => given.some((g) => isTypo(g, form, isWord)))) return { correct: true, typo: true, expected: answer };
+  }
+  // Errou: mostra a resposta aceita mais parecida com a que foi escrita
   let best = { answer: answers[0], distance: Infinity };
   for (const answer of answers) {
-    const distance = levenshtein(given, canonical(answer));
+    const distance = levenshtein(given[0], canonical(answer));
     if (distance < best.distance) best = { answer, distance };
   }
-  const typo = best.distance === 1 && canonical(best.answer).length >= 6;
-  return { correct: typo, typo, expected: best.answer };
+  return { correct: false, typo: false, expected: best.answer };
 }
 
 /** Confere uma frase montada com blocos (ordem das palavras). */

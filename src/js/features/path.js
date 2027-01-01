@@ -12,6 +12,7 @@ import { runQuiz, mistakesHtml } from './quiz.js';
 import { weakAreas } from '../core/weakness.js';
 import { weakRow } from './reinforce.js';
 import { saveMistakes } from '../core/mistakes.js';
+import { syncTrailDecks } from './flashcards.js';
 
 const PASS_SCORE = 0.8;
 const REVIEW_AFTER_DAYS = 3;
@@ -230,6 +231,8 @@ export async function renderPath(root) {
   // Primeiro acesso: sem teste feito e nenhuma fase tentada → mostra o "Como funciona"
   const firstVisit = !placements && ![...progress.values()].some((p) => p.attempts > 0 || p.passed);
 
+  // As palavras das fases aprovadas viram cartões antes de montar o plano de hoje
+  await syncTrailDecks();
   // Plano de hoje: os próximos passos, sempre visíveis (o app diz o que fazer)
   const [cards, topics, texts, content] = await Promise.all([
     db.getAll('flashcards'), loadJSON('content/grammar/topics.json'), loadJSON('content/reading/texts.json'), db.getAll('contentProgress'),

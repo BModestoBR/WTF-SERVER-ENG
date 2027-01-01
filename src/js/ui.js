@@ -83,6 +83,11 @@ export function mount(root, html, handlers = {}) {
   };
 }
 
+/** Roda `fn` uma vez quando o aluno sai da tela atual (o roteador avisa em main.js). */
+export function onLeave(root, fn) {
+  root.addEventListener('ea:leave', fn, { once: true });
+}
+
 /** Aviso rápido no rodapé. */
 let toastTimer = null;
 /** Singular ou plural conforme o número: plural(1, 'cartão', 'cartões') → "1 cartão". */
