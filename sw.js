@@ -6,7 +6,8 @@
 //  baixar os arquivos novos na próxima abertura com internet.
 // =============================================================
 
-const VERSION = 'ea-v1.33.0';
+const VERSION = 'ea-v1.34.0';
+const VOICE = 'ea-voz-1'; // voz do John: fica guardada entre as versões do app
 
 const ASSETS = [
   './',
@@ -30,7 +31,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((key) => key !== VERSION).map((key) => caches.delete(key))))
+      .then((keys) => Promise.all(keys.filter((key) => key !== VERSION && key !== VOICE).map((key) => caches.delete(key))))
       .then(() => self.clients.claim()),
   );
 });
@@ -43,6 +44,19 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   // Pacotes de áudio vão direto para o IndexedDB (audio.js): não duplicar no cache
   if (/\/audio-[^/]+$/.test(url.pathname)) return;
+
+  // Voz do John: os arquivos grandes são guardados por voz/voz.js; os pequenos, aqui
+  if (/\/voz\/[^/]+$/.test(url.pathname)) {
+    if (/\.(onnx|wasm|json)$/.test(url.pathname)) return;
+    event.respondWith(caches.open(VOICE).then(async (cache) => {
+      const cached = await cache.match(request);
+      if (cached) return cached;
+      const response = await fetch(request);
+      if (response.ok) await cache.put(request, response.clone());
+      return response;
+    }));
+    return;
+  }
 
   // Abrir o app (qualquer endereço) sempre entrega o index.html guardado
   if (request.mode === 'navigate') {

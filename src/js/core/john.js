@@ -74,7 +74,7 @@ export async function connect(key) {
   return names;
 }
 
-const FIRST_TEXT_MS = 7000;     // modelo que não começa a responder nesse tempo: tenta o próximo
+const FIRST_TEXT_MS = 5000;     // modelo que não começa a responder nesse tempo: tenta o próximo
 const REST_MS = 10 * 60 * 1000; // modelo que falhou fica de fora por um tempo, para não atrasar cada fala
 const resting = new Map();      // modelo → até quando
 const noThinkingLevel = new Set(); // modelos que não aceitam o ajuste de "pensar pouco"
@@ -174,28 +174,34 @@ export function turns(log) {
 
 const text = { type: 'STRING' };
 const object = (properties) => ({ type: 'OBJECT', properties, required: Object.keys(properties), propertyOrdering: Object.keys(properties) });
-const TALK = object({ heard: text, reply: text, pt: text });
 const PT = object({ pt: text });
-const TIPS = object({ tips: { type: 'ARRAY', items: object({ en: text, pt: text }) } });
+const tipList = { type: 'ARRAY', items: object({ en: text, pt: text }) };
+const TIPS = object({ tips: tipList });
+const TALK = object({ heard: text, reply: text, pt: text, tips: tipList });
 const REVIEW = object({ summary: text, fixes: { type: 'ARRAY', items: object({ said: text, better: text, why: text }) } });
 const str = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 
-const PT_RULE = 'pt: natural Brazilian Portuguese translation of "reply". It is shown only if the learner asks; "reply" itself stays in English only.';
-const HEAR = `The learner's next line is this recording of a Brazilian speaking English.
+const TIP_RULE = (level) => `3 different things the LEARNER could say next, for when they get stuck. Each directly answers the partner's last line and fits what the learner already said: the first very short and easy, the second a little fuller, the third ending with a question back. en: natural spoken English at level ${level}, at most 14 words, ready to say as it is, with no blanks, brackets or options, and only generic personal details. pt: its natural Brazilian Portuguese translation.`;
+/** Vêm depois da resposta, no mesmo pedido: a fala do John não espera por isso. */
+const EXTRAS = (level) => `pt: natural Brazilian Portuguese translation of "reply". "reply" itself stays in English only.
+tips: ${TIP_RULE(level)} Empty list if there is no speech.`;
+const HEAR = (level) => `The learner's next line is this recording of a Brazilian speaking English.
 heard: exactly what was said, word for word. Keep grammar mistakes and wrong words; never correct or complete them. The accent can be strong: when a word is unclear, use the conversation to choose the word that fits. Skip "um" and "uh". Words in Portuguese stay in Portuguese. If there is no speech, use an empty string.
 reply: your next line as John, or an empty string if there is no speech.
-${PT_RULE}`;
+${EXTRAS(level)}`;
+
+const cleanTips = (list) => (Array.isArray(list) ? list : []).slice(0, 3).map((t) => ({ en: str(t?.en, 200), pt: str(t?.pt, 300) })).filter((t) => t.en);
 
 /** Uma fala do aluno (áudio em WAV ou texto já no histórico) → o que foi dito e a resposta do John. */
 export async function talk(link, { level, scene, words, log, audio }, { signal, onPart } = {}) {
-  const contents = turns(log);
-  const ask = audio ? [{ inlineData: { mimeType: 'audio/wav', data: audio } }, { text: HEAR }] : [{ text: `(Now give your next line as John in "reply". Leave "heard" empty.)\n${PT_RULE}` }];
+  const contents = turns(log.slice(-24)); // conversa longa: só o recente, para responder mais rápido
+  const ask = audio ? [{ inlineData: { mimeType: 'audio/wav', data: audio } }, { text: HEAR(level) }] : [{ text: `(Now give your next line as John in "reply". Leave "heard" empty.)\n${EXTRAS(level)}` }];
   if (contents.at(-1).role === 'user') contents.at(-1).parts.push(...ask); else contents.push({ role: 'user', parts: ask });
-  const r = await generate(link, { system: system({ level, scene, words }), contents, schema: TALK }, { signal, onText: (t) => onPart?.({ heard: partial(t, 'heard').trim(), reply: partial(t, 'reply'), whole: /"pt"\s*:/.test(t) }) });
+  const r = await generate(link, { system: system({ level, scene, words }), contents, schema: TALK }, { signal, onText: (t) => onPart?.({ heard: partial(t, 'heard').trim(), reply: partial(t, 'reply'), whole: /"pt"\s*:/.test(t), pt: /"tips"\s*:/.test(t) ? partial(t, 'pt') : '' }) });
   const heard = str(r?.heard, 1500);
   const reply = str(r?.reply, 1500);
   if (!reply && (heard || !audio)) throw problem('falha');
-  return { heard, reply, pt: str(r?.pt, 2000) };
+  return { heard, reply, pt: str(r?.pt, 2000), tips: cleanTips(r?.tips) };
 }
 
 /** Tradução avulsa: só para falas que ficaram sem a tradução que vem junto com a resposta. */
@@ -211,14 +217,12 @@ export const tipsPrompt = ({ level, scene, log }) => `A Brazilian learner of Eng
 <transcript>
 ${log.map((m) => `${m.role === 'user' ? 'LEARNER' : 'PARTNER'}: ${m.content}`).join('\n')}
 </transcript>
-Write 3 different things the LEARNER could say right now. Each one directly answers the partner's last line and fits what the learner already said. Make the first very short and easy, the second a little fuller, and the third an answer that ends with a question back.
-en: natural spoken English at level ${level}, at most 15 words, ready to say as it is: no blanks, brackets or options. Keep personal details generic and plausible.
-pt: its natural Brazilian Portuguese translation.`;
+Write tips: ${TIP_RULE(level)}`;
 
 /** Dicas de resposta: três ideias do que o aluno pode dizer agora. */
 export async function suggest(link, { level, scene, log }, signal) {
   const r = await generate(link, { contents: [{ role: 'user', parts: [{ text: tipsPrompt({ level, scene, log: log.slice(-12) }) }] }], schema: TIPS }, { signal });
-  const tips = (Array.isArray(r?.tips) ? r.tips : []).slice(0, 3).map((t) => ({ en: str(t?.en, 200), pt: str(t?.pt, 300) })).filter((t) => t.en);
+  const tips = cleanTips(r?.tips);
   if (!tips.length) throw problem('falha');
   return tips;
 }
