@@ -1,22 +1,22 @@
 // =============================================================
 //  talk.js — Conversa por voz com o John (v1.29)
-//  O aluno fala, o servidor (pasta servidor-john) transcreve e o John
-//  responde em voz alta; depois o microfone abre de novo sozinho.
+//  O aluno fala, a fala vira texto e o John responde em voz alta;
+//  depois o microfone abre de novo sozinho. Sem servidor: ver core/john.js.
 //  No fim, as correções viram cartões em "Meus erros".
-//  Nenhuma chave fica no app: só o código pessoal, guardado no aparelho.
 // =============================================================
 
 import { db, getProfile } from '../core/db.js';
 import { getWords } from '../core/content.js';
 import { saveMistakes } from '../core/mistakes.js';
+import { connect, review as reviewTalk, talk } from '../core/john.js';
 import { pickStudyWords } from '../core/talk-words.js';
 import { canListen, listen, wakeMic } from '../core/voice-capture.js';
 import { speak, stop as stopVoice } from '../core/tts.js';
 import { stop as stopAudio } from '../core/audio.js';
 import { esc, icon, mount, onLeave, plural } from '../ui.js';
 
-const SERVER = 'https://john-english-accelerator.netlify.app/api/john';
-const CODE_KEY = 'ea-john-codigo';
+const KEY_PAGE = 'https://aistudio.google.com/apikey';
+const LINK_KEY = 'ea-john-chave'; // { key, models }
 const LOG_KEY = 'ea-john-conversa';
 
 const SCENES = [
@@ -30,9 +30,8 @@ const SCENES = [
 ];
 
 const WHY = {
-  codigo: 'O código não confere. Digite de novo.',
-  limite: 'A conversa grátis deste mês acabou. Ela volta no dia 1º.',
-  ocupado: 'Muitas falas seguidas. Espere um minuto e tente de novo.',
+  chave: 'O Google não aceitou essa chave. Copie de novo e cole aqui.',
+  limite: 'A cota grátis do Google acabou por enquanto. Espere um minuto; se continuar, tente amanhã.',
   internet: 'Não consegui falar com o John. Confira a internet e tente de novo.',
   falha: 'O John não conseguiu responder agora. Tente de novo.',
 };
@@ -43,27 +42,14 @@ export const fixId = (said) => `conversa.${said.toLowerCase().replace(/[^\p{L}\p
 const read = (key) => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
 const write = (key, value) => { try { if (value == null) localStorage.removeItem(key); else localStorage.setItem(key, JSON.stringify(value)); } catch { /* sem espaço: segue só na memória */ } };
 
-async function ask(body, code, signal) {
-  let res;
-  try {
-    res = await fetch(SERVER, { method: 'POST', headers: { 'content-type': 'application/json', 'x-john-code': code }, body: JSON.stringify(body), signal });
-  } catch (error) {
-    if (signal?.aborted) throw error;
-    throw new Error('internet');
-  }
-  const data = await res.json().catch(() => null);
-  if (!res.ok || !data) throw new Error(WHY[data?.error] ? data.error : res.status === 429 ? 'ocupado' : 'falha');
-  return data;
-}
-
 export async function renderTalk(root) {
   const [profile, cards, allWords] = await Promise.all([getProfile(), db.getAll('flashcards'), getWords()]);
   const level = profile.startingLevel ?? 'A1';
   const words = pickStudyWords(cards, allWords);
   const saved = read(LOG_KEY);
 
-  // phase: parado | abrindo | ouvindo | transcrevendo | pensando | falando | corrigindo
-  const s = { view: 'inicio', code: read(CODE_KEY), scene: saved?.scene ?? 'livre', log: Array.isArray(saved?.log) ? saved.log : [], phase: 'parado', error: '', typing: !canListen(), report: null, checking: false };
+  // phase: parado | abrindo | ouvindo | pensando | falando | corrigindo
+  const s = { view: 'inicio', link: read(LINK_KEY), scene: saved?.scene ?? 'livre', log: Array.isArray(saved?.log) ? saved.log : [], phase: 'parado', error: '', typing: !canListen(), report: null, checking: false };
   let turn = 0, mic = null, ctl = null, timer = null;
   const scene = () => SCENES.find((x) => x.id === s.scene) ?? SCENES[0];
   const keep = () => write(LOG_KEY, s.log.length ? { scene: s.scene, log: s.log.slice(-60) } : null);
@@ -83,8 +69,8 @@ export async function renderTalk(root) {
 
   const fail = (error) => {
     s.phase = 'parado';
-    s.error = WHY[error.message] ?? WHY.falha;
-    if (error.message === 'codigo') { s.code = null; write(CODE_KEY, null); s.view = 'inicio'; }
+    s.error = WHY[error.reason] ?? WHY.falha;
+    if (error.reason === 'chave') { s.link = null; write(LINK_KEY, null); s.view = 'inicio'; }
     draw();
   };
 
@@ -112,17 +98,10 @@ export async function renderTalk(root) {
       if (mine !== turn || audio === null) return;
       mic = null;
       if (!audio) { s.phase = 'parado'; s.error = 'Não ouvi sua voz. Toque no microfone e fale.'; draw(); return; }
-      s.phase = 'transcrevendo';
-      draw();
-      ctl = new AbortController();
-      const { text } = await ask({ mode: 'ouvir', audio }, s.code, ctl.signal);
-      if (mine !== turn) return;
-      if (!text) { s.phase = 'parado'; s.error = 'Não entendi o que você falou. Tente de novo.'; draw(); return; }
-      add(text);
+      answer(audio);
     } catch (error) {
       if (mine !== turn) return;
       mic = null;
-      if (WHY[error.message]) return fail(error);
       console.warn('[conversa] microfone:', error);
       s.phase = 'parado';
       s.typing = true;
@@ -135,10 +114,10 @@ export async function renderTalk(root) {
     const last = s.log.at(-1);
     if (last?.role === 'user') last.content += ` ${text}`; else s.log.push({ role: 'user', content: text });
     keep();
-    answer();
   };
 
-  const answer = async () => {
+  /** Manda a fala (áudio) ou o que já está escrito, mostra o que foi dito e fala a resposta. */
+  const answer = async (audio = null) => {
     halt();
     const mine = turn;
     s.error = '';
@@ -146,11 +125,13 @@ export async function renderTalk(root) {
     draw();
     ctl = new AbortController();
     try {
-      const { text } = await ask({ mode: 'responder', level, scene: s.scene, words, log: s.log.slice(-40) }, s.code, ctl.signal);
+      const { heard, reply } = await talk(s.link, { level, scene: s.scene, words, log: s.log, audio }, ctl.signal);
       if (mine !== turn) return;
-      s.log.push({ role: 'assistant', content: text });
+      if (audio && !heard) { s.phase = 'parado'; s.error = 'Não entendi o que você falou. Tente de novo.'; draw(); return; }
+      if (audio) add(heard);
+      s.log.push({ role: 'assistant', content: reply });
       keep();
-      say(text);
+      say(reply);
     } catch (error) { if (mine === turn) fail(error); }
   };
 
@@ -162,12 +143,11 @@ export async function renderTalk(root) {
     draw();
     ctl = new AbortController();
     try {
-      const r = await ask({ mode: 'corrigir', level, scene: s.scene, log: s.log.slice(-40) }, s.code, ctl.signal);
+      const { summary, fixes } = await reviewTalk(s.link, { level, log: s.log.slice(-40) }, ctl.signal);
       if (mine !== turn) return;
-      const fixes = (r.fixes ?? []).filter((f) => f.said && f.better).slice(0, 8);
       if (fixes.length) await saveMistakes(fixes.map((f) => ({ correct: false, correctText: f.better, q: { id: fixId(f.said), promptEn: `Corrija: ${f.said}`, feedbackPt: f.why } })));
       if (mine !== turn) return;
-      s.report = { summary: r.summary, fixes };
+      s.report = { summary, fixes };
       Object.assign(s, { view: 'fim', phase: 'parado', log: [] });
       keep();
       draw();
@@ -175,26 +155,33 @@ export async function renderTalk(root) {
     } catch (error) { if (mine === turn) fail(error); }
   };
 
-  const STATUS = { parado: 'Toque no microfone para falar', abrindo: 'Abrindo o microfone…', ouvindo: 'Pode falar em inglês. Eu envio quando você parar.', transcrevendo: 'Escrevendo o que você disse…', pensando: 'John está pensando…', falando: 'John está falando. Toque para responder.', corrigindo: 'Preparando suas correções…' };
+  const STATUS = { parado: 'Toque no microfone para falar', abrindo: 'Abrindo o microfone…', ouvindo: 'Pode falar em inglês. Eu envio quando você parar.', pensando: 'John está pensando…', falando: 'John está falando. Toque para responder.', corrigindo: 'Preparando suas correções…' };
 
   const views = {
     inicio: () => `
       <div class="ea-hero" style="--mod-ink:#2348D8"><a class="ea-back" href="#/estudar">${icon('back', 22)}Estudar</a><span class="ea-hud">Por voz · precisa de internet</span><h1 class="ea-large-title">Conversa com o John</h1></div>
-      ${!s.code ? `
-      <form class="ea-card" data-submit="code">
-        <label class="ea-text" for="talk-code" style="font-weight:700">Seu código de acesso</label>
-        <p class="ea-sub" style="margin:0">Digite uma vez só. Ele fica guardado neste aparelho.</p>
-        <input class="ea-input" id="talk-code" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" maxlength="40">
+      ${!s.link ? `
+      <div class="ea-card">
+        <span class="ea-text" style="font-weight:700">Ligar o John (uma vez só)</span>
+        <p class="ea-sub" style="margin:0">O John usa a IA do Google na cota grátis. Você só precisa de uma chave:</p>
+        <ol class="ea-sub" style="margin:0;padding-left:20px"><li>Abra a página do Google e entre na sua conta.</li><li>Toque em <span lang="en">Create API key</span> e copie a chave.</li><li>Volte aqui e cole abaixo.</li></ol>
+        <a class="ea-btn ea-btn-tinted ea-btn-block" href="${KEY_PAGE}" target="_blank" rel="noopener noreferrer">Abrir a página do Google</a>
+      </div>
+      <form class="ea-card" data-submit="connect">
+        <label class="ea-text" for="talk-key" style="font-weight:700">Sua chave</label>
+        <input class="ea-input" id="talk-key" type="password" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" maxlength="300">
         ${s.error ? `<p class="ea-sub" role="alert" style="margin:0;color:var(--danger)">${esc(s.error)}</p>` : ''}
-        <button class="ea-btn ea-btn-filled ea-btn-block" type="submit"${s.checking ? ' disabled' : ''}>${s.checking ? 'Conferindo…' : 'Entrar'}</button>
+        <button class="ea-btn ea-btn-filled ea-btn-block" type="submit"${s.checking ? ' disabled' : ''}>${s.checking ? 'Conferindo…' : 'Ligar o John'}</button>
+        <p class="ea-foot" style="margin:0">A chave fica só neste aparelho. Não mostre a ninguém. Para não ter custo, não ative cobrança no Google.</p>
       </form>` : `
       ${s.log.some((m) => m.role === 'user') ? `<button class="ea-btn ea-btn-filled ea-btn-block" data-action="resume">${icon('mic', 20)}Continuar: ${esc(scene().title)}</button>` : ''}
       <section class="ea-section"><p class="ea-section-title">Sobre o que vamos falar?</p>
         <div class="ea-list">${SCENES.map((x) => `<button class="ea-row" style="width:100%;text-align:left" data-action="start" data-id="${x.id}"><span class="ea-row-text"><span class="ea-row-title" style="display:block">${x.title}</span><span class="ea-row-sub" style="display:block">${x.sub}</span></span><span class="ea-chev">${icon('chevron', 16)}</span></button>`).join('')}</div>
       </section>
-      <p class="ea-foot">O John fala no nível ${esc(level)}. Sua voz vai para uma IA na internet só para virar texto; o app não guarda a gravação.</p>`}`,
+      <p class="ea-foot">O John fala no nível ${esc(level)}. Sua voz e a conversa vão para o Google, que na cota grátis pode usá-las para melhorar os produtos dele. Não conte dados pessoais. O app não guarda a gravação.</p>
+      <button class="ea-btn ea-btn-plain" data-action="forget">Trocar a chave</button>`}`,
     conversa: () => {
-      const working = ['abrindo', 'transcrevendo', 'pensando', 'corrigindo'].includes(s.phase);
+      const working = ['abrindo', 'pensando', 'corrigindo'].includes(s.phase);
       const waiting = s.phase === 'parado' && s.log.at(-1)?.role === 'user';
       return `
       <div class="ea-progress-top"><button class="ea-back" data-action="exit">${icon('back', 22)}Sair</button><strong style="flex:1;text-align:center">${esc(scene().title)}</strong>
@@ -219,16 +206,18 @@ export async function renderTalk(root) {
   };
 
   const handlers = {
-    code: async () => {
-      const code = root.querySelector('#talk-code').value.trim().toLowerCase();
-      if (!code || s.checking) return;
+    connect: async () => {
+      const key = root.querySelector('#talk-key').value.trim();
+      if (!key || s.checking) return;
+      if (!/^[\x21-\x7e]+$/.test(key)) { s.error = WHY.chave; draw(); return; }
       const mine = turn;
       Object.assign(s, { checking: true, error: '' });
       draw();
-      try { await ask({ mode: 'ping' }, code); s.code = code; write(CODE_KEY, code); } catch (error) { s.error = WHY[error.message]; }
+      try { s.link = { key, models: await connect(key) }; write(LINK_KEY, s.link); } catch (error) { s.error = WHY[error.reason] ?? WHY.falha; }
       s.checking = false;
       if (mine === turn) draw();
     },
+    forget: () => { s.link = null; s.error = ''; write(LINK_KEY, null); draw(); },
     start: (el) => {
       halt();
       stopAudio();
@@ -241,10 +230,10 @@ export async function renderTalk(root) {
     },
     resume: () => { s.view = 'conversa'; s.error = ''; draw(); },
     mic: () => { if (s.phase === 'ouvindo') mic?.finish(); else { s.typing = false; hear(); } },
-    repeat: (el) => { if (['transcrevendo', 'pensando', 'corrigindo'].includes(s.phase)) return; halt(); say(s.log[el.dataset.i].content); },
+    repeat: (el) => { if (['pensando', 'corrigindo'].includes(s.phase)) return; halt(); say(s.log[el.dataset.i].content); },
     keyboard: () => { halt(); s.typing = true; draw(); root.querySelector('#talk-say')?.focus(); },
-    type: () => { const text = root.querySelector('#talk-say').value.trim(); if (text && !['transcrevendo', 'pensando', 'corrigindo'].includes(s.phase)) add(text); },
-    retry: answer,
+    type: () => { const text = root.querySelector('#talk-say').value.trim(); if (text && !['pensando', 'corrigindo'].includes(s.phase)) { add(text); answer(); } },
+    retry: () => answer(),
     review,
     exit: () => { halt(); s.view = 'inicio'; s.error = ''; draw(); },
     home: () => { s.view = 'inicio'; draw(); },
