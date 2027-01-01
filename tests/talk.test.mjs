@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { parseFixes, pickStudyWords } from '../src/js/features/talk.js';
 const fix = { said: 'I have 30 years', better: 'I am 30 years old', why: 'Idade usa "be".' };
-test('lê as correções da Mia e descarta as incompletas', () => {
+test('lê as correções do John e descarta as incompletas', () => {
   assert.deepEqual(parseFixes(`\n${JSON.stringify({ ea: 'conversa', v: 1, fixes: [fix, { said: 'x' }, null] })} `), [fix]);
 });
 test('correção com aspas curvas dentro do texto não quebra', () => {

@@ -1,5 +1,5 @@
 // =============================================================
-//  talk.js — Conversa com a Mia (v1.26)
+//  talk.js — Conversa com o John (v1.26)
 //  A conversa acontece numa página do Claude (precisa de internet e da
 //  conta do Claude do aluno; não há chave nem servidor neste app).
 //  Aqui: copiar nível e palavras para levar, e colar as correções,
@@ -23,7 +23,7 @@ export function pickStudyWords(cards, words) {
   return [...new Set(seen.map((c) => byId.get(c.contentId)))].slice(0, MAX_WORDS);
 }
 
-/** Lê o texto copiado da página da Mia. Devolve null se não for dela. */
+/** Lê o texto copiado da página do John. Devolve null se não for de lá. */
 export function parseFixes(text) {
   let data;
   try { data = JSON.parse(text.trim()); } catch {
@@ -47,12 +47,14 @@ export async function renderTalk(root) {
   const pack = `Nível: ${level}\nPalavras: ${study.join(', ')}`;
 
   mount(root, `
-    <div class="ea-hero" style="--mod-ink:#2348D8"><a class="ea-back" href="#/estudar">${icon('back', 22)}Estudar</a><span class="ea-hud">Precisa de internet</span><h1 class="ea-large-title">Conversa com a Mia</h1></div>
+    <div class="ea-hero" style="--mod-ink:#2348D8"><a class="ea-back" href="#/estudar">${icon('back', 22)}Estudar</a><span class="ea-hud">Precisa de internet</span><h1 class="ea-large-title">Conversa com o John</h1></div>
     <div class="ea-card">
-      <p class="ea-text">A Mia é sua parceira de conversa, feita com o Claude. Ela abre na sua conta do Claude e usa os limites do seu plano, sem cobrança extra.</p>
+      <p class="ea-text">O John é seu parceiro de conversa, feito com o Claude. Ele abre na sua conta do Claude e usa os limites do seu plano, sem cobrança extra.</p>
       <button class="ea-btn ea-btn-tinted ea-btn-block" data-action="copy">1 · Copiar meu nível${study.length ? ` e ${plural(study.length, 'palavra', 'palavras')}` : ''}</button>
       <a class="ea-btn ea-btn-filled ea-btn-block" href="${TALK_URL}" target="_blank" rel="noopener">${icon('chat', 20)}2 · Abrir a conversa</a>
       <p class="ea-foot">Na página, cole em "Palavras para praticar".</p>
+      <p class="ea-sub">Para falar e ver sua voz virar texto, a página precisa estar no Safari. Se ela abrir no app do Claude, copie o link e cole no Safari.</p>
+      <button class="ea-btn ea-btn-plain ea-btn-block" data-action="link">Copiar o link</button>
     </div>
     <form class="ea-card" data-submit="save">
       <label class="ea-text" for="talk-fixes" style="font-weight:700">3 · Colar as correções</label>
@@ -63,6 +65,9 @@ export async function renderTalk(root) {
     </form>`, {
     copy: async () => {
       try { await navigator.clipboard.writeText(pack); toast('Copiado. Agora abra a conversa.'); } catch { toast('Não consegui copiar. Escolha o nível na página.'); }
+    },
+    link: async () => {
+      try { await navigator.clipboard.writeText(TALK_URL); toast('Link copiado. Cole no Safari.'); } catch { toast('Não consegui copiar o link.'); }
     },
     save: async () => {
       const field = root.querySelector('#talk-fixes');

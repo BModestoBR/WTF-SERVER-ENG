@@ -15,7 +15,7 @@ export const MODULES = {
   gramatica: { title: 'Gramática', icon: 'grammar', bg: '#EEF1FD', ink: '#2348D8' },
   leitura: { title: 'Leitura', icon: 'book', bg: '#FFF3D6', ink: '#8A5A00' },
   falar: { title: 'Falar', icon: 'mic', bg: '#E2F5EC', ink: '#137A52' },
-  conversa: { title: 'Conversa com a Mia', icon: 'chat', bg: '#EEF1FD', ink: '#2348D8' },
+  conversa: { title: 'Conversa com o John', icon: 'chat', bg: '#EEF1FD', ink: '#2348D8' },
   girias: { title: 'Gírias', icon: 'slang', bg: '#F1E8FF', ink: '#6B3FC4' },
 };
 
