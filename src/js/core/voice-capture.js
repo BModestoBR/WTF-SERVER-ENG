@@ -86,6 +86,11 @@ export function wakeMic() {
   ctx.resume().catch(() => {});
 }
 
+/** Solta o som do aparelho enquanto o John fala: o canal do microfone aberto pode abafar a voz. */
+export function restMic() {
+  ctx?.suspend().catch(() => {});
+}
+
 /** Diz ao iPhone para que serve o som agora: 'playback' (John alto, no alto-falante) ou 'play-and-record'. */
 export function audioMode(type) {
   try { if (navigator.audioSession) navigator.audioSession.type = type; } catch { /* iOS antigo: segue o padrão */ }

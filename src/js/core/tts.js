@@ -73,7 +73,7 @@ export function getRate() {
 /** Fala um texto em inglês, frase por frase. Devolve false se o aparelho não tiver voz. */
 export function speak(text, { onEnd } = {}) {
   if (!('speechSynthesis' in window) || !text) return false;
-  speechSynthesis.cancel();
+  hush();
   if (!voice) loadVoices();
   const clean = normalizeForSpeech(text);
   const parts = clean.match(/[^.!?]+[.!?]*/g) ?? [clean];
@@ -96,39 +96,73 @@ export function speak(text, { onEnd } = {}) {
   return true;
 }
 
+/** Cancelar sem nada tocando pode travar a próxima fala no iPhone: só cancela quando precisa. */
+function hush() {
+  if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
+}
+
 /**
  * Fala em partes, à medida que o texto chega. push(frase) põe na fila; finish(onEnd) avisa quando acabar.
- * O iPhone às vezes não avisa o fim: por isso também olha se a voz parou. Devolve null sem voz no aparelho.
+ * O iPhone pode engolir a voz sem avisar: se nenhuma frase começar, tenta mais uma vez e depois chama onBlocked.
+ * onStart: a voz começou a sair. Devolve null sem voz no aparelho.
  */
-export function speakLive() {
+export function speakLive({ onStart, onBlocked } = {}) {
   if (!('speechSynthesis' in window)) return null;
-  speechSynthesis.cancel();
+  hush();
   if (!voice) loadVoices();
-  let waiting = 0, chars = 0, heard = false, idle = 0, timer = null, onEnd = null, closedAt = 0;
-  const close = () => { clearInterval(timer); const fn = onEnd; onEnd = null; fn?.(); };
-  const check = () => {
-    if (!onEnd) return;
-    if (waiting <= 0) return close();
+  const said = [];
+  let waiting = 0, chars = 0, began = false, heard = false, retried = false, idle = 0, mute = 0, onEnd = null, closedAt = 0, round = 0, queue = null;
+  const stopAll = () => { clearInterval(timer); round += 1; onEnd = null; };
+  const close = () => { const fn = onEnd; stopAll(); fn?.(); };
+  const utter = (clean) => {
+    const mine = round;
+    const utterance = new SpeechSynthesisUtterance(clean);
+    utterance.lang = voice?.lang ?? 'en-US';
+    if (voice) utterance.voice = voice;
+    utterance.rate = rate;
+    waiting += 1;
+    let over = false;
+    utterance.onstart = () => { if (mine === round && !began) { began = true; closedAt = Date.now(); onStart?.(); } };
+    utterance.onend = utterance.onerror = (event) => {
+      if (over || mine !== round) return;
+      over = true;
+      if (event?.type === 'error' && !began) return; // não saiu: o relógio abaixo tenta de novo
+      waiting -= 1;
+      check(0);
+    };
+    said.push(utterance); // guardar a referência evita que o Safari descarte a fala no meio
+    speechSynthesis.speak(utterance);
+  };
+  const check = (step = 150) => {
     const talking = speechSynthesis.speaking || speechSynthesis.pending;
-    if (talking) { heard = true; idle = 0; } else idle += 150;
+    if (!began && waiting > 0) {
+      mute += step;
+      if (mute < (talking ? 5000 : 1500)) return;
+      if (retried) { stopAll(); hush(); onBlocked?.(); return; }
+      retried = true;
+      mute = 0;
+      queue = said.splice(0).map((u) => u.text); // o que chegar nesse intervalo entra no fim da fila
+      round += 1;
+      hush();
+      const mine = round;
+      setTimeout(() => { if (mine !== round) return; const all = queue; queue = null; waiting = 0; all.forEach(utter); }, 200);
+      return;
+    }
+    if (!onEnd) return;
+    if (waiting <= 0) { close(); return; }
+    if (talking) { heard = true; idle = 0; } else idle += step;
     if (idle >= (heard ? 450 : 2500) || Date.now() - closedAt > 4000 + chars * 110) close();
   };
+  const timer = setInterval(check, 150);
   return {
     push(text) {
       const clean = normalizeForSpeech(text);
       if (!clean) return;
-      const utterance = new SpeechSynthesisUtterance(clean);
-      utterance.lang = voice?.lang ?? 'en-US';
-      if (voice) utterance.voice = voice;
-      utterance.rate = rate;
-      waiting += 1;
       chars += clean.length;
-      let over = false;
-      utterance.onend = utterance.onerror = () => { if (over) return; over = true; waiting -= 1; check(); };
-      speechSynthesis.speak(utterance);
+      if (queue) queue.push(clean); else utter(clean);
     },
-    finish(fn) { onEnd = fn; closedAt = Date.now(); timer = setInterval(check, 150); check(); },
-    cancel() { clearInterval(timer); onEnd = null; speechSynthesis.cancel(); },
+    finish(fn) { onEnd = fn; closedAt = Date.now(); check(0); },
+    cancel() { stopAll(); hush(); },
   };
 }
 
@@ -141,7 +175,7 @@ export function unlockVoice() {
 }
 
 export function stop() {
-  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  if ('speechSynthesis' in window) hush();
 }
 
 /** Qualidade da voz em uso, para a tela de diagnóstico. */

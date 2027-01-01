@@ -1,5 +1,5 @@
 // =============================================================
-//  talk.js — Conversa por voz com o John (v1.32)
+//  talk.js — Conversa por voz com o John (v1.33)
 //  O aluno fala, a fala vira texto e o John responde em voz alta;
 //  depois o microfone abre de novo sozinho. Sem servidor: ver core/john.js.
 //  No fim, as correções viram cartões em "Meus erros".
@@ -10,15 +10,14 @@ import { getWords } from '../core/content.js';
 import { saveMistakes } from '../core/mistakes.js';
 import { connect, lastRun, suggest, translate, warmUp, review as reviewTalk, talk } from '../core/john.js';
 import { pickStudyWords } from '../core/talk-words.js';
-import { audioMode, canListen, listen, wakeMic } from '../core/voice-capture.js';
+import { audioMode, canListen, listen, restMic, wakeMic } from '../core/voice-capture.js';
 import { speakLive, unlockVoice, stop as stopVoice } from '../core/tts.js';
 import { stop as stopAudio } from '../core/audio.js';
 import { esc, icon, mount, onLeave, plural, toast, more } from '../ui.js';
 
 const KEY_PAGE = 'https://aistudio.google.com/apikey';
 const LINK_KEY = 'ea-john-chave'; // { key, models }
-const AUDIO_KEY = 'ea-john-audio'; // false = o John responde sem voz
-const TYPE_KEY = 'ea-john-texto'; // true = o aluno escreve em vez de falar
+const MODE_KEY = 'ea-john-modo'; // 'texto' = conversa sem voz, escolhida na tela inicial
 const TIME_KEY = 'ea-john-tempo';
 const LOG_KEY = 'ea-john-conversa';
 
@@ -55,17 +54,15 @@ export async function renderTalk(root) {
   const saved = read(LOG_KEY);
 
   // phase: parado | abrindo | ouvindo | pensando | falando | corrigindo
-  const s = { view: 'inicio', link: read(LINK_KEY), scene: saved?.scene ?? 'livre', log: Array.isArray(saved?.log) ? saved.log : [], phase: 'parado', error: '', audio: read(AUDIO_KEY) !== false, typing: false, report: null, checking: false, live: null };
+  const s = { view: 'inicio', link: read(LINK_KEY), scene: saved?.scene ?? 'livre', log: Array.isArray(saved?.log) ? saved.log : [], phase: 'parado', error: '', audio: true, typing: false, speaking: false, blocked: false, report: null, checking: false, live: null };
   let turn = 0, mic = null, ctl = null, voice = null;
   const time = read(TIME_KEY) ?? {}; // tempos da última fala, para descobrir o que está lento
-  const wantsText = () => !canListen() || (read(TYPE_KEY) ?? !s.audio);
-  s.typing = wantsText();
+  // Desligar o som ou abrir o teclado vale só para a conversa atual: a próxima segue o modo escolhido na tela inicial
+  const useMode = () => { const onlyText = read(MODE_KEY) === 'texto'; Object.assign(s, { audio: !onlyText, typing: onlyText || !canListen(), blocked: false }); };
   const scene = () => SCENES.find((x) => x.id === s.scene) ?? SCENES[0];
   const keep = () => write(LOG_KEY, s.log.length ? { scene: s.scene, log: s.log.slice(-60) } : null);
 
   const leaving = new AbortController();
-  const setAudio = (on) => { s.audio = on; write(AUDIO_KEY, on); };
-  const setTyping = (on) => { s.typing = on || !canListen(); write(TYPE_KEY, on); };
   /** Passa para o histórico o que já apareceu na tela, mesmo se o aluno interrompeu no meio. */
   const settle = () => {
     const live = s.live;
@@ -82,6 +79,7 @@ export async function renderTalk(root) {
     ctl?.abort(); ctl = null;
     voice?.cancel(); voice = null;
     stopVoice();
+    s.speaking = false;
     settle();
     s.phase = 'parado';
   };
@@ -97,13 +95,29 @@ export async function renderTalk(root) {
   };
 
   /** Depois que o John fala, é a vez do aluno: o microfone só abre quando ele segurar o botão. */
-  const yourTurn = (mine) => () => { if (mine !== turn) return; voice = null; s.phase = 'parado'; draw(); };
+  const yourTurn = (mine) => () => { if (mine !== turn) return; voice = null; s.speaking = false; s.phase = 'parado'; draw(); };
+
+  /** Voz do John, com aviso quando ela começa e quando o iPhone não deixa sair. */
+  const openVoice = (mine, wave = true) => {
+    restMic();
+    audioMode('playback');
+    s.blocked = false;
+    return speakLive({
+      onStart: () => { if (mine === turn && wave) { s.speaking = true; draw(false); } },
+      onBlocked: () => {
+        if (mine !== turn) return;
+        voice = null;
+        s.blocked = true;
+        if (s.phase === 'falando') s.phase = s.live ? 'pensando' : 'parado';
+        draw();
+      },
+    });
+  };
 
   const say = (text) => {
     halt();
     const mine = turn;
-    audioMode('playback');
-    voice = speakLive();
+    voice = openVoice(mine);
     if (!voice) { s.phase = 'parado'; draw(); return; }
     s.phase = 'falando';
     draw();
@@ -178,7 +192,7 @@ export async function renderTalk(root) {
     s.error = '';
     s.phase = 'pensando';
     s.live = { heard: '', reply: '', voice: Boolean(audio) };
-    if (s.audio) { audioMode('playback'); voice = speakLive(); }
+    if (s.audio) voice = openVoice(mine);
     draw();
     ctl = new AbortController();
     const show = ({ heard, reply, pt = '', whole }, last = false) => {
@@ -255,8 +269,8 @@ export async function renderTalk(root) {
       </form>` : `
       ${s.log.some((m) => m.role === 'user') ? `<button class="ea-btn ea-btn-filled ea-btn-block" data-action="resume">${icon('mic', 20)}Continuar: ${esc(scene().title)}</button>` : ''}
       <div class="ea-seg" role="group" aria-label="Como conversar">
-        <button data-action="audioMode" data-on="1" aria-pressed="${s.audio || !s.typing}">Com áudio</button>
-        <button data-action="audioMode" data-on="0" aria-pressed="${!s.audio && s.typing}">Só texto</button>
+        <button data-action="audioMode" data-on="1" aria-pressed="${read(MODE_KEY) !== 'texto'}">Com áudio</button>
+        <button data-action="audioMode" data-on="0" aria-pressed="${read(MODE_KEY) === 'texto'}">Só texto</button>
       </div>
       <section class="ea-section"><p class="ea-section-title">Sobre o que vamos falar?</p>
         <div class="ea-list">${SCENES.map((x) => `<button class="ea-row" style="width:100%;text-align:left" data-action="start" data-id="${x.id}"><span class="ea-row-text"><span class="ea-row-title" style="display:block">${x.title}</span></span><span class="ea-chev">${icon('chevron', 16)}</span></button>`).join('')}</div>
@@ -289,7 +303,7 @@ export async function renderTalk(root) {
   const BUBBLE = 'margin:0;max-width:86%;padding:11px 14px;border-radius:18px;overflow-wrap:anywhere;';
   const SMALL = 'min-height:44px;padding:0 10px;font-size:.88rem';
   const mine = (text) => `<p lang="en" style="${BUBBLE}margin-left:auto;background:var(--accent);color:#fff">${esc(text)}</p>`;
-  const john = (m, i) => `<div data-john style="${BUBBLE}background:var(--surface)"><p lang="en" style="margin:0">${esc(m.content)}</p>${m.open && m.pt ? `<p class="ea-sub" lang="pt-BR" style="margin:8px 0 0;padding-top:8px;border-top:.5px solid var(--hairline)">${esc(m.pt)}</p>` : ''}</div>
+  const john = (m, i) => `<div data-john style="${BUBBLE}background:var(--surface)">${s.speaking && (i < 0 || (!s.live && i === s.log.length - 1)) ? '<span class="ea-wave" role="img" aria-label="Áudio tocando"><i></i><i></i><i></i><i></i><i></i></span>' : ''}<p lang="en" style="margin:0">${esc(m.content)}</p>${m.open && m.pt ? `<p class="ea-sub" lang="pt-BR" style="margin:8px 0 0;padding-top:8px;border-top:.5px solid var(--hairline)">${esc(m.pt)}</p>` : ''}</div>
     ${i < 0 ? '' : `<div style="display:flex;margin:-8px 0 0"><button class="ea-btn ea-btn-plain" style="${SMALL}" data-action="translate" data-i="${i}" aria-expanded="${Boolean(m.open && m.pt)}"${busy.has(m) ? ' disabled' : ''}>${busy.has(m) ? 'Traduzindo…' : m.open && m.pt ? 'Ocultar tradução' : 'Traduzir'}</button></div>`}`;
 
   const paintTalk = () => {
@@ -304,6 +318,7 @@ export async function renderTalk(root) {
       + (live ? (live.voice ? mine(live.heard || '…') : '') + john({ content: live.reply || '…' }, -1) : '');
     const status = waiting ? 'O John ainda não respondeu.' : s.typing && s.phase === 'parado' ? '' : STATUS[s.phase];
     part('status').innerHTML = `${s.error ? `<p class="ea-sub" role="alert" style="margin:0;text-align:center;color:var(--danger)">${esc(s.error)}</p>` : status ? `<p class="ea-sub" role="status" style="margin:0;text-align:center">${status}</p>` : ''}
+      ${s.blocked && !live ? `<button class="ea-btn ea-btn-filled ea-btn-block" data-action="playBlocked">${icon('speaker', 20)}Tocar a voz do John</button>` : ''}
       ${waiting ? '<button class="ea-btn ea-btn-tinted ea-btn-block" data-action="retry" style="margin-top:10px">Pedir a resposta</button>' : ''}`;
     // Dicas: painel flutuante acima dos controles, só depois do toque em "Dica de resposta"
     const canTip = !live && !['pensando', 'corrigindo'].includes(s.phase) && last?.role === 'assistant';
@@ -351,8 +366,7 @@ export async function renderTalk(root) {
       if (!tip) return;
       halt();
       const mine = turn;
-      audioMode('playback');
-      voice = speakLive();
+      voice = openVoice(mine, false);
       draw(false);
       voice?.push(tip.en);
       voice?.finish(() => { if (mine === turn) voice = null; }); // não abre o microfone: o aluno ainda está escolhendo
@@ -378,11 +392,13 @@ export async function renderTalk(root) {
       keep();
       if (s.view === 'conversa') draw(false);
     },
-    audioMode: (el) => { const on = el.dataset.on === '1'; setAudio(on); setTyping(!on); draw(); },
+    audioMode: (el) => { write(MODE_KEY, el.dataset.on === '1' ? 'voz' : 'texto'); draw(); },
     sound: () => {
-      setAudio(!s.audio);
+      s.audio = !s.audio;
+      s.blocked = false;
       if (!s.audio) { // cala o John na hora, sem perder o texto que ainda está chegando
         voice?.cancel(); voice = null;
+        s.speaking = false;
         if (s.phase === 'falando') s.phase = s.live ? 'pensando' : 'parado';
         draw(false);
         return;
@@ -390,9 +406,10 @@ export async function renderTalk(root) {
       const last = s.log.at(-1);
       if (!s.live && !working() && last?.role === 'assistant') say(last.content); else { unlockVoice(); draw(false); }
     },
+    playBlocked: () => { const line = s.log.findLast((m) => m.role === 'assistant'); if (line && !s.live) say(line.content); },
     input: () => {
       if (s.phase === 'ouvindo' || s.phase === 'abrindo') halt();
-      setTyping(!s.typing);
+      s.typing = !s.typing || !canListen();
       s.error = '';
       if (!s.typing) wakeMic();
       draw();
@@ -417,11 +434,12 @@ export async function renderTalk(root) {
       warmUp();
       const open = SCENES.find((x) => x.id === el.dataset.id).open;
       const [line, pt] = open[Math.floor(Math.random() * open.length)];
-      Object.assign(s, { view: 'conversa', scene: el.dataset.id, log: [{ role: 'assistant', content: line, pt }], error: '', report: null, typing: wantsText() });
+      Object.assign(s, { view: 'conversa', scene: el.dataset.id, log: [{ role: 'assistant', content: line, pt }], error: '', report: null });
+      useMode();
       keep();
       if (s.audio) say(line); else draw();
     },
-    resume: () => { warmUp(); if (canListen()) wakeMic(); if (s.audio) unlockVoice(); s.view = 'conversa'; s.typing = wantsText(); s.error = ''; draw(); },
+    resume: () => { warmUp(); useMode(); if (canListen()) wakeMic(); s.view = 'conversa'; s.error = ''; const last = s.log.at(-1); if (s.audio && last?.role === 'assistant') say(last.content); else { if (s.audio) unlockVoice(); draw(); } },
     type: () => { const field = root.querySelector('#talk-say'); const text = field.value.trim(); if (text && !s.live && !working()) { field.value = ''; halt(); add(text); answer(); } },
     again,
     retry: () => answer(),
