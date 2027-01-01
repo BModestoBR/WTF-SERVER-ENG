@@ -918,11 +918,6 @@ body { font-feature-settings: 'cv11', 'ss01'; -webkit-font-smoothing: antialiase
 .ea-more-body { display: flex; flex-direction: column; gap: 10px; }
 .ea-card .ea-more { margin: -4px 0 -10px; }
 .ea-card .ea-more[open] { margin-bottom: 0; }
-.ea-wave { display: flex; align-items: center; gap: 3px; height: 18px; margin-bottom: 6px; }
-.ea-wave i { width: 3px; height: 100%; border-radius: 3px; background: var(--accent); transform: scaleY(.3); animation: ea-wave .9s ease-in-out infinite alternate; }
-.ea-wave i:nth-child(2n) { animation-delay: -.35s; } .ea-wave i:nth-child(3n) { animation-delay: -.6s; }
-@keyframes ea-wave { to { transform: scaleY(1); } }
-@media (prefers-reduced-motion: reduce) { .ea-wave i { animation: none; transform: scaleY(.7); } }
 .ea-future[open] > summary { margin-bottom: 4px; }
 .ea-future-list { display: flex; flex-direction: column; gap: 8px; }
 .ea-unit-fold { background: #fff; border-radius: 16px; box-shadow: 0 1px 0 #DCE6F2, 0 6px 18px rgba(16, 60, 110, 0.05); padding: 0 12px; }

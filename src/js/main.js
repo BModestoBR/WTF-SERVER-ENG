@@ -17,7 +17,6 @@ import { renderReadingHome, renderReadingText } from './features/reading.js';
 import { renderPlacement, renderLevelHome, renderPlacementReview } from './features/placement.js';
 import { renderSlangHome } from './features/slang.js';
 import { renderStudyHub } from './features/study.js';
-import { renderTalk } from './features/talk.js';
 import { renderCardsHome, renderReview, renderPractice, renderDeck } from './features/flashcards.js';
 import { renderProfile } from './features/profile.js';
 import { renderSpeakHome, renderSpeakSession } from './features/speak.js';
@@ -44,7 +43,7 @@ const ROUTES = [
   { pattern: /^#\/nivel\/teste\/(\d+)$/, tab: 'nivel', render: renderPlacementReview }, // v1.22: gabarito do teste
   { pattern: /^#\/falar$/, tab: 'estudar', render: renderSpeakHome }, // v1.25
   { pattern: /^#\/falar\/([\w.-]+)$/, tab: 'estudar', render: renderSpeakSession, full: true },
-  { pattern: /^#\/conversa$/, tab: 'estudar', render: renderTalk, full: true }, // v1.29: conversa por voz dentro do app
+  { pattern: /^#\/conversa$/, tab: 'estudar', render: renderStudyHub }, // v1.35: conversa com o John removida; endereço antigo abre Estudar
   { pattern: /^#\/girias$/, tab: 'estudar', render: renderSlangHome },
   { pattern: /^#\/dicionario(\/[\w.-]+)?$/, tab: 'estudar', render: renderStudyHub }, // v1.21: Dicionário removido; endereço antigo abre Estudar
   { pattern: /^#\/flashcards$/, tab: 'flashcards', render: renderCardsHome },
@@ -112,6 +111,8 @@ document.addEventListener('click', (event) => {
 });
 
 async function start() {
+  // v1.35: apaga a chave e a conversa guardadas pelo módulo removido
+  try { Object.keys(localStorage).filter((key) => key.startsWith('ea-john-')).forEach((key) => localStorage.removeItem(key)); } catch { /* sem acesso ao armazenamento */ }
   // Service Worker: guarda o app no iPhone para abrir sem internet
   if ('serviceWorker' in navigator) {
     try {
